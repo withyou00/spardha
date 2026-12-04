@@ -12,7 +12,9 @@ window.SITE = {
   email: "",         // ಅಥವಾ ಇಮೇಲ್, ಉದಾ: "spardhamitra@gmail.com"
   telegram: "",      // Telegram ಚಾನೆಲ್ ಲಿಂಕ್ (ಐಚ್ಛಿಕ)
   youtube: "",       // ನಿಮ್ಮ YouTube ಚಾನೆಲ್ ಲಿಂಕ್ (ಐಚ್ಛಿಕ)
-  showDemo: true     // ನಿಜವಾದ ಪ್ರಶ್ನೆಗಳನ್ನು ಸೇರಿಸಿದ ನಂತರ false ಮಾಡಿ
+  showDemo: true,     // ನಿಜವಾದ ಪ್ರಶ್ನೆಗಳನ್ನು ಸೇರಿಸಿದ ನಂತರ false ಮಾಡಿ
+  url: "",           // ಸೈಟ್‌ನ ಪೂರ್ಣ ವಿಳಾಸ, ಉದಾ: "https://withyou00.github.io/spardha-mitra" ಅಥವಾ ಸ್ವಂತ ಡೊಮೇನ್ (Google sitemap‌ಗೆ ಅಗತ್ಯ)
+  adsenseClient: ""  // AdSense ಅನುಮೋದನೆ ಸಿಕ್ಕ ನಂತರ, ಉದಾ: "ca-pub-1234567890123456"
 };
 
 /* ವಿಷಯಗಳ ಪಟ್ಟಿ — Excel‌ನ subject ಕಾಲಂನಲ್ಲಿ ಇವೇ ಹೆಸರುಗಳನ್ನು ಬಳಸಿ */

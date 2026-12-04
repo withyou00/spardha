@@ -4,139 +4,218 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>ಪ್ರಶ್ನೆ ಸೇರಿಸುವ ಪುಟ</title>
+<title>ಸ್ಪರ್ಧಾ ಮಿತ್ರ – ನಿರ್ವಹಣೆ</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">
 <style>
 /* VOICE: a clerk's checking desk — plain, exact, every error named.
-   IDEA: the answer-key verification register.
-   PICTURE: the numbered steps and the live check report are the page.
-   COLOUR and TYPE: white, ballpoint blue, OMR salmon for warnings; Noto Sans Kannada.
-   LAYOUT: one calm column of numbered steps. */
+   IDEA: the answer-key verification register: nothing goes out unticked.
+   PICTURE: the four tabs and the live review lists are the page.
+   COLOUR and TYPE: white, ballpoint blue, OMR salmon; Noto Sans Kannada.
+   LAYOUT: one calm column; editor with live preview beside it on wide screens. */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e1422);--ink:light-dark(#141b2d,#e9edf6);--mute:light-dark(#5b6378,#9aa3b8);
 --line:light-dark(#f3c3ca,#4a2a35);--field:light-dark(#fdecee,#2a1720);--pen:light-dark(#1d3fa6,#7ea0ff);--card:light-dark(#fff,#151d30);
 --ok:light-dark(#11803f,#4fd08a);--bad:light-dark(#c62828,#ff7a7a);--warn:light-dark(#9a5b00,#ffc062);--soft:light-dark(#f5f6fa,#1b2438)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Kannada",system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:960px;margin:0 auto;padding:24px max(4vw,16px) 60px}
+.wrap{max-width:1100px;margin:0 auto;padding:20px max(4vw,16px) 60px}
 h1,h2{font-family:"Baloo Tamma 2","Noto Sans Kannada",sans-serif;line-height:1.15;margin:0 0 .4em}
-h1{font-size:clamp(28px,4vw,40px)}h2{font-size:22px}
-.step{border:1.5px solid var(--line);border-radius:14px;padding:18px;margin:16px 0;background:var(--card)}
-.step h2 span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pen);color:#fff;font-size:16px;margin-right:8px}
+h1{font-size:clamp(26px,4vw,36px)}h2{font-size:22px}h3{font-size:17px;margin:.6em 0 .3em}
+.tabs{display:flex;gap:6px;border-bottom:2px solid var(--line);margin:14px 0 18px;overflow-x:auto;position:sticky;top:0;background:var(--bg);z-index:5}
+.tabs button{background:transparent;border:0;color:var(--mute);border-radius:10px 10px 0 0;flex:none}
+.tabs button.on{background:var(--field);color:#e0566a}
+.tabs b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:#e0566a;color:#fff;font-size:12px;margin-left:6px;padding:0 6px}
+.step{border:1.5px solid var(--line);border-radius:14px;padding:18px;margin:14px 0;background:var(--card)}
 .mute{color:var(--mute);font-size:14px}
-button,.btn{font:600 16px "Noto Sans Kannada",sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--pen);background:var(--pen);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-button.ghost{background:transparent;color:var(--pen)}button:disabled{opacity:.45;cursor:not-allowed}
+button,.btn{font:600 16px "Noto Sans Kannada",sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--pen);background:var(--pen);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+button.ghost{background:transparent;color:var(--pen)}button.danger{border-color:var(--bad);background:transparent;color:var(--bad)}button.okb{border-color:var(--ok);background:var(--ok)}
+button.sm{min-height:36px;padding:4px 10px;font-size:14px}button:disabled{opacity:.45;cursor:not-allowed}
 input,select,textarea{font:16px "Noto Sans Kannada",sans-serif;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%;min-height:44px}
-textarea{min-height:80px}
+textarea{min-height:90px;line-height:1.6}#pBody{min-height:320px}
 input[type=file]{padding:10px}input[type=checkbox]{width:18px;height:18px;min-height:0;accent-color:var(--pen)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
-.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
-.form .w{grid-column:1/-1}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.form .w{grid-column:1/-1}
 label{font-size:14px;color:var(--mute);display:block}
 .ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
 .box{background:var(--soft);border-radius:10px;padding:12px 14px;margin:10px 0}
 table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.scroll{overflow-x:auto;max-height:420px;overflow-y:auto}
-.kv{display:flex;gap:18px;flex-wrap:wrap}.kv b{font-size:24px;display:block}
+.scroll{overflow-x:auto;max-height:460px;overflow-y:auto}
+.kv{display:flex;gap:22px;flex-wrap:wrap}.kv b{font-size:24px;display:block}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.ed{grid-template-columns:minmax(0,1fr)}}
+.prev{border:1.5px dashed var(--line);border-radius:12px;padding:14px 18px;max-height:720px;overflow:auto}
+.prev h2{font-size:20px}.prev p,.prev li{font-size:15px}
+.qr{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.qr ol{margin:6px 0;padding-left:1.6em}.qr li.c{color:var(--ok);font-weight:700}
+.qr .row{margin:6px 0 0}
+.pill{font-size:12px;padding:1px 8px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.pill.d{background:#fff4dc;color:#9a5b00}.pill.p{background:#e4f6ea;color:#11803f}
 :focus-visible{outline:3px solid #e0566a;outline-offset:2px}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>ಪ್ರಶ್ನೆ ಸೇರಿಸುವ ಪುಟ</h1>
-  <p class="mute">ಈ ಪುಟ ಎಲ್ಲವನ್ನೂ ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ಮಾಡುತ್ತದೆ. Excel‌ನಿಂದ ಪ್ರಶ್ನೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿ, ಹೊಸ <b>data/questions.js</b> ಫೈಲ್ ತಯಾರಿಸುತ್ತದೆ. ಅದನ್ನು GitHub‌ನಲ್ಲಿ data ಫೋಲ್ಡರ್‌ಗೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಿದರೆ ಸಾಕು — index.html ಮುಟ್ಟಬೇಕಿಲ್ಲ.</p>
-
-  <div class="step"><h2><span>1</span>ಈಗಿರುವ ಪ್ರಶ್ನೆ ಭಂಡಾರ</h2>
-    <p id="curInfo">ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…</p>
-    <div class="row"><label style="flex:1">ಬೇರೆ questions.js ಆಯ್ಕೆ ಮಾಡಲು (ಐಚ್ಛಿಕ)<input type="file" id="curFile" accept=".js,.json"></label></div>
-    <div class="row"><label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="dropDemo"> ಡೆಮೊ ಪ್ರಶ್ನೆಗಳನ್ನು ತೆಗೆದುಹಾಕಿ</label></div>
+  <h1>ಸ್ಪರ್ಧಾ ಮಿತ್ರ – ನಿರ್ವಹಣೆ</h1>
+  <p class="mute" id="loadInfo">ಡೇಟಾ ಲೋಡ್ ಆಗುತ್ತಿದೆ…</p>
+  <div class="tabs" role="tablist">
+    <button data-t="daily" class="on">1. ದೈನಂದಿನ ಕರಡು</button>
+    <button data-t="posts">2. ಲೇಖನಗಳು<b id="cntPd" hidden></b></button>
+    <button data-t="qs">3. ಪ್ರಶ್ನೆಗಳು<b id="cntQd" hidden></b></button>
+    <button data-t="pub">4. ಪ್ರಕಟಿಸಿ</button>
   </div>
 
-  <div class="step"><h2><span>2</span>Excel ಫೈಲ್‌ನಿಂದ ಪ್ರಶ್ನೆಗಳು</h2>
-    <p class="mute">questions_template.xlsx ಮಾದರಿ ಬಳಸಿ. .xlsx ಅಥವಾ .csv ಆಗಬಹುದು. ದೋಷ ಇರುವ ಸಾಲುಗಳನ್ನು ಸೇರಿಸುವುದಿಲ್ಲ — ಕಾರಣ ಕೆಳಗೆ ಕಾಣುತ್ತದೆ.</p>
-    <input type="file" id="xl" accept=".xlsx,.xls,.csv">
-    <div id="xlOut"></div>
-  </div>
+  <!-- 1 daily -->
+  <section id="t-daily">
+    <div class="step"><h2>ದೈನಂದಿನ ಕರಡು ಫೈಲ್ ಆಮದು</h2>
+      <p class="mute">ಪ್ರತಿದಿನ ಬರುವ <b>ಕರಡು (.json)</b> ಫೈಲ್ ಆಯ್ಕೆ ಮಾಡಿ. ಅದರಲ್ಲಿನ ಲೇಖನ ಮತ್ತು ಪ್ರಶ್ನೆಗಳು <b>ಕರಡು</b> ಆಗಿ ಸೇರುತ್ತವೆ — ನೀವು ಓದಿ ಒಪ್ಪುವವರೆಗೆ ಸೈಟ್‌ನಲ್ಲಿ ಕಾಣುವುದಿಲ್ಲ.</p>
+      <input type="file" id="dailyFile" accept=".json">
+      <div id="dailyOut"></div>
+    </div>
+    <div class="step"><h2>ದಿನದ ಕೆಲಸದ ಕ್ರಮ</h2>
+      <ol><li>ಕರಡು ಫೈಲ್ ಆಮದು ಮಾಡಿ (ಮೇಲೆ).</li><li><b>ಲೇಖನಗಳು</b> ಟ್ಯಾಬ್: ಪ್ರತಿ ಕರಡು ಲೇಖನ ತೆರೆದು ಓದಿ, ಮೂಲದ ಲಿಂಕ್ ತೆರೆದು ಹೋಲಿಸಿ, ಬೇಕಾದರೆ ತಿದ್ದಿ, <b>ಪ್ರಕಟಿಸು</b> ಒತ್ತಿ.</li>
+      <li><b>ಪ್ರಶ್ನೆಗಳು</b> ಟ್ಯಾಬ್: ಪ್ರತಿ ಕರಡು ಪ್ರಶ್ನೆಯ ಉತ್ತರ ಸರಿ ಎಂದು ಖಚಿತವಾದ ನಂತರ <b>ಸರಿ – ಪ್ರಕಟಿಸು</b>.</li><li><b>ಪ್ರಕಟಿಸಿ</b> ಟ್ಯಾಬ್: posts.js ಮತ್ತು questions.js ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ GitHub‌ನ data ಫೋಲ್ಡರ್‌ಗೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.</li></ol>
+    </div>
+  </section>
 
-  <div class="step"><h2><span>3</span>ಒಂದು ಪ್ರಶ್ನೆಯನ್ನು ಕೈಯಿಂದ ಸೇರಿಸಿ</h2>
-    <form id="one" class="form">
-      <div><label>ಪ್ರಕಾರ<select name="type"><option value="pyq">ಹಳೆಯ ಪತ್ರಿಕೆ (pyq)</option><option value="practice">ಅಭ್ಯಾಸ (practice)</option></select></label></div>
-      <div><label>ಪರೀಕ್ಷೆ<select name="exam" id="examSel"></select></label></div>
-      <div><label>ವರ್ಷ<input name="year" inputmode="numeric" placeholder="2023"></label></div>
-      <div><label>ಪತ್ರಿಕೆ<input name="paper" placeholder="1"></label></div>
-      <div><label>ಪ್ರಶ್ನೆ ಸಂಖ್ಯೆ<input name="qno" inputmode="numeric"></label></div>
-      <div><label>ವಿಷಯ<select name="subject" id="subSel"></select></label></div>
-      <div><label>ಉಪವಿಷಯ<input name="topic"></label></div>
-      <div><label>ಪ್ರಚಲಿತ ತಿಂಗಳು (YYYY-MM)<input name="ca_month" placeholder="2026-11"></label></div>
-      <div class="w"><label>ಪ್ರಶ್ನೆ<textarea name="question" required></textarea></label></div>
-      <div><label>ಆಯ್ಕೆ 1<input name="option1" required></label></div>
-      <div><label>ಆಯ್ಕೆ 2<input name="option2" required></label></div>
-      <div><label>ಆಯ್ಕೆ 3<input name="option3" required></label></div>
-      <div><label>ಆಯ್ಕೆ 4<input name="option4" required></label></div>
-      <div><label>ಸರಿ ಉತ್ತರ<select name="answer"><option>1</option><option>2</option><option>3</option><option>4</option></select></label></div>
-      <div><label>ಸ್ಥಿತಿ<select name="status"><option value="draft">ಕರಡು (ಸೈಟ್‌ನಲ್ಲಿ ಕಾಣದು)</option><option value="verified">ಪರಿಶೀಲಿತ (ಪ್ರಕಟಿಸು)</option></select></label></div>
-      <div class="w"><label>ಉತ್ತರದ ಮೂಲ (ಉದಾ: KEA ಅಂತಿಮ ಕೀ ಉತ್ತರ, ದಿನಾಂಕ)<input name="source"></label></div>
-      <div class="w"><label>ವಿವರಣೆ (ನಿಮ್ಮ ಸ್ವಂತ ಬರಹ)<textarea name="explanation"></textarea></label></div>
-      <div class="w row"><button type="submit">ಸೇರಿಸಿ</button><span id="oneMsg"></span></div>
-    </form>
-  </div>
+  <!-- 2 posts -->
+  <section id="t-posts" hidden>
+    <div class="step">
+      <div class="row"><select id="fType" style="max-width:220px"><option value="">ಎಲ್ಲಾ ವಿಭಾಗ</option><option value="ca">ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ</option><option value="job">ಉದ್ಯೋಗ ಮಾಹಿತಿ</option><option value="study">ಅಧ್ಯಯನ ಸಾಮಗ್ರಿ</option></select>
+        <select id="fStatus" style="max-width:180px"><option value="">ಎಲ್ಲಾ ಸ್ಥಿತಿ</option><option value="draft">ಕರಡು</option><option value="published">ಪ್ರಕಟಿತ</option></select>
+        <input id="fText" placeholder="ಹುಡುಕಿ…" style="max-width:240px"><button id="newPost">+ ಹೊಸ ಲೇಖನ</button></div>
+      <div class="scroll"><table><thead><tr><th>ದಿನಾಂಕ</th><th>ವಿಭಾಗ</th><th>ಶೀರ್ಷಿಕೆ</th><th>ಸ್ಥಿತಿ</th><th></th></tr></thead><tbody id="postRows"></tbody></table></div>
+    </div>
+    <div class="step" id="editor" hidden>
+      <h2 id="edTitle">ಲೇಖನ</h2>
+      <div class="ed">
+        <form id="pForm" class="form">
+          <input type="hidden" name="id">
+          <div><label>ವಿಭಾಗ<select name="type"><option value="ca">ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ</option><option value="job">ಉದ್ಯೋಗ ಮಾಹಿತಿ</option><option value="study">ಅಧ್ಯಯನ ಸಾಮಗ್ರಿ</option></select></label></div>
+          <div><label>ದಿನಾಂಕ<input name="date" type="date" required></label></div>
+          <div class="w"><label>ಶೀರ್ಷಿಕೆ<input name="title" required></label></div>
+          <div class="w"><label>ಪುಟದ ವಿಳಾಸ (slug – ಇಂಗ್ಲಿಷ್ ಸಣ್ಣ ಅಕ್ಷರ, ಉದಾ: rbi-repo-rate-december-2026; ಖಾಲಿ ಬಿಟ್ಟರೆ ತಾನಾಗಿಯೇ)<input name="slug" pattern="[a-z0-9][a-z0-9\-]*"></label></div>
+          <div class="w"><label>ಸಾರಾಂಶ (1–2 ವಾಕ್ಯ; Google‌ನಲ್ಲಿ ಕಾಣುತ್ತದೆ)<textarea name="summary" style="min-height:60px"></textarea></label></div>
+          <div class="w"><label>ಲೇಖನ — ## ಉಪಶೀರ್ಷಿಕೆ, - ಪಟ್ಟಿ, **ದಪ್ಪ**, ಖಾಲಿ ಸಾಲು = ಹೊಸ ಪ್ಯಾರಾ<textarea name="body" id="pBody"></textarea></label></div>
+          <div><label>ಟ್ಯಾಗ್‌ಗಳು (ಅಲ್ಪವಿರಾಮದಿಂದ)<input name="tags" placeholder="ಕರ್ನಾಟಕ, ಆರ್ಥಿಕತೆ"></label></div>
+          <div><label>ಪರೀಕ್ಷೆಗಳು<input name="exams" placeholder="FDA, SDA"></label></div>
+          <div data-for="study"><label>ವಿಷಯ (ಅಧ್ಯಯನ)<select name="subject" id="pSubject"></select></label></div>
+          <div data-for="job"><label>ಅರ್ಜಿ ಕೊನೆಯ ದಿನಾಂಕ<input name="lastDate" type="date"></label></div>
+          <div class="w" data-for="job"><label>ವಿವರ ಪಟ್ಟಿ — ಪ್ರತಿ ಸಾಲು: ಹೆಸರು | ಮೌಲ್ಯ<textarea name="facts" placeholder="ಹುದ್ದೆಗಳ ಸಂಖ್ಯೆ | 750&#10;ವಿದ್ಯಾರ್ಹತೆ | ಪದವಿ"></textarea></label></div>
+          <div class="w"><label>ಲಿಂಕ್‌ಗಳು (ಮೂಲ / ಅಧಿಸೂಚನೆ / ಅರ್ಜಿ / PDF) — ಪ್ರತಿ ಸಾಲು: ಹೆಸರು | https://…<textarea name="links" placeholder="ಅಧಿಕೃತ ಅಧಿಸೂಚನೆ | https://kea.kar.nic.in/…"></textarea></label></div>
+          <div><label>ಸ್ಥಿತಿ<select name="status"><option value="draft">ಕರಡು</option><option value="published">ಪ್ರಕಟಿತ</option></select></label></div>
+          <div class="w row"><button type="submit">ಉಳಿಸಿ</button><button type="button" class="ghost" id="edClose">ಮುಚ್ಚಿ</button><span id="pMsg"></span></div>
+        </form>
+        <div><h3>ಮುನ್ನೋಟ</h3><div class="prev" id="pPrev"></div></div>
+      </div>
+    </div>
+  </section>
 
-  <div class="step"><h2><span>4</span>ಹೊಸ questions.js ಪಡೆಯಿರಿ</h2>
-    <div class="kv" id="sum"></div>
-    <div id="bySub" class="box mute"></div>
-    <div class="row"><button id="dl">questions.js ಡೌನ್‌ಲೋಡ್</button><button class="ghost" id="cp">ಪಠ್ಯ ನಕಲಿಸಿ</button><button class="ghost" id="toXl">ಎಲ್ಲಾ ಪ್ರಶ್ನೆಗಳನ್ನು Excel ಆಗಿ ಪಡೆಯಿರಿ</button></div>
-    <p class="mute">GitHub‌ನಲ್ಲಿ: ರೆಪೊ → data ಫೋಲ್ಡರ್ → Add file → Upload files → ಈ questions.js → Commit. ಒಂದೆರಡು ನಿಮಿಷದಲ್ಲಿ ಸೈಟ್‌ನಲ್ಲಿ ಕಾಣುತ್ತದೆ.</p>
-    <p id="dlMsg"></p>
-  </div>
+  <!-- 3 questions -->
+  <section id="t-qs" hidden>
+    <div class="step"><h2>ಕರಡು ಪ್ರಶ್ನೆಗಳ ಪರಿಶೀಲನೆ</h2>
+      <p class="mute">ಉತ್ತರ ಮೂಲದೊಂದಿಗೆ ಹೊಂದುತ್ತದೆ ಎಂದು ಖಚಿತವಾದ ನಂತರವೇ ಪ್ರಕಟಿಸಿ. ಸಂದೇಹವಿದ್ದರೆ ಅಳಿಸಿ.</p>
+      <div id="qReview"></div>
+    </div>
+    <div class="step"><h2>Excel ಫೈಲ್‌ನಿಂದ ಪ್ರಶ್ನೆಗಳು</h2>
+      <p class="mute">questions_template.xlsx ಮಾದರಿ ಬಳಸಿ (.xlsx ಅಥವಾ .csv). ದೋಷ ಇರುವ ಸಾಲುಗಳನ್ನು ಸೇರಿಸುವುದಿಲ್ಲ — ಕಾರಣ ಕೆಳಗೆ ಕಾಣುತ್ತದೆ.</p>
+      <input type="file" id="xl" accept=".xlsx,.xls,.csv"><div id="xlOut"></div>
+    </div>
+    <div class="step"><h2 id="oneTitle">ಒಂದು ಪ್ರಶ್ನೆ ಸೇರಿಸಿ / ತಿದ್ದಿ</h2>
+      <form id="one" class="form">
+        <input type="hidden" name="id">
+        <div><label>ಪ್ರಕಾರ<select name="type"><option value="pyq">ಹಳೆಯ ಪತ್ರಿಕೆ (pyq)</option><option value="practice">ಅಭ್ಯಾಸ (practice)</option></select></label></div>
+        <div><label>ಪರೀಕ್ಷೆ<select name="exam" id="examSel"></select></label></div>
+        <div><label>ವರ್ಷ<input name="year" inputmode="numeric" placeholder="2023"></label></div>
+        <div><label>ಪತ್ರಿಕೆ<input name="paper" placeholder="1"></label></div>
+        <div><label>ಪ್ರಶ್ನೆ ಸಂಖ್ಯೆ<input name="qno" inputmode="numeric"></label></div>
+        <div><label>ವಿಷಯ<select name="subject" id="subSel"></select></label></div>
+        <div><label>ಉಪವಿಷಯ<input name="topic"></label></div>
+        <div><label>ಪ್ರಚಲಿತ ದಿನಾಂಕ/ತಿಂಗಳು<input name="ca_month" placeholder="2026-12-05 ಅಥವಾ 2026-12"></label></div>
+        <div class="w"><label>ಪ್ರಶ್ನೆ<textarea name="question" required></textarea></label></div>
+        <div><label>ಆಯ್ಕೆ 1<input name="option1" required></label></div>
+        <div><label>ಆಯ್ಕೆ 2<input name="option2" required></label></div>
+        <div><label>ಆಯ್ಕೆ 3<input name="option3" required></label></div>
+        <div><label>ಆಯ್ಕೆ 4<input name="option4" required></label></div>
+        <div><label>ಸರಿ ಉತ್ತರ<select name="answer"><option>1</option><option>2</option><option>3</option><option>4</option></select></label></div>
+        <div><label>ಸ್ಥಿತಿ<select name="status"><option value="draft">ಕರಡು (ಸೈಟ್‌ನಲ್ಲಿ ಕಾಣದು)</option><option value="verified">ಪರಿಶೀಲಿತ (ಪ್ರಕಟಿಸು)</option></select></label></div>
+        <div class="w"><label>ಉತ್ತರದ ಮೂಲ (ಉದಾ: KEA ಅಂತಿಮ ಕೀ ಉತ್ತರ, ದಿನಾಂಕ / PIB ಲಿಂಕ್)<input name="source"></label></div>
+        <div class="w"><label>ವಿವರಣೆ (ನಿಮ್ಮ ಸ್ವಂತ ಬರಹ)<textarea name="explanation"></textarea></label></div>
+        <div class="w row"><button type="submit">ಉಳಿಸಿ</button><button type="button" class="ghost" id="oneReset">ಹೊಸದು</button><span id="oneMsg"></span></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 4 publish -->
+  <section id="t-pub" hidden>
+    <div class="step"><h2>ಸೈಟ್‌ಗೆ ಪ್ರಕಟಿಸಿ</h2>
+      <div class="kv" id="sum"></div>
+      <div id="bySub" class="box mute"></div>
+      <div class="row"><label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="dropDemo"> ಡೆಮೊ ಪ್ರಶ್ನೆ ಮತ್ತು ಲೇಖನಗಳನ್ನು ತೆಗೆದುಹಾಕಿ</label></div>
+      <h3>ಲೇಖನಗಳು → data/posts.js</h3>
+      <div class="row"><button id="dlP">posts.js ಡೌನ್‌ಲೋಡ್</button><button class="ghost" id="cpP">ಪಠ್ಯ ನಕಲಿಸಿ</button></div>
+      <h3>ಪ್ರಶ್ನೆಗಳು → data/questions.js</h3>
+      <div class="row"><button id="dlQ">questions.js ಡೌನ್‌ಲೋಡ್</button><button class="ghost" id="cpQ">ಪಠ್ಯ ನಕಲಿಸಿ</button><button class="ghost" id="toXl">ಎಲ್ಲಾ ಪ್ರಶ್ನೆಗಳು Excel ಆಗಿ</button></div>
+      <p class="mute">GitHub: ರೆಪೊ → <b>data</b> ಫೋಲ್ಡರ್ → Add file → Upload files → ಎರಡೂ ಫೈಲ್ → Commit changes. 1–2 ನಿಮಿಷದಲ್ಲಿ ಎಲ್ಲಾ ಪುಟಗಳು ತಾನಾಗಿಯೇ ನವೀಕರಣಗೊಳ್ಳುತ್ತವೆ (Actions ಟ್ಯಾಬ್‌ನಲ್ಲಿ ✓ ಕಾಣುತ್ತದೆ).</p>
+      <p id="dlMsg"></p>
+    </div>
+    <div class="step"><h2>ಬೇರೆ ಫೈಲ್‌ನಿಂದ ಲೋಡ್ ಮಾಡಿ (ಐಚ್ಛಿಕ)</h2>
+      <p class="mute">ಸೈಟ್‌ನ ಫೈಲ್‌ಗಳು ತಾನಾಗಿಯೇ ಲೋಡ್ ಆಗುತ್ತವೆ. ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿರುವ ಫೈಲ್ ಬಳಸಬೇಕಾದರೆ ಮಾತ್ರ.</p>
+      <div class="row"><label style="flex:1">posts.js<input type="file" id="fileP" accept=".js,.json"></label><label style="flex:1">questions.js<input type="file" id="fileQ" accept=".js,.json"></label></div>
+    </div>
+  </section>
 </div>
 
 <script src="data/exams.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 {
-const EXAMS = window.EXAMS || [], SUBJECTS = window.SUBJECTS || [];
-const CODES = EXAMS.map(e => e.code);
+const EXAMS = window.EXAMS || [], SUBJECTS = window.SUBJECTS || [], CODES = EXAMS.map(e => e.code);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
-let bank = new Map(); // id -> question
+const clean = v => String(v ?? '').replace(/\s+/g, ' ').trim();
+const isDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s);
+const TYPES = { ca: 'ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ', job: 'ಉದ್ಯೋಗ ಮಾಹಿತಿ', study: 'ಅಧ್ಯಯನ ಸಾಮಗ್ರಿ' };
+function hash(s) { let h = 5381; for (const ch of s) h = ((h * 33) ^ ch.codePointAt(0)) >>> 0; return h.toString(36); }
+function today() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+let bank = new Map(), posts = new Map(), editingQ = null, dirty = false;
 
-/* ---- parse / write questions.js ---- */
-function parseBank(text) {
-  const a = text.indexOf('['), b = text.lastIndexOf(']');
-  if (a < 0 || b < a) throw new Error('ಪ್ರಶ್ನೆ ಪಟ್ಟಿ ಕಾಣಲಿಲ್ಲ');
-  const arr = JSON.parse(text.slice(a, b + 1));
-  if (!Array.isArray(arr)) throw new Error('ಪಟ್ಟಿ ಅಲ್ಲ');
-  return arr;
+/* ---------- tabs ---------- */
+document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => showTab(b.dataset.t));
+function showTab(t) {
+  document.querySelectorAll('[data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  ['daily', 'posts', 'qs', 'pub'].forEach(k => $('t-' + k).hidden = k !== t);
+  if (t === 'posts') renderPosts(); if (t === 'qs') renderReview(); if (t === 'pub') summary();
 }
-function bankText() {
-  const list = [...bank.values()].filter(q => !($('dropDemo').checked && q.type === 'demo'));
+
+/* ---------- file text <-> arrays ---------- */
+function parseArr(text) {
+  const a = text.indexOf('['), b = text.lastIndexOf(']');
+  if (a < 0 || b < a) throw new Error('ಪಟ್ಟಿ ಕಾಣಲಿಲ್ಲ');
+  const arr = JSON.parse(text.slice(a, b + 1)); if (!Array.isArray(arr)) throw new Error('ಪಟ್ಟಿ ಅಲ್ಲ'); return arr;
+}
+const drop = x => $('dropDemo').checked && (x.type === 'demo' || x.demo);
+function qText() {
+  const list = [...bank.values()].filter(q => !drop(q));
   list.sort((x, y) => (x.exam || '').localeCompare(y.exam || '') || String(y.year).localeCompare(String(x.year)) || String(x.paper).localeCompare(String(y.paper)) || (+x.qno || 0) - (+y.qno || 0) || x.id.localeCompare(y.id));
   return { list, text: '/* ಪ್ರಶ್ನೆ ಭಂಡಾರ — ಇದನ್ನು admin.html ಮೂಲಕ ತಯಾರಿಸಿ. ಕೈಯಿಂದ ಬದಲಿಸಬೇಡಿ. */\nwindow.QUESTIONS = [\n' + list.map(q => JSON.stringify(q)).join(',\n') + '\n];\n' };
 }
-function setBank(arr, label) {
-  bank = new Map(arr.map(q => [q.id, q]));
-  const demo = arr.filter(q => q.type === 'demo').length;
-  $('curInfo').innerHTML = `<span class="ok">✓</span> ${esc(label)}: <b>${arr.length}</b> ಪ್ರಶ್ನೆಗಳು${demo ? ` (ಡೆಮೊ ${demo})` : ''}`;
-  $('dropDemo').checked = demo > 0 && demo < arr.length;
-  summary();
+function pText() {
+  const list = [...posts.values()].filter(p => !drop(p)).sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+  return { list, text: '/* ಲೇಖನಗಳು (ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ, ಉದ್ಯೋಗ, ಅಧ್ಯಯನ) — admin.html ಮೂಲಕ ತಯಾರಿಸಿ. */\nwindow.POSTS = [\n' + list.map(p => JSON.stringify(p)).join(',\n') + '\n];\n' };
 }
 
-/* ---- normalise + validate one row ---- */
+/* ---------- question rules ---------- */
 const ANS = { '1':1,'2':2,'3':3,'4':4,'a':1,'b':2,'c':3,'d':4,'ಅ':1,'ಆ':2,'ಇ':3,'ಈ':4 };
-const clean = v => String(v ?? '').replace(/\s+/g, ' ').trim();
-function hash(s) { let h = 5381; for (const ch of s) h = ((h * 33) ^ ch.codePointAt(0)) >>> 0; return h.toString(36).toUpperCase(); }
-function normalise(r) {
-  const errs = [], warns = [];
-  const g = k => clean(r[k]);
-  const q = {
-    id: g('id'), type: (g('type') || 'pyq').toLowerCase(), exam: g('exam').toUpperCase(), year: g('year'), paper: g('paper'),
+function normQ(r) {
+  const errs = [], warns = [], g = k => clean(r[k]);
+  const q = { id: g('id'), type: (g('type') || 'pyq').toLowerCase(), exam: g('exam').toUpperCase(), year: g('year'), paper: g('paper'),
     qno: g('qno') ? +g('qno') : '', subject: g('subject'), topic: g('topic'), q: String(r.question ?? '').trim(),
     o: [g('option1'), g('option2'), g('option3'), g('option4')], a: ANS[g('answer').toLowerCase()] || 0,
-    status: (g('status') || 'draft').toLowerCase(), source: g('source'), exp: String(r.explanation ?? '').trim(), ca: g('ca_month')
-  };
+    status: (g('status') || 'draft').toLowerCase(), source: g('source'), exp: String(r.explanation ?? '').trim(), ca: g('ca_month') };
   if (!q.q) errs.push('ಪ್ರಶ್ನೆ ಖಾಲಿ');
   q.o.forEach((o, i) => { if (!o) errs.push(`ಆಯ್ಕೆ ${i + 1} ಖಾಲಿ`); });
-  if (new Set(q.o.map(o => o.toLowerCase())).size < 4 && q.o.every(Boolean)) errs.push('ಎರಡು ಆಯ್ಕೆಗಳು ಒಂದೇ ಆಗಿವೆ');
+  if (q.o.every(Boolean) && new Set(q.o.map(o => o.toLowerCase())).size < 4) errs.push('ಎರಡು ಆಯ್ಕೆಗಳು ಒಂದೇ ಆಗಿವೆ');
   if (!q.a) errs.push('ಸರಿ ಉತ್ತರ 1, 2, 3 ಅಥವಾ 4 ಆಗಿರಬೇಕು');
   if (!SUBJECTS.includes(q.subject)) errs.push(`ವಿಷಯ "${q.subject}" ಪಟ್ಟಿಯಲ್ಲಿಲ್ಲ`);
   if (!['pyq','practice','demo'].includes(q.type)) errs.push('type: pyq / practice ಮಾತ್ರ');
@@ -149,97 +228,221 @@ function normalise(r) {
   }
   if (q.status === 'verified' && !q.source) errs.push('ಪರಿಶೀಲಿತ ಪ್ರಶ್ನೆಗೆ ಉತ್ತರದ ಮೂಲ ಬೇಕು');
   if (q.subject === 'ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ') {
-    const m = q.ca.match(/^(\d{4})-(\d{1,2})$/);
-    if (!m || +m[2] < 1 || +m[2] > 12) errs.push('ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನಕ್ಕೆ ca_month (ಉದಾ: 2026-11) ಬೇಕು'); else q.ca = `${m[1]}-${m[2].padStart(2, '0')}`;
+    const m = q.ca.match(/^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?$/);
+    if (!m || +m[2] < 1 || +m[2] > 12 || (m[3] && (+m[3] < 1 || +m[3] > 31))) errs.push('ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನಕ್ಕೆ ca_month (ಉದಾ: 2026-12 ಅಥವಾ 2026-12-05) ಬೇಕು');
+    else q.ca = `${m[1]}-${m[2].padStart(2, '0')}` + (m[3] ? '-' + m[3].padStart(2, '0') : '');
   }
   if (q.status === 'draft') warns.push('ಕರಡು — ಸೈಟ್‌ನಲ್ಲಿ ಕಾಣದು');
   if (!q.exp) warns.push('ವಿವರಣೆ ಇಲ್ಲ');
-  if (!q.id) q.id = q.type === 'pyq' && !errs.length ? `${q.exam}-${q.year}-P${q.paper}-${String(q.qno).padStart(3, '0')}` : `PR-${hash(q.q + '|' + q.o.join('|'))}`;
+  if (!q.id) q.id = q.type === 'pyq' && !errs.length ? `${q.exam}-${q.year}-P${q.paper}-${String(q.qno).padStart(3, '0')}` : `PR-${hash(q.q + '|' + q.o.join('|')).toUpperCase()}`;
   return { q, errs, warns };
 }
+const qToRow = q => ({ id: q.id, type: q.type, exam: q.exam, year: q.year, paper: q.paper, qno: q.qno, subject: q.subject, topic: q.topic,
+  question: q.q, option1: q.o[0], option2: q.o[1], option3: q.o[2], option4: q.o[3], answer: q.a, status: q.status, source: q.source, explanation: q.exp, ca_month: q.ca });
 
-/* ---- excel import ---- */
-$('xl').onchange = async e => {
-  const f = e.target.files[0]; if (!f) return;
-  const out = $('xlOut');
-  if (!window.XLSX) { out.innerHTML = '<p class="bad">Excel ಓದುವ ಸಾಧನ ಲೋಡ್ ಆಗಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಪುಟವನ್ನು ಮತ್ತೆ ತೆರೆಯಿರಿ.</p>'; return; }
+/* ---------- post rules ---------- */
+const splitList = v => (Array.isArray(v) ? v : String(v ?? '').split(/[,،]/)).map(clean).filter(Boolean);
+const pairs = v => Array.isArray(v) ? v : String(v ?? '').split('\n').map(l => l.split('|').map(clean)).filter(x => x[0]);
+function normP(p) {
+  const errs = [];
+  const o = { id: clean(p.id), type: clean(p.type) || 'ca', slug: clean(p.slug).toLowerCase(), title: clean(p.title), date: clean(p.date) || today(),
+    summary: clean(p.summary), body: String(p.body ?? '').replace(/\r/g, '').trim(), tags: splitList(p.tags), exams: splitList(p.exams).map(x => x.toUpperCase()),
+    subject: clean(p.subject), lastDate: clean(p.lastDate), facts: pairs(p.facts).filter(x => x[0]).map(x => [clean(x[0]), clean(x[1])]),
+    links: (Array.isArray(p.links) ? p.links.map(l => [l.label, l.url]) : pairs(p.links)).map(([label, url]) => ({ label: clean(label), url: clean(url) })).filter(l => l.label || l.url),
+    status: clean(p.status) === 'published' ? 'published' : 'draft', demo: !!p.demo, updated: today() };
+  if (!TYPES[o.type]) errs.push('ವಿಭಾಗ ca / job / study ಆಗಿರಬೇಕು');
+  if (!o.title) errs.push('ಶೀರ್ಷಿಕೆ ಖಾಲಿ');
+  if (!isDate(o.date)) errs.push('ದಿನಾಂಕ YYYY-MM-DD ಆಗಿರಬೇಕು');
+  if (!o.slug) o.slug = `${o.date}-${hash(o.title)}`;
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(o.slug)) errs.push('slug: ಇಂಗ್ಲಿಷ್ ಸಣ್ಣ ಅಕ್ಷರ, ಅಂಕಿ ಮತ್ತು - ಮಾತ್ರ');
+  if (o.lastDate && !isDate(o.lastDate)) errs.push('ಕೊನೆಯ ದಿನಾಂಕ YYYY-MM-DD ಆಗಿರಬೇಕು');
+  o.links.forEach(l => { if (!/^(https?:\/\/|pdf\/)/i.test(l.url)) errs.push(`ಲಿಂಕ್ "${l.label}" https:// ಅಥವಾ pdf/ ನಿಂದ ಆರಂಭವಾಗಬೇಕು`); });
+  if (o.status === 'published' && o.type === 'ca' && !o.links.length) errs.push('ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ ಲೇಖನಕ್ಕೆ ಕನಿಷ್ಠ ಒಂದು ಮೂಲದ ಲಿಂಕ್ ಬೇಕು');
+  if (!o.id) o.id = `${o.type}-${o.slug}`;
+  const clash = [...posts.values()].find(x => x.id !== o.id && x.type === o.type && x.slug === o.slug);
+  if (clash) errs.push(`ಇದೇ slug "${o.slug}" ಮತ್ತೊಂದು ಲೇಖನಕ್ಕಿದೆ`);
+  return { p: o, errs };
+}
+
+/* text format preview (same rules as build.js) */
+function inline(t) { return t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>'); }
+function md(src) {
+  const out = []; let para = [], list = null;
+  const fp = () => { if (para.length) { out.push('<p>' + inline(esc(para.join(' '))) + '</p>'); para = []; } };
+  const fl = () => { if (list) { out.push('<ul>' + list.map(x => '<li>' + inline(esc(x)) + '</li>').join('') + '</ul>'); list = null; } };
+  for (const raw of String(src || '').split('\n')) { const l = raw.trim(); let m;
+    if (!l) { fp(); fl(); continue; }
+    if ((m = l.match(/^(#{2,3})\s+(.*)$/))) { fp(); fl(); out.push(`<h${m[1].length}>${inline(esc(m[2]))}</h${m[1].length}>`); continue; }
+    if ((m = l.match(/^[-*•]\s+(.*)$/))) { fp(); (list || (list = [])).push(m[1]); continue; }
+    fl(); para.push(l); }
+  fp(); fl(); return out.join('');
+}
+
+/* ---------- 1. daily draft ---------- */
+$('dailyFile').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return; const out = $('dailyOut');
   try {
-    const wb = XLSX.read(await f.arrayBuffer(), { type: 'array' });
-    const sh = wb.Sheets['ಪ್ರಶ್ನೆಗಳು'] || wb.Sheets[wb.SheetNames[0]];
-    const rows = XLSX.utils.sheet_to_json(sh, { defval: '', raw: false }).filter(r => Object.values(r).some(v => clean(v)));
-    const known = new Map([...bank.values()].map(q => [clean(q.q).toLowerCase(), q.id]));
-    let added = 0, updated = 0; const bad = [], warn = [], seen = new Set();
-    rows.forEach((r, i) => {
-      const { q, errs, warns } = normalise(r), line = i + 2;
-      if (seen.has(q.id)) errs.push(`ಇದೇ ID (${q.id}) ಈ ಫೈಲ್‌ನಲ್ಲಿ ಮತ್ತೊಮ್ಮೆ ಇದೆ`);
-      if (errs.length) { bad.push([line, q.q, errs.join('; ')]); return; }
-      seen.add(q.id);
-      const dup = known.get(clean(q.q).toLowerCase());
-      if (dup && dup !== q.id) warns.push(`ಇದೇ ಪ್ರಶ್ನೆ ${dup} ಆಗಿ ಈಗಾಗಲೇ ಇದೆ`);
-      if (warns.length) warn.push([line, q.q, warns.join('; ')]);
-      bank.has(q.id) ? updated++ : added++;
-      bank.set(q.id, q);
-    });
-    const tbl = (rs, cls) => `<div class="scroll"><table><thead><tr><th>ಸಾಲು</th><th>ಪ್ರಶ್ನೆ</th><th>ಕಾರಣ</th></tr></thead><tbody>${rs.map(([l, t, m]) => `<tr><td>${l}</td><td>${esc(String(t).slice(0, 80))}</td><td class="${cls}">${esc(m)}</td></tr>`).join('')}</tbody></table></div>`;
-    out.innerHTML = `<div class="box"><span class="ok">ಹೊಸದು: <b>${added}</b></span> · ನವೀಕರಿಸಿದ್ದು: <b>${updated}</b> · <span class="bad">ದೋಷದಿಂದ ಬಿಟ್ಟದ್ದು: <b>${bad.length}</b></span> · <span class="warn">ಎಚ್ಚರಿಕೆ: <b>${warn.length}</b></span></div>
-      ${bad.length ? '<h3 class="bad">ದೋಷಗಳು — Excel‌ನಲ್ಲಿ ಸರಿಪಡಿಸಿ ಮತ್ತೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ</h3>' + tbl(bad, 'bad') : ''}
-      ${warn.length ? '<h3 class="warn">ಎಚ್ಚರಿಕೆಗಳು (ಸೇರಿಸಲಾಗಿದೆ)</h3>' + tbl(warn, 'warn') : ''}`;
-    summary();
+    const d = JSON.parse(await f.text()); let pa = 0, ps = 0, qa = 0, qs = 0; const bad = [];
+    (d.posts || []).forEach((raw, i) => { const { p, errs } = normP({ ...raw, status: 'draft' });
+      if (errs.length) { bad.push(`ಲೇಖನ ${i + 1} "${raw.title || ''}": ${errs.join('; ')}`); return; }
+      if (posts.has(p.id)) { ps++; return; } posts.set(p.id, p); pa++; });
+    (d.questions || []).forEach((raw, i) => { const { q, errs } = normQ({ ...raw, status: 'draft' });
+      if (errs.length) { bad.push(`ಪ್ರಶ್ನೆ ${i + 1}: ${errs.join('; ')}`); return; }
+      if (bank.has(q.id)) { qs++; return; } bank.set(q.id, q); qa++; });
+    out.innerHTML = `<div class="box"><span class="ok">ಹೊಸ ಕರಡು ಲೇಖನ: <b>${pa}</b> · ಹೊಸ ಕರಡು ಪ್ರಶ್ನೆ: <b>${qa}</b></span>${ps || qs ? ` · ಈಗಾಗಲೇ ಇದ್ದದ್ದು (ಬಿಡಲಾಗಿದೆ): ${ps + qs}` : ''}</div>
+      ${bad.length ? `<div class="box bad">${bad.map(esc).join('<br>')}</div>` : ''}<div class="row"><button id="goPosts">ಲೇಖನಗಳನ್ನು ಪರಿಶೀಲಿಸಿ →</button></div>`;
+    $('goPosts').onclick = () => { $('fStatus').value = 'draft'; showTab('posts'); };
+    counts();
   } catch (err) { out.innerHTML = `<p class="bad">ಫೈಲ್ ಓದಲು ಆಗಲಿಲ್ಲ: ${esc(err.message)}</p>`; }
   e.target.value = '';
 };
 
-/* ---- single question ---- */
-$('examSel').innerHTML = '<option value="">—</option>' + CODES.map(c => `<option>${esc(c)}</option>`).join('');
-$('subSel').innerHTML = SUBJECTS.map(s => `<option>${esc(s)}</option>`).join('');
-$('one').onsubmit = e => {
+/* ---------- 2. posts ---------- */
+$('pSubject').innerHTML = '<option value="">—</option>' + SUBJECTS.map(s => `<option>${esc(s)}</option>`).join('');
+['fType', 'fStatus'].forEach(id => $(id).onchange = renderPosts); $('fText').oninput = renderPosts;
+function renderPosts() {
+  const t = $('fType').value, s = $('fStatus').value, x = $('fText').value.trim().toLowerCase();
+  const list = [...posts.values()].filter(p => (!t || p.type === t) && (!s || p.status === s) && (!x || (p.title + ' ' + p.summary).toLowerCase().includes(x)))
+    .sort((a, b) => (a.status === 'draft' ? 0 : 1) - (b.status === 'draft' ? 0 : 1) || b.date.localeCompare(a.date));
+  $('postRows').innerHTML = list.length ? list.map(p => `<tr><td style="white-space:nowrap">${esc(p.date)}</td><td>${esc(TYPES[p.type] || p.type)}</td><td>${esc(p.title)}${p.demo ? ' <span class="pill">ಡೆಮೊ</span>' : ''}</td>
+    <td><span class="pill ${p.status === 'draft' ? 'd' : 'p'}">${p.status === 'draft' ? 'ಕರಡು' : 'ಪ್ರಕಟಿತ'}</span></td>
+    <td style="white-space:nowrap"><button class="sm ghost" data-ed="${esc(p.id)}">ತೆರೆ</button> <button class="sm ${p.status === 'draft' ? 'okb' : 'ghost'}" data-st="${esc(p.id)}">${p.status === 'draft' ? 'ಪ್ರಕಟಿಸು' : 'ಕರಡು ಮಾಡು'}</button> <button class="sm danger" data-del="${esc(p.id)}">ಅಳಿಸು</button></td></tr>`).join('')
+    : '<tr><td colspan="5" class="mute">ಲೇಖನಗಳಿಲ್ಲ</td></tr>';
+  $('postRows').querySelectorAll('[data-ed]').forEach(b => b.onclick = () => openEditor(posts.get(b.dataset.ed)));
+  $('postRows').querySelectorAll('[data-st]').forEach(b => b.onclick = () => {
+    const p = posts.get(b.dataset.st), nxt = { ...p, status: p.status === 'draft' ? 'published' : 'draft' };
+    const { p: o, errs } = normP(nxt); if (errs.length) { openEditor(p); $('pMsg').innerHTML = `<span class="bad">${esc(errs.join('; '))}</span>`; return; }
+    posts.set(o.id, o); renderPosts(); counts(); });
+  $('postRows').querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+    if (b.dataset.sure) { posts.delete(b.dataset.del); renderPosts(); counts(); } else { b.dataset.sure = 1; b.textContent = 'ಖಚಿತವೇ?'; } });
+}
+$('newPost').onclick = () => openEditor({ type: $('fType').value || 'ca', date: today(), status: 'draft' });
+$('edClose').onclick = () => { $('editor').hidden = true; };
+function openEditor(p) {
+  const f = $('pForm'); f.reset();
+  const v = { ...p, tags: (p.tags || []).join(', '), exams: (p.exams || []).join(', '), facts: (p.facts || []).map(x => x.join(' | ')).join('\n'), links: (p.links || []).map(l => `${l.label} | ${l.url}`).join('\n') };
+  ['id','type','date','title','slug','summary','body','tags','exams','subject','lastDate','facts','links','status'].forEach(k => { if (f.elements[k]) f.elements[k].value = v[k] ?? ''; });
+  $('edTitle').textContent = p.id ? 'ಲೇಖನ ತಿದ್ದಿ' : 'ಹೊಸ ಲೇಖನ'; $('pMsg').textContent = '';
+  $('editor').hidden = false; preview(); $('editor').scrollIntoView({ behavior: 'smooth' });
+}
+function preview() {
+  const f = $('pForm'), r = Object.fromEntries(new FormData(f).entries());
+  f.querySelectorAll('[data-for]').forEach(el => el.hidden = el.dataset.for !== r.type);
+  const links = pairs(r.links).map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join(' · ');
+  const facts = pairs(r.facts).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('');
+  $('pPrev').innerHTML = `<h2>${esc(r.title || 'ಶೀರ್ಷಿಕೆ')}</h2><p class="mute">${esc(r.date)} · ${esc(TYPES[r.type])}</p>${r.summary ? `<p><i>${esc(r.summary)}</i></p>` : ''}
+    ${r.type === 'job' && facts ? `<table>${facts}</table>` : ''}${md(r.body)}${links ? `<p><b>ಲಿಂಕ್:</b> ${links}</p>` : ''}`;
+}
+$('pForm').oninput = preview; $('pForm').onchange = preview;
+$('pForm').onsubmit = e => {
   e.preventDefault();
-  const r = Object.fromEntries(new FormData(e.target).entries());
-  const { q, errs } = normalise(r);
-  if (errs.length) { $('oneMsg').innerHTML = `<span class="bad">${esc(errs.join('; '))}</span>`; return; }
-  const was = bank.has(q.id); bank.set(q.id, q);
-  $('oneMsg').innerHTML = `<span class="ok">✓ ${was ? 'ನವೀಕರಿಸಲಾಗಿದೆ' : 'ಸೇರಿಸಲಾಗಿದೆ'}: ${esc(q.id)}</span>`;
-  ['question','option1','option2','option3','option4','explanation','qno'].forEach(n => e.target.elements[n].value = '');
-  summary();
+  const r = Object.fromEntries(new FormData(e.target).entries()), old = posts.get(r.id);
+  const { p, errs } = normP({ ...r, demo: old ? old.demo : false });
+  if (errs.length) { $('pMsg').innerHTML = `<span class="bad">${esc(errs.join('; '))}</span>`; return; }
+  if (old && old.id !== p.id) posts.delete(old.id);
+  posts.set(p.id, p); e.target.elements.id.value = p.id; e.target.elements.slug.value = p.slug;
+  $('pMsg').innerHTML = `<span class="ok">✓ ಉಳಿಸಲಾಗಿದೆ (${p.status === 'draft' ? 'ಕರಡು' : 'ಪ್ರಕಟಿತ'}). ಸೈಟ್‌ಗೆ ಹೋಗಲು "ಪ್ರಕಟಿಸಿ" ಟ್ಯಾಬ್.</span>`;
+  renderPosts(); counts();
 };
 
-/* ---- summary + output ---- */
+/* ---------- 3. questions ---------- */
+$('examSel').innerHTML = '<option value="">—</option>' + CODES.map(c => `<option>${esc(c)}</option>`).join('');
+$('subSel').innerHTML = SUBJECTS.map(s => `<option>${esc(s)}</option>`).join('');
+function renderReview() {
+  const d = [...bank.values()].filter(q => q.status === 'draft');
+  $('qReview').innerHTML = d.length ? `<p class="mute">${d.length} ಕರಡು ಪ್ರಶ್ನೆಗಳು${d.length > 40 ? ' (ಮೊದಲ 40 ತೋರಿಸಲಾಗಿದೆ)' : ''}</p>` + d.slice(0, 40).map(q => {
+    const src = /^https?:\/\//.test(q.source) ? `<a href="${esc(q.source)}" target="_blank" rel="noopener">${esc(q.source)}</a>` : esc(q.source || '— ಮೂಲ ಇಲ್ಲ —');
+    return `<div class="qr"><div class="mute">${esc(q.subject)}${q.ca ? ' · ' + esc(q.ca) : ''}${q.exam ? ' · ' + esc(q.exam + ' ' + q.year) : ''} · ${esc(q.id)}</div><b>${esc(q.q)}</b>
+      <ol>${q.o.map((o, k) => `<li class="${k + 1 === q.a ? 'c' : ''}">${esc(o)}${k + 1 === q.a ? ' ✓' : ''}</li>`).join('')}</ol>
+      ${q.exp ? `<div class="mute">${esc(q.exp)}</div>` : ''}<div class="mute">ಮೂಲ: ${src}</div>
+      <div class="row"><button class="sm okb" data-ok="${esc(q.id)}" ${q.source ? '' : 'disabled'}>ಸರಿ – ಪ್ರಕಟಿಸು</button><button class="sm ghost" data-edq="${esc(q.id)}">ತಿದ್ದು</button><button class="sm danger" data-delq="${esc(q.id)}">ಅಳಿಸು</button></div></div>`; }).join('')
+    : '<p class="ok">ಪರಿಶೀಲಿಸಬೇಕಾದ ಕರಡು ಪ್ರಶ್ನೆಗಳಿಲ್ಲ.</p>';
+  $('qReview').querySelectorAll('[data-ok]').forEach(b => b.onclick = () => { const q = bank.get(b.dataset.ok); bank.set(q.id, { ...q, status: 'verified' }); renderReview(); counts(); });
+  $('qReview').querySelectorAll('[data-delq]').forEach(b => b.onclick = () => { if (b.dataset.sure) { bank.delete(b.dataset.delq); renderReview(); counts(); } else { b.dataset.sure = 1; b.textContent = 'ಖಚಿತವೇ?'; } });
+  $('qReview').querySelectorAll('[data-edq]').forEach(b => b.onclick = () => editQ(bank.get(b.dataset.edq)));
+}
+function editQ(q) {
+  const f = $('one'), r = qToRow(q); Object.keys(r).forEach(k => { if (f.elements[k]) f.elements[k].value = r[k] ?? ''; });
+  editingQ = q.id; $('oneTitle').textContent = 'ಪ್ರಶ್ನೆ ತಿದ್ದಿ: ' + q.id; $('oneMsg').textContent = ''; f.scrollIntoView({ behavior: 'smooth' });
+}
+$('oneReset').onclick = () => { $('one').reset(); $('one').elements.id.value = ''; editingQ = null; $('oneTitle').textContent = 'ಒಂದು ಪ್ರಶ್ನೆ ಸೇರಿಸಿ / ತಿದ್ದಿ'; $('oneMsg').textContent = ''; };
+$('one').onsubmit = e => {
+  e.preventDefault();
+  const r = Object.fromEntries(new FormData(e.target).entries()), { q, errs } = normQ(r);
+  if (errs.length) { $('oneMsg').innerHTML = `<span class="bad">${esc(errs.join('; '))}</span>`; return; }
+  if (editingQ && editingQ !== q.id) bank.delete(editingQ);
+  const was = bank.has(q.id); bank.set(q.id, q); editingQ = q.id; e.target.elements.id.value = q.id;
+  $('oneMsg').innerHTML = `<span class="ok">✓ ${was ? 'ನವೀಕರಿಸಲಾಗಿದೆ' : 'ಸೇರಿಸಲಾಗಿದೆ'}: ${esc(q.id)}</span>`; renderReview(); counts();
+};
+$('xl').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return; const out = $('xlOut');
+  if (!window.XLSX) { out.innerHTML = '<p class="bad">Excel ಓದುವ ಸಾಧನ ಲೋಡ್ ಆಗಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಪುಟವನ್ನು ಮತ್ತೆ ತೆರೆಯಿರಿ.</p>'; return; }
+  try {
+    const wb = XLSX.read(await f.arrayBuffer(), { type: 'array' }), sh = wb.Sheets['ಪ್ರಶ್ನೆಗಳು'] || wb.Sheets[wb.SheetNames[0]];
+    const rows = XLSX.utils.sheet_to_json(sh, { defval: '', raw: false }).filter(r => Object.values(r).some(v => clean(v)));
+    const known = new Map([...bank.values()].map(q => [clean(q.q).toLowerCase(), q.id]));
+    let added = 0, updated = 0; const bad = [], warn = [], seen = new Set();
+    rows.forEach((r, i) => {
+      const { q, errs, warns } = normQ(r), line = i + 2;
+      if (seen.has(q.id)) errs.push(`ಇದೇ ID (${q.id}) ಈ ಫೈಲ್‌ನಲ್ಲಿ ಮತ್ತೊಮ್ಮೆ ಇದೆ`);
+      if (errs.length) { bad.push([line, q.q, errs.join('; ')]); return; }
+      seen.add(q.id);
+      const dup = known.get(clean(q.q).toLowerCase()); if (dup && dup !== q.id) warns.push(`ಇದೇ ಪ್ರಶ್ನೆ ${dup} ಆಗಿ ಈಗಾಗಲೇ ಇದೆ`);
+      if (warns.length) warn.push([line, q.q, warns.join('; ')]);
+      bank.has(q.id) ? updated++ : added++; bank.set(q.id, q);
+    });
+    const tbl = (rs, cls) => `<div class="scroll"><table><thead><tr><th>ಸಾಲು</th><th>ಪ್ರಶ್ನೆ</th><th>ಕಾರಣ</th></tr></thead><tbody>${rs.map(([l, t, m]) => `<tr><td>${l}</td><td>${esc(String(t).slice(0, 80))}</td><td class="${cls}">${esc(m)}</td></tr>`).join('')}</tbody></table></div>`;
+    out.innerHTML = `<div class="box"><span class="ok">ಹೊಸದು: <b>${added}</b></span> · ನವೀಕರಿಸಿದ್ದು: <b>${updated}</b> · <span class="bad">ದೋಷದಿಂದ ಬಿಟ್ಟದ್ದು: <b>${bad.length}</b></span> · <span class="warn">ಎಚ್ಚರಿಕೆ: <b>${warn.length}</b></span></div>
+      ${bad.length ? '<h3 class="bad">ದೋಷಗಳು — Excel‌ನಲ್ಲಿ ಸರಿಪಡಿಸಿ ಮತ್ತೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ</h3>' + tbl(bad, 'bad') : ''}${warn.length ? '<h3 class="warn">ಎಚ್ಚರಿಕೆಗಳು (ಸೇರಿಸಲಾಗಿದೆ)</h3>' + tbl(warn, 'warn') : ''}`;
+    renderReview(); counts();
+  } catch (err) { out.innerHTML = `<p class="bad">ಫೈಲ್ ಓದಲು ಆಗಲಿಲ್ಲ: ${esc(err.message)}</p>`; }
+  e.target.value = '';
+};
+
+/* ---------- 4. publish ---------- */
+function counts() {
+  dirty = true;
+  const pd = [...posts.values()].filter(p => p.status === 'draft').length, qd = [...bank.values()].filter(q => q.status === 'draft').length;
+  $('cntPd').hidden = !pd; $('cntPd').textContent = pd; $('cntQd').hidden = !qd; $('cntQd').textContent = qd;
+}
 function summary() {
-  const { list } = bankText();
-  const v = list.filter(q => q.status === 'verified').length;
-  $('sum').innerHTML = `<div><b>${list.length}</b><span class="mute">ಒಟ್ಟು</span></div><div><b class="ok">${v}</b><span class="mute">ಪರಿಶೀಲಿತ (ಸೈಟ್‌ನಲ್ಲಿ)</span></div><div><b class="warn">${list.length - v}</b><span class="mute">ಕರಡು</span></div>`;
-  const by = {}; list.forEach(q => { by[q.subject] = (by[q.subject] || 0) + 1; });
+  const ql = qText().list, pl = pText().list, v = ql.filter(q => q.status === 'verified').length, pp = pl.filter(p => p.status === 'published').length;
+  $('sum').innerHTML = `<div><b class="ok">${pp}</b><span class="mute">ಪ್ರಕಟಿತ ಲೇಖನ</span></div><div><b class="warn">${pl.length - pp}</b><span class="mute">ಕರಡು ಲೇಖನ</span></div>
+    <div><b class="ok">${v}</b><span class="mute">ಪರಿಶೀಲಿತ ಪ್ರಶ್ನೆ</span></div><div><b class="warn">${ql.length - v}</b><span class="mute">ಕರಡು ಪ್ರಶ್ನೆ</span></div>`;
+  const by = {}; ql.forEach(q => { by[q.subject] = (by[q.subject] || 0) + 1; });
   $('bySub').textContent = Object.entries(by).map(([s, n]) => `${s}: ${n}`).join(' · ') || 'ಪ್ರಶ್ನೆಗಳಿಲ್ಲ';
 }
 $('dropDemo').onchange = summary;
-$('dl').onclick = () => {
-  const { text } = bankText();
-  try {
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/javascript' })); a.download = 'questions.js';
-    document.body.appendChild(a); a.click(); a.remove();
-    $('dlMsg').innerHTML = '<span class="ok">ಡೌನ್‌ಲೋಡ್ ಆರಂಭವಾಗಿದೆ. ಕಾಣದಿದ್ದರೆ "ಪಠ್ಯ ನಕಲಿಸಿ" ಬಳಸಿ.</span>';
-  } catch (err) { $('dlMsg').innerHTML = '<span class="bad">ಡೌನ್‌ಲೋಡ್ ಆಗಲಿಲ್ಲ — "ಪಠ್ಯ ನಕಲಿಸಿ" ಬಳಸಿ.</span>'; }
-};
-$('cp').onclick = async () => {
-  try { await navigator.clipboard.writeText(bankText().text); $('dlMsg').innerHTML = '<span class="ok">ನಕಲಿಸಲಾಗಿದೆ — GitHub‌ನಲ್ಲಿ questions.js ತೆರೆದು Edit ಮಾಡಿ ಎಲ್ಲವನ್ನೂ ಬದಲಿಸಿ ಅಂಟಿಸಿ.</span>'; }
+function download(name, text) {
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/javascript' })); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove(); dirty = false; $('dlMsg').innerHTML = `<span class="ok">${esc(name)} ಡೌನ್‌ಲೋಡ್ ಆರಂಭವಾಗಿದೆ. ಕಾಣದಿದ್ದರೆ "ಪಠ್ಯ ನಕಲಿಸಿ" ಬಳಸಿ.</span>`; }
+  catch (err) { $('dlMsg').innerHTML = '<span class="bad">ಡೌನ್‌ಲೋಡ್ ಆಗಲಿಲ್ಲ — "ಪಠ್ಯ ನಕಲಿಸಿ" ಬಳಸಿ.</span>'; }
+}
+async function copyText(text, name) {
+  try { await navigator.clipboard.writeText(text); $('dlMsg').innerHTML = `<span class="ok">ನಕಲಿಸಲಾಗಿದೆ — GitHub‌ನಲ್ಲಿ data/${esc(name)} ತೆರೆದು ✎ Edit ಮಾಡಿ, ಎಲ್ಲವನ್ನೂ ಅಳಿಸಿ ಅಂಟಿಸಿ, Commit ಮಾಡಿ.</span>`; }
   catch (err) { $('dlMsg').innerHTML = '<span class="bad">ನಕಲಿಸಲು ಆಗಲಿಲ್ಲ.</span>'; }
-};
-$('toXl').onclick = () => {
-  if (!window.XLSX) return;
-  const rows = bankText().list.map(q => ({ id: q.id, type: q.type, exam: q.exam, year: q.year, paper: q.paper, qno: q.qno, subject: q.subject, topic: q.topic,
-    question: q.q, option1: q.o[0], option2: q.o[1], option3: q.o[2], option4: q.o[3], answer: q.a, status: q.status, source: q.source, explanation: q.exp, ca_month: q.ca }));
-  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'ಪ್ರಶ್ನೆಗಳು');
-  try { XLSX.writeFile(wb, 'all_questions.xlsx'); } catch (err) { $('dlMsg').innerHTML = '<span class="bad">ಡೌನ್‌ಲೋಡ್ ಆಗಲಿಲ್ಲ.</span>'; }
-};
+}
+$('dlP').onclick = () => download('posts.js', pText().text); $('cpP').onclick = () => copyText(pText().text, 'posts.js');
+$('dlQ').onclick = () => download('questions.js', qText().text); $('cpQ').onclick = () => copyText(qText().text, 'questions.js');
+$('toXl').onclick = () => { if (!window.XLSX) return; const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(qText().list.map(qToRow)), 'ಪ್ರಶ್ನೆಗಳು');
+  try { XLSX.writeFile(wb, 'all_questions.xlsx'); } catch (err) { $('dlMsg').innerHTML = '<span class="bad">ಡೌನ್‌ಲೋಡ್ ಆಗಲಿಲ್ಲ.</span>'; } };
+$('fileP').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { posts = new Map(parseArr(await f.text()).map(p => [p.id, p])); info(); } catch (err) { $('dlMsg').innerHTML = `<span class="bad">${esc(err.message)}</span>`; } };
+$('fileQ').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { bank = new Map(parseArr(await f.text()).map(q => [q.id, q])); info(); } catch (err) { $('dlMsg').innerHTML = `<span class="bad">${esc(err.message)}</span>`; } };
 
-/* ---- load current bank ---- */
-$('curFile').onchange = async e => {
-  const f = e.target.files[0]; if (!f) return;
-  try { setBank(parseBank(await f.text()), f.name); } catch (err) { $('curInfo').innerHTML = `<span class="bad">ಓದಲು ಆಗಲಿಲ್ಲ: ${esc(err.message)}</span>`; }
-};
-fetch('data/questions.js', { cache: 'no-store' }).then(r => r.ok ? r.text() : Promise.reject(new Error(r.status)))
-  .then(t => setBank(parseBank(t), 'ಸೈಟ್‌ನ data/questions.js'))
-  .catch(() => { $('curInfo').innerHTML = '<span class="warn">ಸೈಟ್‌ನ questions.js ತಾನಾಗಿಯೇ ಸಿಗಲಿಲ್ಲ. ಕೆಳಗೆ ಫೈಲ್ ಆಯ್ಕೆ ಮಾಡಿ, ಇಲ್ಲವಾದರೆ ಹೊಸ ಭಂಡಾರ ಆರಂಭವಾಗುತ್ತದೆ.</span>'; summary(); });
+/* ---------- load ---------- */
+function info() {
+  const dq = [...bank.values()].filter(q => q.type === 'demo').length, dp = [...posts.values()].filter(p => p.demo).length;
+  $('loadInfo').innerHTML = `ಲೋಡ್ ಆಗಿದೆ: <b>${posts.size}</b> ಲೇಖನ, <b>${bank.size}</b> ಪ್ರಶ್ನೆ${dq || dp ? ` (ಡೆಮೊ: ${dp} ಲೇಖನ, ${dq} ಪ್ರಶ್ನೆ)` : ''}. ಬದಲಾವಣೆಗಳು "ಪ್ರಕಟಿಸಿ" ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಫೈಲ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಅಪ್‌ಲೋಡ್ ಮಾಡುವವರೆಗೆ ಸೈಟ್‌ಗೆ ಹೋಗುವುದಿಲ್ಲ.`;
+  $('dropDemo').checked = (dq && dq < bank.size) || (dp && dp < posts.size) ? true : false;
+  counts(); dirty = false; summary();
+}
+const get = f => fetch('data/' + f, { cache: 'no-store' }).then(r => r.ok ? r.text() : Promise.reject(new Error(r.status))).then(parseArr).catch(() => null);
+Promise.all([get('posts.js'), get('questions.js')]).then(([p, q]) => {
+  if (p) posts = new Map(p.map(x => [x.id, x])); if (q) bank = new Map(q.map(x => [x.id, x]));
+  info(); if (!p || !q) $('loadInfo').innerHTML += ' <span class="warn">ಕೆಲವು ಫೈಲ್ ಸಿಗಲಿಲ್ಲ — "ಪ್ರಕಟಿಸಿ" ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಆಯ್ಕೆ ಮಾಡಬಹುದು.</span>';
+});
+window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
 }
 </script>
 </body>

@@ -7,124 +7,13 @@
 <meta name="description" content="GPSTR, HSTR, FDA, SDA ಸೇರಿದಂತೆ ಕರ್ನಾಟಕದ ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷೆಗಳ ಹಳೆಯ ಪ್ರಶ್ನೆಪತ್ರಿಕೆಗಳು, ಅಧಿಕೃತ ಕೀ ಉತ್ತರಗಳು, ವಿಷಯವಾರು ಟೆಸ್ಟ್ ಮತ್ತು ಮಾಕ್ ಟೆಸ್ಟ್ — ಉಚಿತ.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@600;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">
-<style>
-/* VOICE: calm, trustworthy exam hall; the answer is always exact.
-   IDEA: the OMR answer sheet — salmon-printed bubbles, ballpoint-blue fills.
-   PICTURE: the hero is an OMR strip counting down to each exam; options are OMR bubbles.
-   COLOUR and TYPE: paper white, OMR salmon fields, ballpoint blue ink; Baloo Tamma 2 titles, Noto Sans Kannada body.
-   LAYOUT: one column app, bands full width, cards in a minmax grid, sticky test bar. */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0e1422);--ink:light-dark(#141b2d,#e9edf6);--mute:light-dark(#5b6378,#9aa3b8);
---omr:light-dark(#e0566a,#ff7d8e);--field:light-dark(#fdecee,#2a1720);--line:light-dark(#f3c3ca,#4a2a35);
---pen:light-dark(#1d3fa6,#7ea0ff);--card:light-dark(#ffffff,#151d30);--soft:light-dark(#f5f6fa,#1b2438);
---ok:light-dark(#11803f,#4fd08a);--okbg:light-dark(#e4f6ea,#123222);--bad:light-dark(#c62828,#ff7a7a);--badbg:light-dark(#fdeaea,#3a1616);
---warn:light-dark(#9a5b00,#ffc062);--warnbg:light-dark(#fff4dc,#33260c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Kannada","Tunga",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Baloo Tamma 2","Noto Sans Kannada",sans-serif;line-height:1.15;margin:0 0 .4em;text-wrap:balance}
-h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
-a{color:var(--pen)}
-.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
-.band{padding:clamp(24px,4vw,52px) 0}
-.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:12px;min-height:58px;flex-wrap:wrap}
-.logo{font:800 22px "Baloo Tamma 2",sans-serif;color:var(--omr);text-decoration:none;display:flex;align-items:center;gap:8px}
-.logo i{width:20px;height:20px;border-radius:50%;border:2px solid var(--omr);display:inline-grid;place-items:center}
-.logo i::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--pen)}
-.nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
-.nav a{padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px}
-.nav a:hover,.nav a.on{background:var(--field)}
-.hero{background:var(--field);border-bottom:2px solid var(--line)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
-.hero p{font-size:17px;max-width:34em}
-.stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;color:var(--mute);font-size:15px}
-.stats b{color:var(--ink);font-size:20px}
-.sheet{background:var(--card);border:2px solid var(--omr);border-radius:14px;padding:16px;box-shadow:0 10px 0 -4px var(--line)}
-.sheet h3{color:var(--omr);display:flex;justify-content:space-between;font-size:16px;margin-bottom:8px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 8px;border-top:1px dashed var(--line);text-decoration:none;color:inherit;border-radius:8px}
-.row:hover{background:var(--field)}
-.row b{font:800 20px "Baloo Tamma 2",sans-serif}.row small{display:block;color:var(--mute);font-size:13px}
-.bub{display:flex;gap:5px}.bub span{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--omr)}.bub span.f{background:var(--pen);border-color:var(--pen)}
-.days{text-align:right;white-space:nowrap}.days b{font-size:26px;color:var(--pen)}.days small{text-align:right}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
-.card{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
-.card p{margin:0;color:var(--mute);font-size:15px}
-.card .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
-button,.btn{font:600 16px "Noto Sans Kannada",sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--pen);background:var(--pen);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-button.ghost,.btn.ghost{background:transparent;color:var(--pen)}
-button:disabled{opacity:.45;cursor:not-allowed}
-button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--omr);outline-offset:2px}
-select{font:16px "Noto Sans Kannada",sans-serif;min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
-.chip{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--mute)}
-.chip.demo{background:var(--warnbg);color:var(--warn)}
-.notice{background:var(--warnbg);color:var(--warn);padding:10px 14px;border-radius:10px;font-size:15px;margin:12px 0}
-.tabs{display:flex;gap:6px;border-bottom:2px solid var(--line);margin:18px 0;overflow-x:auto}
-.tabs button{background:transparent;border:0;color:var(--mute);border-radius:10px 10px 0 0;flex:none}
-.tabs button.on{background:var(--field);color:var(--omr)}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-td.n,th.n{text-align:right;white-space:nowrap}
-.scroll{overflow-x:auto}
-.subj{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
-.subj label{display:flex;justify-content:space-between;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:44px}
-.subj label:has(input:checked){border-color:var(--pen);background:var(--soft)}
-.subj input{accent-color:var(--pen);width:18px;height:18px}
-.opts{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px 0}
-.empty{padding:28px;text-align:center;color:var(--mute);border:2px dashed var(--line);border-radius:12px}
-/* test */
-.tbar{position:sticky;top:0;z-index:30;background:var(--pen);color:#fff}
-.tbar .wrap{display:flex;gap:12px;align-items:center;min-height:56px;flex-wrap:wrap}
-.tbar .tt{font-weight:700;flex:1}
-.timer{font:800 22px "Baloo Tamma 2",sans-serif;background:rgba(255,255,255,.15);padding:2px 12px;border-radius:8px;white-space:nowrap}
-.timer.low{background:var(--omr)}
-.tbar button{background:#fff;color:var(--pen);border-color:#fff;min-height:40px}
-.qcard{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,26px);margin:18px 0}
-.qmeta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;font-size:14px;color:var(--mute)}
-.qtext{font-size:18px;font-weight:600;white-space:pre-wrap;margin:0 0 16px}
-.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;font-weight:400;min-height:52px}
-.opt:hover{border-color:var(--pen)}
-.opt .b{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--omr);display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--omr)}
-.opt.sel{border-color:var(--pen);background:var(--soft)}
-.opt.sel .b{background:var(--pen);border-color:var(--pen);color:#fff}
-.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.right .b{background:var(--ok);border-color:var(--ok);color:#fff}
-.opt.wrong{border-color:var(--bad);background:var(--badbg)}.opt.wrong .b{background:var(--bad);border-color:var(--bad);color:#fff}
-.exp{background:var(--soft);border-radius:10px;padding:12px 14px;margin-top:12px;font-size:15px}
-.exp b{color:var(--ok)}
-.src{font-size:13px;color:var(--mute);margin-top:8px}
-.tnav{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}
-.tnav div{display:flex;gap:8px;flex-wrap:wrap}
-.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin:12px 0}
-.pal button{min-height:44px;padding:0;background:var(--card);color:var(--ink);border:1.5px solid var(--line);font-weight:600}
-.pal button.a{background:var(--pen);color:#fff;border-color:var(--pen)}
-.pal button.m{box-shadow:inset 0 -5px 0 var(--warn)}
-.pal button.c{outline:3px solid var(--omr)}
-.pal button.ok{background:var(--ok);border-color:var(--ok);color:#fff}.pal button.no{background:var(--bad);border-color:var(--bad);color:#fff}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
-/* result */
-.score{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:center;background:var(--field);border:2px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px)}
-.big{font:800 clamp(48px,9vw,84px)/1 "Baloo Tamma 2",sans-serif;color:var(--pen)}
-.big small{font-size:.4em;color:var(--mute)}
-.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
-.kv div{background:var(--card);border-radius:10px;padding:10px 12px}.kv b{display:block;font-size:22px}.kv span{font-size:13px;color:var(--mute)}
-.bar{height:10px;border-radius:9px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
-.modal{position:fixed;inset:0;background:rgba(10,15,30,.55);display:grid;place-items:center;z-index:50;padding:16px}
-.modal .box{background:var(--card);color:var(--ink);border-radius:14px;padding:22px;max-width:460px;width:100%}
-.modal .acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;z-index:60}
-footer{border-top:2px solid var(--line);color:var(--mute);font-size:14px;padding:22px 0;margin-top:30px}
-[hidden]{display:none!important}
-@media(max-width:760px){.hero .wrap,.score{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.nav{margin-left:0;width:100%}.qtext{font-size:17px}.row b{font-size:18px}
-table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
-@media(prefers-reduced-motion:no-preference){.opt,.row,.pal button{transition:background .15s,border-color .15s}}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header class="top" id="top"><div class="wrap">
-  <a class="logo" href="#" id="logo"><i></i><span id="siteName">ಸ್ಪರ್ಧಾ ಮಿತ್ರ</span></a>
-  <nav class="nav" id="nav"></nav>
+  <a class="logo" href="index.html" id="logo"><i></i><span id="siteName">ಸ್ಪರ್ಧಾ ಮಿತ್ರ</span></a>
+  <nav class="nav" id="nav"><!--NAV--><a data-k="ca" href="current-affairs.html">ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ</a><a data-k="jobs" href="jobs.html">ಉದ್ಯೋಗ ಮಾಹಿತಿ</a><a data-k="study" href="study.html">ಅಧ್ಯಯನ ಸಾಮಗ್ರಿ</a><a data-k="papers" href="papers.html">ಹಳೆಯ ಪತ್ರಿಕೆಗಳು</a><a data-k="tests" href="index.html#tests">ಟೆಸ್ಟ್</a><a data-k="mine" href="index.html#my-practice">ನನ್ನ ಅಭ್ಯಾಸ</a><!--/NAV--></nav>
 </div></header>
 <main id="app"><div class="wrap band"><p>ಲೋಡ್ ಆಗುತ್ತಿದೆ…</p></div></main>
 <footer id="foot"><div class="wrap"></div></footer>
@@ -132,9 +21,12 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 
 <script src="data/exams.js"></script>
 <script src="data/questions.js"></script>
+<script src="data/posts.js"></script>
 <script>
 {
 const SITE = window.SITE || {}, EXAMS = window.EXAMS || [], RAW = window.QUESTIONS || [];
+const POSTS = (window.POSTS || []).filter(p => p && p.status === 'published' && p.slug && p.title && (SITE.showDemo || !p.demo))
+  .sort((a, b) => String(b.date).localeCompare(String(a.date)));
 const app = document.getElementById('app'), modalEl = document.getElementById('modal');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MONTHS = ['ಜನವರಿ','ಫೆಬ್ರವರಿ','ಮಾರ್ಚ್','ಏಪ್ರಿಲ್','ಮೇ','ಜೂನ್','ಜುಲೈ','ಆಗಸ್ಟ್','ಸೆಪ್ಟೆಂಬರ್','ಅಕ್ಟೋಬರ್','ನವೆಂಬರ್','ಡಿಸೆಂಬರ್'];
@@ -218,8 +110,8 @@ const isMarked = id => store.get('book', []).includes(id);
 /* ---------- nav / routing ---------- */
 let running = null; // active test
 function setNav(active) {
-  document.getElementById('nav').innerHTML = EXAMS.map(e => `<a href="#${e.hash}" class="${active === e.hash ? 'on' : ''}">${esc(e.code)}</a>`).join('') +
-    `<a href="#current-affairs" class="${active === 'current-affairs' ? 'on' : ''}">ಪ್ರಚಲಿತ</a><a href="#my-practice" class="${active === 'my-practice' ? 'on' : ''}">ನನ್ನ ಅಭ್ಯಾಸ</a>`;
+  const k = { 'my-practice': 'mine', 'ca-quiz': 'ca', tests: 'tests' }[active] || (examByHash(active) ? 'tests' : '');
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.k === k));
 }
 function route() {
   if (running) stopTimer();
@@ -228,9 +120,9 @@ function route() {
   const ex = examByHash(h);
   setNav(h);
   if (ex) examPage(ex);
-  else if (h === 'current-affairs') caPage();
+  else if (h === 'ca-quiz') caPage();
   else if (h === 'my-practice') minePage();
-  else home();
+  else { home(); if (h === 'tests') { const t = document.getElementById('tests'); if (t) { t.scrollIntoView(); return; } } }
   window.scrollTo(0, 0);
 }
 
@@ -244,6 +136,7 @@ function home() {
       <div class="bub" aria-hidden="true">${[0,1,2,3].map(i => `<span class="${i <= fill ? 'f' : ''}"></span>`).join('')}</div>${right}</a>`;
   }).join('');
   const papers = EXAMS.reduce((s, e) => s + papersOf(e.code).length, 0);
+  const ca = POSTS.filter(p => p.type === 'ca').slice(0, 6), jobs = POSTS.filter(p => p.type === 'job').slice(0, 5), study = POSTS.filter(p => p.type === 'study').slice(0, 6);
   app.innerHTML = `
   <section class="hero band"><div class="wrap">
     <div>
@@ -254,15 +147,35 @@ function home() {
     </div>
     <div class="sheet"><h3><span>ಮುಂಬರುವ ಪರೀಕ್ಷೆಗಳು</span><span>OMR</span></h3>${rows}</div>
   </div></section>
-  <section class="band"><div class="wrap">
-    <h2>ಹೇಗೆ ಅಭ್ಯಾಸ ಮಾಡಬಹುದು</h2>
+  <section class="band"><div class="wrap two">
+    <div>
+      <div class="sec"><h2>ಇತ್ತೀಚಿನ ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ</h2><a href="current-affairs.html">ಎಲ್ಲಾ ಲೇಖನಗಳು →</a></div>
+      ${ca.length ? `<div class="list">${ca.map(postItem).join('')}</div>` : '<div class="empty">ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ ಲೇಖನಗಳು ಶೀಘ್ರದಲ್ಲಿ.</div>'}
+      <div class="opts"><a class="btn" href="#ca-quiz">ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ ಕ್ವಿಜ್</a></div>
+    </div>
+    <aside>
+      <div class="side"><div class="sec"><h3>ಹೊಸ ಉದ್ಯೋಗ ಮಾಹಿತಿ</h3><a href="jobs.html">ಎಲ್ಲವೂ →</a></div>
+        ${jobs.length ? jobs.map(j => `<a class="s" href="j/${esc(j.slug)}.html">${esc(j.title)}${j.lastDate ? `<br><small class="${daysTo(j.lastDate) < 0 ? 'closed' : 'open'}">${daysTo(j.lastDate) < 0 ? 'ಮುಕ್ತಾಯವಾಗಿದೆ' : 'ಕೊನೆಯ ದಿನ: ' + esc(kdate(j.lastDate))}</small>` : ''}</a>`).join('') : '<p class="src">ಶೀಘ್ರದಲ್ಲಿ</p>'}
+      </div>
+      <div class="side" style="margin-top:14px"><div class="sec"><h3>ಅಧ್ಯಯನ ಸಾಮಗ್ರಿ</h3><a href="study.html">ಎಲ್ಲವೂ →</a></div>
+        ${study.length ? study.map(p => `<a class="s" href="s/${esc(p.slug)}.html">${esc(p.title)}</a>`).join('') : '<p class="src">ಶೀಘ್ರದಲ್ಲಿ</p>'}
+      </div>
+    </aside>
+  </div></section>
+  <section class="band" id="tests" style="background:var(--soft)"><div class="wrap">
+    <h2>ಟೆಸ್ಟ್ ಬರೆಯಿರಿ</h2>
     <div class="grid">
-      <div class="card"><h3>ಹಳೆಯ ಪ್ರಶ್ನೆಪತ್ರಿಕೆಗಳು</h3><p>ಪರೀಕ್ಷಾವಾರು, ವರ್ಷವಾರು ಪತ್ರಿಕೆಗಳನ್ನು ಉತ್ತರ ಮತ್ತು ವಿವರಣೆಯೊಂದಿಗೆ ಓದಿ, ಅಥವಾ ಸಮಯ ಮಿತಿಯೊಂದಿಗೆ ಬರೆಯಿರಿ.</p></div>
-      <div class="card"><h3>ವಿಷಯವಾರು ಟೆಸ್ಟ್</h3><p>ಇತಿಹಾಸ, ಭೂಗೋಳ, ಮನೋವಿಜ್ಞಾನ, ಕನ್ನಡ… ಬೇಕಾದ ವಿಷಯ ಮತ್ತು ಪ್ರಶ್ನೆಗಳ ಸಂಖ್ಯೆ ಆಯ್ಕೆ ಮಾಡಿ.</p></div>
-      <div class="card"><h3>ಪೂರ್ಣ ಮಾಕ್ ಟೆಸ್ಟ್</h3><p>ನಿಜವಾದ ಪರೀಕ್ಷೆಯ ಮಾದರಿ, ಸಮಯ ಮತ್ತು ಋಣಾತ್ಮಕ ಅಂಕದೊಂದಿಗೆ. ವಿಷಯವಾರು ಫಲಿತಾಂಶ ವಿಶ್ಲೇಷಣೆ.</p></div>
-      <div class="card"><h3>ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ</h3><p>ವರ್ಷ ಮತ್ತು ತಿಂಗಳುವಾರು ಕ್ವಿಜ್‌ಗಳು.</p><div class="acts"><a class="btn ghost" href="#current-affairs">ತೆರೆಯಿರಿ</a></div></div>
+      ${EXAMS.map(e => `<div class="card"><h3>${esc(e.code)}</h3><p>${esc(e.full)}</p><p>ಪರೀಕ್ಷೆ: ${esc(e.dateLabel)}</p>
+        <div class="acts"><a class="btn" href="#${esc(e.hash)}">ಹಳೆಯ ಪತ್ರಿಕೆ · ವಿಷಯವಾರು · ಮಾಕ್</a></div></div>`).join('')}
+      <div class="card"><h3>ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ ಕ್ವಿಜ್</h3><p>ದೈನಂದಿನ ಮತ್ತು ತಿಂಗಳುವಾರು ಕ್ವಿಜ್‌ಗಳು.</p><div class="acts"><a class="btn ghost" href="#ca-quiz">ತೆರೆಯಿರಿ</a></div></div>
+      <div class="card"><h3>ನನ್ನ ಅಭ್ಯಾಸ</h3><p>ತಪ್ಪಿದ ಪ್ರಶ್ನೆಗಳು, ಉಳಿಸಿದ ಪ್ರಶ್ನೆಗಳು ಮತ್ತು ಹಿಂದಿನ ಅಂಕಗಳು.</p><div class="acts"><a class="btn ghost" href="#my-practice">ತೆರೆಯಿರಿ</a></div></div>
     </div>
   </div></section>`;
+}
+function kdate(s) { const [y, m, d] = String(s).split('-').map(Number); return d && m ? `${d} ${MONTHS[m - 1]} ${y}` : String(s); }
+function postItem(p) {
+  return `<a class="item" href="c/${esc(p.slug)}.html"><time>${esc(kdate(p.date))}</time><div><h3>${esc(p.title)}</h3>${p.summary ? `<p>${esc(p.summary)}</p>` : ''}
+    ${(p.tags || []).length ? `<div class="chips">${p.tags.slice(0, 3).map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>` : ''}</div></a>`;
 }
 
 /* ---------- exam page ---------- */
@@ -381,8 +294,7 @@ function startTest(cfg) {
   if (!cfg.qs.length) { toast('ಪ್ರಶ್ನೆಗಳು ಲಭ್ಯವಿಲ್ಲ'); return; }
   running = { ...cfg, ans: new Array(cfg.qs.length).fill(0), mark: cfg.mark ?? 1, neg: cfg.neg ?? 0, flag: new Array(cfg.qs.length).fill(false),
     seen: new Array(cfg.qs.length).fill(false), cur: 0, left: cfg.mode === 'exam' ? cfg.minutes * 60 : null, started: Date.now(), pal: false };
-  document.getElementById('nav').innerHTML = '';
-  stopTimer();
+    stopTimer();
   if (running.left != null) tick = setInterval(() => {
     if (!running) return stopTimer();
     running.left--; const t = document.getElementById('timer'); if (t) { t.textContent = clock(running.left); t.classList.toggle('low', running.left <= 60); }
@@ -493,21 +405,24 @@ function drawResult(res, filter) {
 
 /* ---------- current affairs ---------- */
 function caPage() {
-  const ca = Q.filter(q => q.subject === CA && /^\d{4}-\d{2}$/.test(q.ca || ''));
+  const ca = Q.filter(q => q.subject === CA && /^\d{4}-\d{2}(-\d{2})?$/.test(q.ca || ''));
+  const lastDay = ca.map(q => q.ca).filter(d => d.length === 10).sort().pop();
   const years = [...new Set(ca.map(q => q.ca.slice(0, 4)))].sort().reverse();
   let y = years[0];
   const draw = () => {
     app.innerHTML = `<section class="hero band"><div class="wrap" style="grid-template-columns:minmax(0,1fr)"><div><h1>ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ</h1><p>ವರ್ಷ ಮತ್ತು ತಿಂಗಳುವಾರು ಕ್ವಿಜ್. ಪ್ರತಿ ಉತ್ತರಕ್ಕೂ ಅಧಿಕೃತ ಮೂಲದ ಉಲ್ಲೇಖ.</p></div></div></section>
     <div class="wrap band">${years.length ? `<div class="opts"><label>ವರ್ಷ <select id="yr">${years.map(v => `<option ${v === y ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
-      <button class="ghost" id="allYr">ಈ ವರ್ಷದ ಎಲ್ಲಾ ಪ್ರಶ್ನೆಗಳ ಟೆಸ್ಟ್</button></div>
-      <div class="grid">${MONTHS.map((m, i) => { const k = `${y}-${String(i + 1).padStart(2, '0')}`, n = ca.filter(q => q.ca === k).length;
+      <button class="ghost" id="allYr">ಈ ವರ್ಷದ ಎಲ್ಲಾ ಪ್ರಶ್ನೆಗಳ ಟೆಸ್ಟ್</button>${lastDay ? `<button id="daily">ಇತ್ತೀಚಿನ ದಿನದ ಕ್ವಿಜ್ (${esc(lastDay)})</button>` : ''}</div>
+      <div class="grid">${MONTHS.map((m, i) => { const k = `${y}-${String(i + 1).padStart(2, '0')}`, n = ca.filter(q => q.ca.slice(0, 7) === k).length;
         return `<div class="card"><h3>${m} ${y}</h3><p>${n} ಪ್ರಶ್ನೆಗಳು</p><div class="acts"><button data-m="${k}" ${n ? '' : 'disabled'}>ಕ್ವಿಜ್ ಆರಂಭಿಸಿ</button></div></div>`; }).join('')}</div>`
       : '<div class="empty">ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನದ ಕ್ವಿಜ್‌ಗಳು ಶೀಘ್ರದಲ್ಲಿ ಬರಲಿವೆ.</div>'}</div>`;
     const yr = document.getElementById('yr'); if (yr) yr.onchange = () => { y = yr.value; draw(); };
+    const dl = document.getElementById('daily'); if (dl) dl.onclick = () => { const qs = ca.filter(q => q.ca === lastDay);
+      startTest({ title: `ದೈನಂದಿನ ಕ್ವಿಜ್ · ${lastDay}`, qs, minutes: qs.length, mode: 'practice', mark: 1, neg: 0, back: 'ca-quiz' }); };
     const all = document.getElementById('allYr'); if (all) all.onclick = () => { const qs = shuffle(ca.filter(q => q.ca.startsWith(y))).slice(0, 100);
-      startTest({ title: `ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ ${y}`, qs, minutes: qs.length, mode: 'exam', mark: 1, neg: 0, back: 'current-affairs' }); };
-    app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const k = b.dataset.m, qs = ca.filter(q => q.ca === k);
-      startTest({ title: `ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ · ${MONTHS[+k.slice(5) - 1]} ${k.slice(0, 4)}`, qs, minutes: qs.length, mode: 'practice', mark: 1, neg: 0, back: 'current-affairs' }); });
+      startTest({ title: `ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ ${y}`, qs, minutes: qs.length, mode: 'exam', mark: 1, neg: 0, back: 'ca-quiz' }); };
+    app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const k = b.dataset.m, qs = ca.filter(q => q.ca.slice(0, 7) === k);
+      startTest({ title: `ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ · ${MONTHS[+k.slice(5) - 1]} ${k.slice(0, 4)}`, qs, minutes: qs.length, mode: 'practice', mark: 1, neg: 0, back: 'ca-quiz' }); });
   };
   draw();
 }
@@ -534,6 +449,10 @@ function minePage() {
 /* ---------- boot ---------- */
 document.getElementById('siteName').textContent = SITE.name || 'ಸ್ಪರ್ಧಾ ಮಿತ್ರ';
 document.getElementById('logo').onclick = e => { e.preventDefault(); if (location.hash) location.hash = ''; else route(); };
+document.querySelectorAll('#nav a[href^="index.html#"]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault(); const h = a.getAttribute('href').split('#')[1];
+  if (location.hash === '#' + h) route(); else location.hash = h;
+}));
 document.querySelector('#foot .wrap').innerHTML = `<p><b>${esc(SITE.name || '')}</b> — ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷಾರ್ಥಿಗಳಿಗೆ ಉಚಿತ ಅಭ್ಯಾಸ ವೇದಿಕೆ.
   ಹಳೆಯ ಪ್ರಶ್ನೆಗಳ ಉತ್ತರಗಳು ಆಯಾ ಪರೀಕ್ಷಾ ಪ್ರಾಧಿಕಾರಗಳ ಅಧಿಕೃತ ಅಂತಿಮ ಕೀ ಉತ್ತರಗಳನ್ನು ಆಧರಿಸಿವೆ. ತಪ್ಪು ಕಂಡರೆ ಪ್ರಶ್ನೆಯ ಕೆಳಗಿನ "ತಪ್ಪು ವರದಿ ಮಾಡಿ" ಬಳಸಿ.</p>
   <p>${SITE.youtube ? `<a href="${esc(SITE.youtube)}" target="_blank" rel="noopener">YouTube</a> · ` : ''}${SITE.telegram ? `<a href="${esc(SITE.telegram)}" target="_blank" rel="noopener">Telegram</a>` : ''}</p>`;
