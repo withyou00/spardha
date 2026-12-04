@@ -153,7 +153,7 @@ function home() {
         <a class="btn" href="#ca-quiz">ಕ್ವಿಜ್ ಆಡಿ</a></div>
       <div class="side"><h3>ಪರೀಕ್ಷೆಯ ದಿನಗಣನೆ</h3>${cd}</div>
       <div class="side"><h3>ವಿಭಾಗಗಳು</h3>
-        <a class="s" href="current-affairs.html">ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ</a><a class="s" href="study.html">ಅಧ್ಯಯನ ಸಾಮಗ್ರಿ</a><a class="s" href="papers.html">ಹಳೆಯ ಪತ್ರಿಕೆಗಳು</a><a class="s" href="jobs.html">ಉದ್ಯೋಗ ಮಾಹಿತಿ</a><a class="s" href="#my-practice">ನನ್ನ ಅಭ್ಯಾಸ</a></div>
+        <a class="s" href="current-affairs.html">ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ</a><a class="s" href="notes.html">ಟಿಪ್ಪಣಿಗಳು</a><a class="s" href="papers.html">ಹಳೆಯ ಪತ್ರಿಕೆಗಳು</a><a class="s" href="jobs.html">ಉದ್ಯೋಗ ಮಾಹಿತಿ</a><a class="s" href="#my-practice">ನನ್ನ ಅಭ್ಯಾಸ</a></div>
       <div class="side"><h3>ಹೊಸ ಉದ್ಯೋಗ ಮಾಹಿತಿ</h3>
         ${jobs.length ? jobs.map(j => `<a class="s" href="j/${esc(j.slug)}.html">${esc(j.title)}${j.lastDate ? `<br><small class="${daysTo(j.lastDate) < 0 ? 'closed' : 'open'}">${daysTo(j.lastDate) < 0 ? 'ಮುಕ್ತಾಯವಾಗಿದೆ' : 'ಕೊನೆಯ ದಿನ: ' + esc(kdate(j.lastDate))}</small>` : ''}</a>`).join('') : '<p class="src">ಶೀಘ್ರದಲ್ಲಿ</p>'}
         <a href="jobs.html" style="font-size:14px">ಎಲ್ಲವೂ →</a></div>

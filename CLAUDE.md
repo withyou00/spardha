@@ -11,6 +11,8 @@ Usage limits are tight: keep sessions short, read only the files you need.
 - `posts.js` – `window.POSTS` articles: type `ca` (current affairs), `job`, `study` (notes). One JSON per line.
 - `questions.js` – `window.QUESTIONS` MCQs (fields: id,type pyq|practice|demo,exam,year,paper,qno,subject,
   topic,q,o[4],a 1-4,status verified|draft,source,exp,ca,ref). One JSON per line.
+- `notes.js` – ಟಿಪ್ಪಣಿ ರಚನೆ (ವಿಷಯ→ವಿಭಾಗ→ಅಧ್ಯಾಯ, 11/32/207, ಐಡಿ ಬದಲಿಸಬೇಡಿ); `notebodies.js` – ಅಧ್ಯಾಯದ ಟಿಪ್ಪಣಿ ವಿಷಯ
+  (ಕೀ "subj/sec/ch", ಮೂಲ `src` ಕಡ್ಡಾಯ); questions ನ `chapter` ಕ್ಷೇತ್ರ ಅಧ್ಯಾಯಕ್ಕೆ ಜೋಡಿಸುತ್ತದೆ. build.js ವಿಷಯ ಇರುವ ಅಧ್ಯಾಯಕ್ಕೆ ಮಾತ್ರ ಪುಟ ಮಾಡುತ್ತದೆ.
 - `index.html` – current home + test app; `admin.html` – manual review page; `build.js` – static pages,
   sitemap; `site.css`; `DAILY.md` – the daily scheduled update procedure.
 - Never delete or rewrite the owner's existing posts/questions.
@@ -20,7 +22,7 @@ Usage limits are tight: keep sessions short, read only the files you need.
 - Every fact/MCQ must be stated by a fetched source (PIB, govt sites, KTBS/NCERT textbooks). Second-pass
   check: answer each MCQ without the key; drop on mismatch. No guesses, no copied sentences.
 
-## Agreed v4 plan (to build next, in this order)
+## Agreed v4 plan (1 done: newspaper + v5 colour layer at end of site.css; 2 structure done, content pending)
 1. Newspaper-style design (owner chose it): white, black ink, one Karnataka red; Noto Serif Kannada
    headlines; masthead + date; main column of dated news + right sidebar (today's quiz, categories,
    jobs, exam countdown). Remove the old pink "OMR" look. Keep navigation simple; exam-first:

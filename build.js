@@ -20,6 +20,7 @@ function load(file) {
 const W = load('exams.js'), SITE = W.SITE || {}, EXAMS = W.EXAMS || [];
 const QUESTIONS = (load('questions.js').QUESTIONS || []);
 const ALLPOSTS = (load('posts.js').POSTS || []);
+const NOTES = (load('notes.js').NOTES || []), BODIES = (load('notebodies.js').NOTE_BODIES || {});
 const BASE = String(SITE.url || '').replace(/\/+$/, '');
 const NAME = SITE.name || 'ಸ್ಪರ್ಧಾ ಮಿತ್ರ';
 const MONTHS = ['ಜನವರಿ','ಫೆಬ್ರವರಿ','ಮಾರ್ಚ್','ಏಪ್ರಿಲ್','ಮೇ','ಜೂನ್','ಜುಲೈ','ಆಗಸ್ಟ್','ಸೆಪ್ಟೆಂಬರ್','ಅಕ್ಟೋಬರ್','ನವೆಂಬರ್','ಡಿಸೆಂಬರ್'];
@@ -94,7 +95,7 @@ for (const p of PAPERS.values()) p.qs.sort((a, b) => (+a.qno || 0) - (+b.qno || 
 const paperList = [...PAPERS.values()].sort((a, b) => a.ex.code.localeCompare(b.ex.code) || String(b.year).localeCompare(String(a.year)) || String(a.paper).localeCompare(String(b.paper)));
 
 /* ---------- layout ---------- */
-const NAV = [['ca', 'current-affairs.html', 'ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ'], ['jobs', 'jobs.html', 'ಉದ್ಯೋಗ ಮಾಹಿತಿ'], ['study', 'study.html', 'ಅಧ್ಯಯನ ಸಾಮಗ್ರಿ'],
+const NAV = [['ca', 'current-affairs.html', 'ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ'], ['jobs', 'jobs.html', 'ಉದ್ಯೋಗ ಮಾಹಿತಿ'], ['study', 'notes.html', 'ಟಿಪ್ಪಣಿಗಳು'],
   ['papers', 'papers.html', 'ಹಳೆಯ ಪತ್ರಿಕೆಗಳು'], ['tests', 'index.html#tests', 'ಟೆಸ್ಟ್'], ['mine', 'index.html#my-practice', 'ನನ್ನ ಅಭ್ಯಾಸ']];
 const navLinks = (r, active) => NAV.map(([k, h, l]) => `<a data-k="${k}" href="${r}${h}"${k === active ? ' class="on"' : ''}>${l}</a>`).join('');
 const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Kannada:wght@600;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">';
@@ -217,6 +218,61 @@ write('study.html', page({ file: 'study.html', active: 'study', title: 'ಅಧ�
       subjects.map(s => `<section id="${esc(encodeURIComponent(s))}" class="daygroup"><h3>${esc(s)}</h3><div class="list">${STUDY.filter(p => (p.subject || 'ಇತರೆ') === s).map(p => item(p, '')).join('')}</div></section>`).join('')
       : '<div class="empty">ಅಧ್ಯಯನ ಸಾಮಗ್ರಿ ಶೀಘ್ರದಲ್ಲಿ.</div>'}</div>` }));
 
+// 4b. ಟಿಪ್ಪಣಿಗಳು: ವಿಷಯ → ವಿಭಾಗ → ಅಧ್ಯಾಯ (ವಿಷಯ ಇರುವ ಅಧ್ಯಾಯಗಳಿಗೆ ಮಾತ್ರ ಪುಟ)
+const chKey = (s, sec, c) => `${s.id}/${sec.id}/${c.id}`;
+const qByCh = new Map();
+QUESTIONS.filter(q => q && q.id && q.status === 'verified' && String(q.q || '').trim() && Array.isArray(q.o) && q.o.length === 4 && [1, 2, 3, 4].includes(+q.a)).forEach(q => {
+  const k = q.chapter || q.ref; if (!k) return; if (!qByCh.has(k)) qByCh.set(k, []); qByCh.get(k).push(q);
+});
+const known = new Set();
+NOTES.forEach(s => s.sections.forEach(sec => { const ids = new Set(); sec.chs = sec.ch.map(x => {
+  const i = x.indexOf(':'), c = { id: x.slice(0, i), name: x.slice(i + 1) };
+  if (!/^[a-z0-9-]+$/.test(c.id) || ids.has(c.id) || c.id === 'all') warnings.push(`notes.js: ಅಧ್ಯಾಯ ಐಡಿ ತಪ್ಪು/ಪುನರಾವರ್ತನೆ: ${s.id}/${sec.id}/${x}`);
+  ids.add(c.id); known.add(chKey(s, sec, c));
+  const b = BODIES[chKey(s, sec, c)] || {}, qs = qByCh.get(chKey(s, sec, c)) || [];
+  if ((b.b || (b.pts || []).length) && !b.src) warnings.push(`notebodies.js: ಮೂಲ (src) ಇಲ್ಲ: ${chKey(s, sec, c)}`);
+  c.b = b; c.pyq = qs.filter(q => q.type === 'pyq'); c.prac = qs.filter(q => q.type !== 'pyq'); c.ready = !!(b.b || (b.pts || []).length || qs.length);
+  c.file = `n/${s.id}/${sec.id}/${c.id}.html`; return c; }); }));
+Object.keys(BODIES).filter(k => !known.has(k)).forEach(k => warnings.push(`notebodies.js: ಈ ಕೀ notes.js ನಲ್ಲಿ ಇಲ್ಲ: ${k}`));
+const KC = i => 'k' + (i % 6 + 1);
+const qHtml = (q, n) => `<div class="qa"><p><b>${n}.</b> ${esc(q.q)}</p><ol type="A">${q.o.map(o => `<li>${esc(o)}</li>`).join('')}</ol>
+  <details><summary>ಉತ್ತರ ನೋಡಿ</summary><p class="open">ಸರಿ ಉತ್ತರ: (${'ABCD'[q.a - 1]}) ${esc(q.o[q.a - 1])}</p>${q.exp ? `<p>${esc(q.exp)}</p>` : ''}${q.source ? `<p class="src">ಮೂಲ: ${esc(q.source)}</p>` : ''}</details></div>`;
+const pyqHtml = q => qHtml(q, '•').replace('<b>•.</b>', `<span class="chip">${esc(q.exam)} ${esc(q.year)}</span>`);
+const chBody = c => `${c.b.b ? `<div class="prose">${md(c.b.b)}</div>` : ''}
+  ${(c.b.pts || []).length ? `<div class="pts prose"><h2>ಒಂದು ಸಾಲಿನ ಪ್ರಮುಖ ಅಂಶಗಳು</h2><ul>${c.b.pts.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+  ${c.b.src ? `<p class="src">ಮೂಲ: ${esc(c.b.src)}</p>` : ''}`;
+const secReady = sec => sec.chs.filter(c => c.ready);
+write('notes.html', page({ file: 'notes.html', active: 'study', title: 'ಟಿಪ್ಪಣಿಗಳು – ವಿಷಯವಾರು, ವಿಭಾಗವಾರು, ಅಧ್ಯಾಯವಾರು',
+  desc: 'ಇತಿಹಾಸ, ಭೂಗೋಳ, ಕರ್ನಾಟಕ ವಿಶೇಷ, ವಿಜ್ಞಾನ, ಸಂವಿಧಾನ, ಅರ್ಥಶಾಸ್ತ್ರ, ಸಾಮಾನ್ಯ ಜ್ಞಾನ — ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷೆಗಳ ಕನ್ನಡ ಟಿಪ್ಪಣಿಗಳು, ಹಿಂದಿನ ಪ್ರಶ್ನೆಗಳೊಂದಿಗೆ.',
+  body: head([['index.html', 'ಮುಖಪುಟ'], ['', 'ಟಿಪ್ಪಣಿಗಳು']], 'ಟಿಪ್ಪಣಿಗಳು', '<p>ವಿಷಯ ಆರಿಸಿ → ವಿಭಾಗ → ಅಧ್ಯಾಯ. ಪ್ರತಿ ಅಧ್ಯಾಯದಲ್ಲಿ ಟಿಪ್ಪಣಿ, ಒಂದು ಸಾಲಿನ ಅಂಶಗಳು ಮತ್ತು ಹಿಂದಿನ ಪ್ರಶ್ನೆಗಳು.</p>') +
+    `<div class="wrap band"><div class="subjgrid">${NOTES.map((s, i) => { const all = s.sections.flatMap(x => x.chs), rd = all.filter(c => c.ready).length;
+      return `<a class="subjcard ${KC(i)}" href="n/${s.id}.html"><span class="ic">${s.icon}</span><h3>${esc(s.name)}</h3><p>${s.sections.length} ವಿಭಾಗ · ${all.length} ಅಧ್ಯಾಯ · ${rd} ಸಿದ್ಧ</p><div class="secs">${s.sections.map(x => `<span>${esc(x.name)}</span>`).join('')}</div></a>`; }).join('')}</div>
+      <p style="margin-top:26px"><a class="btn ghost" href="study.html">ಇತರ ಅಧ್ಯಯನ ಸಾಮಗ್ರಿ ಮತ್ತು PDF →</a></p></div>` }));
+NOTES.forEach((s, si) => {
+  write(`n/${s.id}.html`, page({ file: `n/${s.id}.html`, active: 'study', title: `${s.name} – ಟಿಪ್ಪಣಿಗಳು`, desc: `${s.name}: ${s.sections.map(x => x.name).join(', ')} — ಅಧ್ಯಾಯವಾರು ಕನ್ನಡ ಟಿಪ್ಪಣಿಗಳು.`,
+    body: head([['../index.html', 'ಮುಖಪುಟ'], ['../notes.html', 'ಟಿಪ್ಪಣಿಗಳು'], ['', s.name]], `${s.icon} ${s.name}`) +
+      `<div class="wrap band ${KC(si)}">${s.sections.map(sec => `<section class="secblock"><h2>${esc(sec.name)}</h2>
+        <ul class="chlist">${sec.chs.map(c => c.ready ? `<li><a href="../${c.file}">${esc(c.name)}</a><small>${c.pyq.length ? c.pyq.length + ' PYQ' : ''}</small></li>` : `<li><span class="soon">${esc(c.name)}</span><small>ಶೀಘ್ರದಲ್ಲಿ</small></li>`).join('')}</ul>
+        ${secReady(sec).length ? `<div class="secacts"><a class="btn" href="../n/${s.id}/${sec.id}/all.html">📄 ಪೂರ್ಣ ವಿಭಾಗದ ಟಿಪ್ಪಣಿ (PDF)</a></div>` : ''}</section>`).join('')}</div>` }));
+  s.sections.forEach(sec => {
+    const rd = secReady(sec); if (!rd.length) return;
+    sec.chs.forEach((c, ci) => { if (!c.ready) return;
+      const prev = rd[rd.indexOf(c) - 1], next = rd[rd.indexOf(c) + 1], R = '../../../';
+      write(c.file, page({ file: c.file, active: 'study', title: `${c.name} – ${sec.name} ಟಿಪ್ಪಣಿ`, desc: `${s.name} › ${sec.name} › ${c.name}: ಟಿಪ್ಪಣಿ, ಒಂದು ಸಾಲಿನ ಅಂಶಗಳು ಮತ್ತು ಹಿಂದಿನ ಪ್ರಶ್ನೆಗಳು.`, type: 'article',
+        body: head([[R + 'index.html', 'ಮುಖಪುಟ'], [R + 'notes.html', 'ಟಿಪ್ಪಣಿಗಳು'], [R + `n/${s.id}.html`, s.name], ['', sec.name]], c.name, `<p class="meta"><span class="chip">${esc(s.name)}</span><span class="chip">${esc(sec.name)}</span></p>`) +
+          `<div class="wrap band">${chBody(c) || '<div class="empty">ಈ ಅಧ್ಯಾಯದ ಟಿಪ್ಪಣಿ ಶೀಘ್ರದಲ್ಲಿ. ಕೆಳಗಿನ ಪ್ರಶ್ನೆಗಳನ್ನು ಅಭ್ಯಾಸ ಮಾಡಿ.</div>'}
+          ${c.pyq.length ? `<div class="prose"><h2>ಹಿಂದಿನ ವರ್ಷದ ಪ್ರಶ್ನೆಗಳು</h2>${c.pyq.map(pyqHtml).join('')}</div>` : ''}
+          ${c.prac.length ? `<div class="prose"><h2>ಅಭ್ಯಾಸ ಪ್ರಶ್ನೆಗಳು</h2>${c.prac.map((q, i) => qHtml(q, i + 1)).join('')}</div>` : ''}
+          <div class="chnav prose noprint"><div>${prev ? `<a href="${R + prev.file}">← ${esc(prev.name)}</a>` : ''}</div><div>${next ? `<a href="${R + next.file}">${esc(next.name)} →</a>` : ''}</div></div>
+          <p class="noprint"><a class="btn ghost" href="all.html">📄 ಈ ವಿಭಾಗದ ಪೂರ್ಣ ಟಿಪ್ಪಣಿ (PDF)</a></p></div>` }));
+    });
+    const R = '../../../', af = `n/${s.id}/${sec.id}/all.html`;
+    write(af, page({ file: af, active: 'study', title: `${s.name} – ${sec.name}: ಪೂರ್ಣ ವಿಭಾಗದ ಟಿಪ್ಪಣಿ`, desc: `${s.name} › ${sec.name}: ಎಲ್ಲಾ ಅಧ್ಯಾಯಗಳ ಟಿಪ್ಪಣಿ ಒಂದೇ ಪುಟದಲ್ಲಿ; PDF ಆಗಿ ಉಳಿಸಬಹುದು.`,
+      body: head([[R + 'index.html', 'ಮುಖಪುಟ'], [R + 'notes.html', 'ಟಿಪ್ಪಣಿಗಳು'], [R + `n/${s.id}.html`, s.name], ['', sec.name]], `${s.name} – ${sec.name}`, '<p class="noprint"><button onclick="window.print()">🖨️ PDF ಆಗಿ ಉಳಿಸಿ / ಪ್ರಿಂಟ್</button> — ತೆರೆಯುವ ವಿಂಡೋದಲ್ಲಿ "Save as PDF" ಆರಿಸಿ.</p>') +
+        `<div class="wrap band">${rd.map(c => `<section class="chapter"><h2>${esc(c.name)}</h2>${chBody(c)}${c.pyq.length ? `<h3>ಹಿಂದಿನ ವರ್ಷದ ಪ್ರಶ್ನೆಗಳು</h3>${c.pyq.map(pyqHtml).join('')}` : ''}</section>`).join('')}</div>` }));
+  });
+});
+
 // 5. ಹಳೆಯ ಪತ್ರಿಕೆಗಳು
 write('papers.html', page({ file: 'papers.html', active: 'papers', title: 'ಹಳೆಯ ಪ್ರಶ್ನೆಪತ್ರಿಕೆಗಳು ಮತ್ತು ಅಧಿಕೃತ ಕೀ ಉತ್ತರಗಳು',
   desc: `${EXAMS.map(e => e.code).join(', ')} ಹಳೆಯ ಪ್ರಶ್ನೆಪತ್ರಿಕೆಗಳು ಅಧಿಕೃತ ಕೀ ಉತ್ತರ ಮತ್ತು ವಿವರಣೆಯೊಂದಿಗೆ; ಆನ್‌ಲೈನ್ ಪರೀಕ್ಷೆಯಾಗಿಯೂ ಬರೆಯಬಹುದು.`,
@@ -257,7 +313,7 @@ const homeHead = [BASE ? `<link rel="canonical" href="${esc(BASE)}/"><meta prope
   `<meta property="og:title" content="${esc(NAME)}"><meta property="og:description" content="${esc(SITE.tagline || '')}"><meta property="og:type" content="website">`, ADS].join('\n');
 index = index.replace('</head>', homeHead + '\n</head>');
 fs.writeFileSync(path.join(OUT, 'index.html'), index); pages.push('index.html');
-for (const f of ['admin.html', 'site.css', 'masthead.js', 'exams.js', 'questions.js', 'posts.js', 'pdf', 'questions_template.xlsx', 'CNAME', 'ads.txt', 'favicon.ico']) copy(f);
+for (const f of ['admin.html', 'site.css', 'masthead.js', 'exams.js', 'questions.js', 'posts.js', 'notes.js', 'notebodies.js', 'pdf', 'questions_template.xlsx', 'CNAME', 'ads.txt', 'favicon.ico']) copy(f);
 for (const f of fs.readdirSync(SRC)) if (/\.(pdf|png|jpe?g|webp)$/i.test(f)) copy(f);
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 
@@ -270,5 +326,5 @@ if (BASE) {
 } else warnings.push('exams.js ನಲ್ಲಿ url ಖಾಲಿ ಇದೆ — sitemap.xml ತಯಾರಾಗಿಲ್ಲ.');
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin.html\n${BASE ? `Sitemap: ${BASE}/sitemap.xml\n` : ''}`);
 
-console.log(`✓ ${pages.length} ಪುಟಗಳು ತಯಾರಾದವು: ಪ್ರಚಲಿತ ${CA.length}, ಉದ್ಯೋಗ ${JOBS.length}, ಅಧ್ಯಯನ ${STUDY.length}, ಪತ್ರಿಕೆ ${paperList.length}`);
+console.log(`✓ ${pages.length} ಪುಟಗಳು ತಯಾರಾದವು: ಪ್ರಚಲಿತ ${CA.length}, ಉದ್ಯೋಗ ${JOBS.length}, ಅಧ್ಯಯನ ${STUDY.length}, ಟಿಪ್ಪಣಿ ವಿಷಯ ${NOTES.length}, ಪತ್ರಿಕೆ ${paperList.length}`);
 warnings.forEach(w => console.log('! ' + w));
