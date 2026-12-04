@@ -7,6 +7,14 @@
 <meta name="description" content="GPSTR, HSTR, FDA, SDA ಸೇರಿದಂತೆ ಕರ್ನಾಟಕದ ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷೆಗಳ ಹಳೆಯ ಪ್ರಶ್ನೆಪತ್ರಿಕೆಗಳು, ಅಧಿಕೃತ ಕೀ ಉತ್ತರಗಳು, ವಿಷಯವಾರು ಟೆಸ್ಟ್ ಮತ್ತು ಮಾಕ್ ಟೆಸ್ಟ್ — ಉಚಿತ.">
 <link rel="preload" href="AnekKannada-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
+<style>
+.hero2{padding:clamp(48px,9vw,110px) 0 clamp(90px,11vw,130px)}
+.hero2 .wrap{display:block;text-align:center}
+.hero2 .kicker{font-size:clamp(15px,2vw,20px)}
+.hero2 h1{font-size:clamp(42px,9vw,104px);line-height:1.3;margin:14px 0 20px}
+.hero2 p{margin:0 auto;font-size:clamp(16px,2vw,21px)}
+.hero2 .go{justify-content:center;margin-top:28px}
+</style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -64,7 +72,6 @@ function papersOf(code) {
 function srcLine(q) {
   const parts = [];
   if (q.type === 'pyq') parts.push(`${q.exam} ${q.year} · ಪತ್ರಿಕೆ ${q.paper || 1} · ಪ್ರ.ಸಂ. ${q.qno || '-'}`);
-  if (q.source) parts.push('ಉತ್ತರದ ಮೂಲ: ' + q.source);
   return parts.join(' — ');
 }
 
@@ -118,7 +125,7 @@ function route() {
   else if (h === 'ca-quiz') caPage();
   else if (h === 'my-practice') minePage();
   else if (h === 'papers') papersPage();
-  else if (h === 'check') checkPage();
+  else if (h === 'admin' || h === 'check') checkPage();
   else if (h === 'about') aboutPage();
   else { home(); if (h === 'tests' || h === 'subjects') { const t = document.getElementById(h); if (t) { t.scrollIntoView(); return; } } }
   window.scrollTo(0, 0);
@@ -144,14 +151,11 @@ function bindSubjects() {
 function home() {
   const hist = store.get('hist', []), done = hist.reduce((t, h) => t + (+h.c || 0) + (+h.w || 0), 0), right = hist.reduce((t, h) => t + (+h.c || 0), 0);
   const mine = examByHash(store.get('myexam', ''));
-  const sample = shuffle(Q)[0];
   app.innerHTML = `<section class="hero2"><div class="wrap">
     <div><span class="kicker">ಕನ್ನಡದ ಯುವಕರ ಉದ್ಯೋಗದ ಕನಸಿಗಾಗಿ</span>
       <h1>ಓದಿದ್ದು ಸಾಕೇ?<br><em>ಪ್ರಶ್ನೆ ಬಿಡಿಸಿ ನೋಡಿ.</em></h1>
       <p>ಸರ್ಕಾರಿ ನೇಮಕಾತಿ ಪರೀಕ್ಷೆಗಳ MCQ ಅಭ್ಯಾಸ — ಪ್ರತಿ ಉತ್ತರದ ಕೆಳಗೆ ಚಿಕ್ಕ ವಿವರಣೆ. ಉಚಿತ, ಲಾಗಿನ್ ಬೇಕಿಲ್ಲ.</p>
       <div class="go"><a class="btn gold" href="#tests">ನನ್ನ ಪರೀಕ್ಷೆ ಆರಿಸಿ →</a><a class="btn line" href="#subjects">ವಿಷಯವಾರು ಕ್ವಿಜ್</a></div></div>
-    ${sample ? `<div class="tryq"><small>ಈಗಲೇ ಪ್ರಯತ್ನಿಸಿ · ${esc(sample.subject)}</small><p>${esc(sample.q)}</p>
-      ${sample.o.map((o, k) => `<button class="opt" data-try="${k + 1}"><span class="b">${'ABCD'[k]}</span><span>${esc(o)}</span></button>`).join('')}<div id="tryExp" aria-live="polite"></div></div>` : ''}
   </div></section>
   <div class="wrap"><div class="feat">
     <a href="#papers"><i>📄</i><b>ಹಳೆಯ ಪತ್ರಿಕೆಗಳು</b><span>ವರ್ಷವಾರು, ಉತ್ತರ ಸಹಿತ</span></a>
@@ -170,11 +174,6 @@ function home() {
   <section class="band2" id="subjects"><div class="wrap">${head('ವಿಷಯವಾರು ಕ್ವಿಜ್', 'ಒಂದು ವಿಷಯ ಆರಿಸಿ, ಅಭ್ಯಾಸ ಆರಂಭಿಸಿ', 'ಉತ್ತರ ಆರಿಸಿದ ತಕ್ಷಣ ಸರಿ–ತಪ್ಪು ಮತ್ತು ವಿವರಣೆ.')}${subjectGrid()}</div></section>
   <section class="promise"><div class="wrap"><q>ಪ್ರಶ್ನೆ ಕಡಿಮೆ ಇದ್ದರೂ ಸರಿ, ಉತ್ತರ ತಪ್ಪಾಗಬಾರದು.</q><p>ಉತ್ತರಗಳನ್ನು ಎಚ್ಚರಿಕೆಯಿಂದ ಪರಿಶೀಲಿಸುವುದು ನಮ್ಮ ಗುರಿ. ತಪ್ಪು ಕಂಡರೆ ಪ್ರಶ್ನೆಯ ಕೆಳಗೆ ವರದಿ ಮಾಡಿ.</p></div></section>`;
   bindSubjects();
-  app.querySelectorAll('[data-try]').forEach(b => b.onclick = () => {
-    app.querySelectorAll('[data-try]').forEach(x => { x.disabled = true; if (+x.dataset.try === +sample.a) x.classList.add('right'); });
-    if (+b.dataset.try !== +sample.a) b.classList.add('wrong');
-    document.getElementById('tryExp').innerHTML = `<div class="exp"><b>${+b.dataset.try === +sample.a ? '✓ ಸರಿ ಉತ್ತರ!' : '✗ ತಪ್ಪು ಉತ್ತರ'}</b>${sample.exp ? `<div>${esc(sample.exp)}</div>` : ''}</div>`;
-  });
 }
 function kdate(s) { const [y, m, d] = String(s).split('-').map(Number); return d && m ? `${d} ${MONTHS[m - 1]} ${y}` : String(s); }
 function postItem(p) {
@@ -463,7 +462,8 @@ function aboutPage() {
   app.innerHTML = `<div class="wrap band"><h2>ನಮ್ಮ ಬಗ್ಗೆ ಮತ್ತು ಗೌಪ್ಯತೆ</h2><p>ಇದು ಉಚಿತ MCQ ಅಭ್ಯಾಸ ತಾಣ; ಯಾವುದೇ ಸರ್ಕಾರಿ ಸಂಸ್ಥೆಯ ಅಧಿಕೃತ ತಾಣವಲ್ಲ.</p><p>ಖಾತೆ ಬೇಕಿಲ್ಲ. ನಿಮ್ಮ ಅಂಕ ಮತ್ತು ಉಳಿಸಿದ ಪ್ರಶ್ನೆಗಳು ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ಉಳಿಯುತ್ತವೆ.</p></div>`;
 }
 function checkPage() {
-  app.innerHTML = `<div class="wrap band"><h2>JSON ಪರಿಶೀಲನೆ</h2><p>ಅಪ್‌ಲೋಡ್ ಮಾಡುವ ಮೊದಲು ಫೈಲ್ ಇಲ್ಲಿ ಆರಿಸಿ. pyq ಫೈಲ್‌ನಲ್ಲಿ ಪ್ರತಿ ಪ್ರಶ್ನೆಗೆ subject ಬೇಕು.</p><input type="file" id="cf" accept=".json"><div id="cr"></div>
+  app.innerHTML = `<div class="wrap band"><h2>ಅಡ್ಮಿನ್ – ಪ್ರಶ್ನೆ ಸೇರಿಸಿ</h2><h3>ಹಂತ 1: ಫೈಲ್ ಪರಿಶೀಲಿಸಿ</h3><p>ಅಪ್‌ಲೋಡ್ ಮಾಡುವ ಮೊದಲು JSON ಫೈಲ್ ಇಲ್ಲಿ ಆರಿಸಿ. pyq ಫೈಲ್‌ನಲ್ಲಿ ಪ್ರತಿ ಪ್ರಶ್ನೆಗೆ subject ಬೇಕು.</p><input type="file" id="cf" accept=".json"><div id="cr"></div>
+    <h3>ಹಂತ 2: ಅಪ್‌ಲೋಡ್ ಮಾಡಿ</h3><p>GitHub ಖಾತೆಯಿಂದ ಲಾಗಿನ್ ಆಗಿ, ಫೈಲ್ ಹಾಕಿ, <b>Commit changes</b> ಒತ್ತಿ.</p><p><a class="btn" href="https://github.com/withyou00/spardha/upload/main" target="_blank" rel="noopener">GitHub ಲಾಗಿನ್ / ಅಪ್‌ಲೋಡ್ →</a></p>
     ${(window.BADLINES || []).length ? `<h3>ಸೈಟ್‌ನಲ್ಲಿರುವ ದೋಷಗಳು</h3><ul>${window.BADLINES.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>`;
   document.getElementById('cf').onchange = ev => { const f = ev.target.files[0]; if (!f) return; f.text().then(t => {
     const box = document.getElementById('cr');
@@ -482,7 +482,7 @@ document.querySelectorAll('#nav a[href^="index.html#"]').forEach(a => a.addEvent
   e.preventDefault(); const h = a.getAttribute('href').split('#')[1];
   if (location.hash === '#' + h) route(); else location.hash = h;
 }));
-document.querySelector('#foot .wrap').innerHTML = `<p><a href="#about">ನಮ್ಮ ಬಗ್ಗೆ ಮತ್ತು ಗೌಪ್ಯತೆ</a></p><p><b>${esc(SITE.name || '')}</b> — ಉಚಿತ MCQ ಅಭ್ಯಾಸ ವೇದಿಕೆ. ತಪ್ಪು ಕಂಡರೆ ಪ್ರಶ್ನೆಯ ಕೆಳಗೆ ವರದಿ ಮಾಡಿ.</p>`;
+document.querySelector('#foot .wrap').innerHTML = `<p><a href="#about">ನಮ್ಮ ಬಗ್ಗೆ ಮತ್ತು ಗೌಪ್ಯತೆ</a> · <a href="#admin">ಅಡ್ಮಿನ್</a></p><p><b>${esc(SITE.name || '')}</b> — ಉಚಿತ MCQ ಅಭ್ಯಾಸ ವೇದಿಕೆ. ತಪ್ಪು ಕಂಡರೆ ಪ್ರಶ್ನೆಯ ಕೆಳಗೆ ವರದಿ ಮಾಡಿ.</p>`;
 // a link to the page we are already on (e.g. back from a test) does not fire hashchange: route by hand
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a || a.id === 'logo') return;
