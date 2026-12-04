@@ -5,24 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ಸ್ಪರ್ಧಾ ಮಿತ್ರ – ಹಳೆಯ ಪ್ರಶ್ನೆಪತ್ರಿಕೆ ಮತ್ತು ಆನ್‌ಲೈನ್ ಟೆಸ್ಟ್</title>
 <meta name="description" content="GPSTR, HSTR, FDA, SDA ಸೇರಿದಂತೆ ಕರ್ನಾಟಕದ ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷೆಗಳ ಹಳೆಯ ಪ್ರಶ್ನೆಪತ್ರಿಕೆಗಳು, ಅಧಿಕೃತ ಕೀ ಉತ್ತರಗಳು, ವಿಷಯವಾರು ಟೆಸ್ಟ್ ಮತ್ತು ಮಾಕ್ ಟೆಸ್ಟ್ — ಉಚಿತ.">
-<link rel="preload" href="fonts/AnekKannada-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="AnekKannada-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<div class="dateline"><div class="wrap"><span data-today></span><label>ನನ್ನ ಪರೀಕ್ಷೆ <select data-examsel aria-label="ನನ್ನ ಪರೀಕ್ಷೆ"></select></label></div></div>
-<header class="mast"><div class="wrap"><a class="logo" href="index.html" id="logo"><span id="siteName">ಸ್ಪರ್ಧಾ ಮಿತ್ರ</span></a><p class="tag">ಕರ್ನಾಟಕದ ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷೆಗಳ ಉಚಿತ ಕನ್ನಡ ವೇದಿಕೆ</p></div></header>
-<div class="navrow"><div class="wrap"><nav class="nav" id="nav"><!--NAV--><a data-k="ca" href="current-affairs.html">ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ</a><a data-k="jobs" href="jobs.html">ಉದ್ಯೋಗ ಮಾಹಿತಿ</a><a data-k="study" href="study.html">ಅಧ್ಯಯನ ಸಾಮಗ್ರಿ</a><a data-k="papers" href="papers.html">ಹಳೆಯ ಪತ್ರಿಕೆಗಳು</a><a data-k="tests" href="index.html#tests">ಟೆಸ್ಟ್</a><a data-k="mine" href="index.html#my-practice">ನನ್ನ ಅಭ್ಯಾಸ</a><!--/NAV--></nav></div></div>
+<header class="top"><div class="wrap"><a class="logo" href="index.html" id="logo"><i>ಸ್ಪ</i><span><span id="siteName">ಸ್ಪರ್ಧಾ ಮಿತ್ರ</span><small>MCQ ಅಭ್ಯಾಸ ವೇದಿಕೆ</small></span></a><nav class="nav" id="nav"><!--NAV--><a data-k="home" href="index.html">ಮುಖಪುಟ</a><a data-k="tests" href="index.html#tests">ಪರೀಕ್ಷೆಗಳು</a><a data-k="subjects" href="index.html#subjects">ವಿಷಯವಾರು ಕ್ವಿಜ್</a><a data-k="papers" href="#papers">ಹಳೆಯ ಪತ್ರಿಕೆಗಳು</a><a data-k="ca" href="index.html#ca-quiz">ಪ್ರಚಲಿತ ಕ್ವಿಜ್</a><a data-k="mine" href="index.html#my-practice">ನನ್ನ ಅಭ್ಯಾಸ</a><!--/NAV--></nav></div></header>
 <main id="app"><div class="wrap band"><p>ಲೋಡ್ ಆಗುತ್ತಿದೆ…</p></div></main>
 <footer id="foot"><div class="wrap"></div></footer>
 <div id="modal"></div>
 
 <script src="exams.js"></script>
 <script src="masthead.js"></script>
-<script src="questions.js"></script>
-<script src="posts.js"></script>
 <script>
-{
+window.boot = function () {
 const SITE = window.SITE || {}, EXAMS = window.EXAMS || [], RAW = window.QUESTIONS || [];
 const POSTS = (window.POSTS || []).filter(p => p && p.status === 'published' && p.slug && p.title && (SITE.showDemo || !p.demo))
   .sort((a, b) => String(b.date).localeCompare(String(a.date)));
@@ -94,7 +90,7 @@ function report(q) {
   let how = '';
   if (SITE.whatsapp) how += `<p><a class="btn" href="https://wa.me/${esc(SITE.whatsapp)}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">WhatsApp ಮೂಲಕ ಕಳುಹಿಸಿ</a></p>`;
   if (SITE.email) how += `<p>ಇಮೇಲ್: <a href="mailto:${esc(SITE.email)}?subject=${encodeURIComponent('ತಪ್ಪು ವರದಿ ' + q.id)}&body=${encodeURIComponent(text)}">${esc(SITE.email)}</a></p>`;
-  if (!how) how = '<p class="notice">ವರದಿ ಸ್ವೀಕರಿಸುವ ಸಂಪರ್ಕವನ್ನು ಇನ್ನೂ ಸೇರಿಸಿಲ್ಲ (exams.js → whatsapp / email).</p>';
+  if (!how) how = '<p class="notice">ವರದಿ ಸ್ವೀಕರಿಸುವ ಸಂಪರ್ಕವನ್ನು ಇನ್ನೂ ಸೇರಿಸಿಲ್ಲ .</p>';
   modal(`<h3>ಈ ಪ್ರಶ್ನೆಯಲ್ಲಿ ತಪ್ಪು ಇದೆಯೇ?</h3><p>ಪ್ರಶ್ನೆ ID: <b>${esc(q.id)}</b></p>${how}
     <div class="acts"><button class="ghost" data-copy>ID ನಕಲಿಸಿ</button><button data-close>ಮುಚ್ಚಿ</button></div>`,
     m => m.querySelector('[data-copy]').onclick = () => copy(q.id));
@@ -109,7 +105,7 @@ const isMarked = id => store.get('book', []).includes(id);
 /* ---------- nav / routing ---------- */
 let running = null; // active test
 function setNav(active) {
-  const k = { 'my-practice': 'mine', 'ca-quiz': 'ca', tests: 'tests' }[active] || (examByHash(active) ? 'tests' : '');
+  const k = { '': 'home', 'my-practice': 'mine', 'ca-quiz': 'ca', papers: 'papers', tests: 'tests', subjects: 'subjects' }[active] || (examByHash(active) ? 'tests' : '');
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.k === k));
 }
 function route() {
@@ -121,54 +117,64 @@ function route() {
   if (ex) examPage(ex, htab);
   else if (h === 'ca-quiz') caPage();
   else if (h === 'my-practice') minePage();
-  else { home(); if (h === 'tests') { const t = document.getElementById('tests'); if (t) { t.scrollIntoView(); return; } } }
+  else if (h === 'papers') papersPage();
+  else if (h === 'check') checkPage();
+  else if (h === 'about') aboutPage();
+  else { home(); if (h === 'tests' || h === 'subjects') { const t = document.getElementById(h); if (t) { t.scrollIntoView(); return; } } }
   window.scrollTo(0, 0);
 }
 
 /* ---------- home ---------- */
+const GROUPS = window.GROUPS || [];
+const SUBICON = Object.fromEntries((window.SUBJECT_FILES || []).map(x => [x[1], x[2]]));
+const head = (k, h, p) => `<div class="shead"><span class="kicker">${k}</span><h2>${h}</h2>${p ? `<p>${p}</p>` : ''}</div>`;
+function examCard(e) {
+  const n = Q.filter(q => q.exam === e.code && q.type === 'pyq').length, live = e.dateConfirmed && daysTo(e.date) >= 0;
+  return `<a class="xcard${store.get('myexam', '') === e.hash ? ' me' : ''}" href="#${esc(e.hash)}"><b>${esc(e.code)}</b><span>${esc(e.full)}</span>
+    <em>${n ? n + ' ಹಳೆಯ ಪ್ರಶ್ನೆಗಳು' : 'ಹಳೆಯ ಪ್ರಶ್ನೆಗಳು ಶೀಘ್ರದಲ್ಲಿ'}</em>${live ? `<i>${daysTo(e.date)} ದಿನ ಬಾಕಿ</i>` : ''}</a>`;
+}
+function subjectGrid() {
+  return `<div class="sgrid">${(window.SUBJECTS || []).map(s => { const n = Q.filter(q => q.subject === s).length;
+    return `<button class="scard" data-sub="${esc(s)}" ${n ? '' : 'disabled'}><i>${SUBICON[s] || '📘'}</i><b>${esc(s)}</b><span>${n ? n + ' ಪ್ರಶ್ನೆಗಳು' : 'ಶೀಘ್ರದಲ್ಲಿ'}</span></button>`; }).join('')}</div>`;
+}
+function bindSubjects() {
+  app.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => { const s = b.dataset.sub, qs = shuffle(Q.filter(q => q.subject === s)).slice(0, 25);
+    startTest({ title: `${s} ಕ್ವಿಜ್`, qs, minutes: qs.length, mode: 'practice', mark: 1, neg: 0, back: 'subjects' }); });
+}
 function home() {
-  const mine = examByHash(store.get('myexam', '')), sel = ex => ex && ex.dateConfirmed && daysTo(ex.date) >= 0;
-  const ca = POSTS.filter(p => p.type === 'ca'), jobs = POSTS.filter(p => p.type === 'job').slice(0, 5), study = POSTS.filter(p => p.type === 'study').slice(0, 5);
-  const lastDay = Q.filter(q => q.subject === CA && /^\d{4}-\d{2}-\d{2}$/.test(q.ca || '')).map(q => q.ca).sort().pop();
-  const dayN = lastDay ? Q.filter(q => q.ca === lastDay).length : 0;
-  const cd = EXAMS.map(e => `<a class="cd${mine && mine.hash === e.hash ? ' me' : ''}" href="#${esc(e.hash)}"><span><span class="nm">${esc(e.code)}</span><small>${esc(e.dateLabel)}</small></span>${sel(e) ? `<b>${daysTo(e.date)}<small>ದಿನ ಬಾಕಿ</small></b>` : ''}</a>`).join('');
-  const myBlock = mine ? `<div class="myexam"><span class="kicker">ನಿಮ್ಮ ಪರೀಕ್ಷೆ</span><h3>${esc(mine.code)} — ${esc(mine.full)}</h3>
-      <p>ಪರೀಕ್ಷೆ: <b>${esc(mine.dateLabel)}</b>${sel(mine) ? ` · <b>${daysTo(mine.date)}</b> ದಿನ ಬಾಕಿ` : ''}</p>
-      <p><b>ಪಠ್ಯಕ್ರಮ (ವಿಷಯಗಳು):</b> ${subjectsOf(mine).map(esc).join(' · ')}</p>
-      <div class="go"><a class="btn" href="#${esc(mine.hash)}/papers">ಹಳೆಯ ಪತ್ರಿಕೆಗಳು</a><a class="btn ghost" href="#${esc(mine.hash)}/subjects">ವಿಷಯವಾರು ಟೆಸ್ಟ್</a><a class="btn ghost" href="#${esc(mine.hash)}/mock">ಮಾಕ್ ಟೆಸ್ಟ್</a><a class="btn ghost" href="#${esc(mine.hash)}/pattern">ಪರೀಕ್ಷಾ ಮಾದರಿ</a></div></div>`
-    : `<div class="picker"><p><b>ನೀವು ಯಾವ ಪರೀಕ್ಷೆಗೆ ಸಿದ್ಧರಾಗುತ್ತಿದ್ದೀರಿ?</b> ಒಮ್ಮೆ ಆರಿಸಿ — ನಿಮ್ಮ ಪರೀಕ್ಷೆಯ ಪಠ್ಯಕ್ರಮ, ಹಳೆಯ ಪತ್ರಿಕೆ ಮತ್ತು ಮಾಕ್ ಟೆಸ್ಟ್ ಇಲ್ಲಿ ಕಾಣುತ್ತದೆ.</p>
-      <div class="opts">${EXAMS.map(e => `<button class="ghost" data-pick="${esc(e.hash)}">${esc(e.code)}</button>`).join('')}</div></div>`;
-  app.innerHTML = `<div class="wrap band"><div class="two">
-    <div>
-      ${hasDemo ? '<p class="notice">ಈಗ ತೋರಿಸುತ್ತಿರುವ ಪ್ರಶ್ನೆಗಳು ಡೆಮೊ — ಟೆಸ್ಟ್ ವ್ಯವಸ್ಥೆ ಪರೀಕ್ಷಿಸಲು ಮಾತ್ರ. ನಿಜವಾದ ಪತ್ರಿಕೆಗಳು ಶೀಘ್ರದಲ್ಲಿ.</p>' : ''}
-      ${myBlock}
-      <div class="secthead"><h2>ಇಂದಿನ ಸುದ್ದಿ · ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ</h2><a href="current-affairs.html">ಎಲ್ಲಾ ಲೇಖನಗಳು →</a></div>
-      ${ca.length ? `<a class="lead-story" href="c/${esc(ca[0].slug)}.html"><span class="kicker">${esc(kdate(ca[0].date))}</span><h3>${esc(ca[0].title)}</h3>${ca[0].summary ? `<p>${esc(ca[0].summary)}</p>` : ''}</a>
-        <div class="list" style="border-top:0">${ca.slice(1, 8).map(postItem).join('')}</div>` : '<div class="empty">ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ ಲೇಖನಗಳು ಶೀಘ್ರದಲ್ಲಿ.</div>'}
-    </div>
-    <aside>
-      <div class="side"><h3>ಇಂದಿನ ಕ್ವಿಜ್</h3>
-        <p style="margin:4px 0;font-size:15px;color:var(--mute)">${dayN ? `${esc(kdate(lastDay))} · ${dayN} ಪ್ರಶ್ನೆಗಳು` : 'ದೈನಂದಿನ ಮತ್ತು ತಿಂಗಳುವಾರು ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ ಕ್ವಿಜ್'}</p>
-        <a class="btn" href="#ca-quiz">ಕ್ವಿಜ್ ಆಡಿ</a></div>
-      <div class="side"><h3>ಪರೀಕ್ಷೆಯ ದಿನಗಣನೆ</h3>${cd}</div>
-      <div class="side"><h3>ವಿಭಾಗಗಳು</h3>
-        <a class="s" href="current-affairs.html">ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ</a><a class="s" href="notes.html">ಟಿಪ್ಪಣಿಗಳು</a><a class="s" href="papers.html">ಹಳೆಯ ಪತ್ರಿಕೆಗಳು</a><a class="s" href="jobs.html">ಉದ್ಯೋಗ ಮಾಹಿತಿ</a><a class="s" href="#my-practice">ನನ್ನ ಅಭ್ಯಾಸ</a></div>
-      <div class="side"><h3>ಹೊಸ ಉದ್ಯೋಗ ಮಾಹಿತಿ</h3>
-        ${jobs.length ? jobs.map(j => `<a class="s" href="j/${esc(j.slug)}.html">${esc(j.title)}${j.lastDate ? `<br><small class="${daysTo(j.lastDate) < 0 ? 'closed' : 'open'}">${daysTo(j.lastDate) < 0 ? 'ಮುಕ್ತಾಯವಾಗಿದೆ' : 'ಕೊನೆಯ ದಿನ: ' + esc(kdate(j.lastDate))}</small>` : ''}</a>`).join('') : '<p class="src">ಶೀಘ್ರದಲ್ಲಿ</p>'}
-        <a href="jobs.html" style="font-size:14px">ಎಲ್ಲವೂ →</a></div>
-      <div class="side"><h3>ಅಧ್ಯಯನ ಸಾಮಗ್ರಿ</h3>
-        ${study.length ? study.map(p => `<a class="s" href="s/${esc(p.slug)}.html">${esc(p.title)}</a>`).join('') : '<p class="src">ಶೀಘ್ರದಲ್ಲಿ</p>'}
-        <a href="study.html" style="font-size:14px">ಎಲ್ಲವೂ →</a></div>
-    </aside>
+  const hist = store.get('hist', []), done = hist.reduce((t, h) => t + (+h.c || 0) + (+h.w || 0), 0), right = hist.reduce((t, h) => t + (+h.c || 0), 0);
+  const mine = examByHash(store.get('myexam', ''));
+  const sample = shuffle(Q)[0];
+  app.innerHTML = `<section class="hero2"><div class="wrap">
+    <div><span class="kicker">ಕನ್ನಡದ ಯುವಕರ ಉದ್ಯೋಗದ ಕನಸಿಗಾಗಿ</span>
+      <h1>ಓದಿದ್ದು ಸಾಕೇ?<br><em>ಪ್ರಶ್ನೆ ಬಿಡಿಸಿ ನೋಡಿ.</em></h1>
+      <p>ಸರ್ಕಾರಿ ನೇಮಕಾತಿ ಪರೀಕ್ಷೆಗಳ MCQ ಅಭ್ಯಾಸ — ಪ್ರತಿ ಉತ್ತರದ ಕೆಳಗೆ ಚಿಕ್ಕ ವಿವರಣೆ. ಉಚಿತ, ಲಾಗಿನ್ ಬೇಕಿಲ್ಲ.</p>
+      <div class="go"><a class="btn gold" href="#tests">ನನ್ನ ಪರೀಕ್ಷೆ ಆರಿಸಿ →</a><a class="btn line" href="#subjects">ವಿಷಯವಾರು ಕ್ವಿಜ್</a></div></div>
+    ${sample ? `<div class="tryq"><small>ಈಗಲೇ ಪ್ರಯತ್ನಿಸಿ · ${esc(sample.subject)}</small><p>${esc(sample.q)}</p>
+      ${sample.o.map((o, k) => `<button class="opt" data-try="${k + 1}"><span class="b">${'ABCD'[k]}</span><span>${esc(o)}</span></button>`).join('')}<div id="tryExp" aria-live="polite"></div></div>` : ''}
+  </div></section>
+  <div class="wrap"><div class="feat">
+    <a href="#papers"><i>📄</i><b>ಹಳೆಯ ಪತ್ರಿಕೆಗಳು</b><span>ವರ್ಷವಾರು, ಉತ್ತರ ಸಹಿತ</span></a>
+    <a href="#subjects"><i>🎯</i><b>ವಿಷಯವಾರು ಕ್ವಿಜ್</b><span>ಬೇಕಾದ ವಿಷಯ ಮಾತ್ರ</span></a>
+    <a href="#tests"><i>⏱️</i><b>ಮಾಕ್ ಟೆಸ್ಟ್</b><span>ಸಮಯ ಮಿತಿಯೊಂದಿಗೆ</span></a>
+    <a href="#ca-quiz"><i>🗓️</i><b>ಪ್ರಚಲಿತ ಕ್ವಿಜ್</b><span>ತಿಂಗಳುವಾರು</span></a>
   </div></div>
-  <section class="wrap band" id="tests"><div class="secthead"><h2>ಟೆಸ್ಟ್ ಬರೆಯಿರಿ</h2></div>
-    <div class="grid" style="margin-top:14px">
-      ${EXAMS.map(e => `<div class="card"><h3>${esc(e.code)}</h3><p>${esc(e.full)}</p><p>ಪರೀಕ್ಷೆ: ${esc(e.dateLabel)}</p>
-        <div class="acts"><a class="btn" href="#${esc(e.hash)}">ಹಳೆಯ ಪತ್ರಿಕೆ · ವಿಷಯವಾರು · ಮಾಕ್</a></div></div>`).join('')}
-      <div class="card"><h3>ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ ಕ್ವಿಜ್</h3><p>ದೈನಂದಿನ ಮತ್ತು ತಿಂಗಳುವಾರು ಕ್ವಿಜ್‌ಗಳು.</p><div class="acts"><a class="btn ghost" href="#ca-quiz">ತೆರೆಯಿರಿ</a></div></div>
-      <div class="card"><h3>ನನ್ನ ಅಭ್ಯಾಸ</h3><p>ತಪ್ಪಿದ ಪ್ರಶ್ನೆಗಳು, ಉಳಿಸಿದ ಪ್ರಶ್ನೆಗಳು ಮತ್ತು ಹಿಂದಿನ ಅಂಕಗಳು.</p><div class="acts"><a class="btn ghost" href="#my-practice">ತೆರೆಯಿರಿ</a></div></div>
-    </div></section>`;
-  app.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { window.setMyExam(b.dataset.pick); store.set('myexam', b.dataset.pick); home(); });
+  <section class="wrap sect">
+    <div class="mestrip">${mine ? `<div><span class="kicker">ನಿಮ್ಮ ಪರೀಕ್ಷೆ</span><h3>${esc(mine.code)}${mine.dateConfirmed && daysTo(mine.date) >= 0 ? ` · ${daysTo(mine.date)} ದಿನ ಬಾಕಿ` : ''}</h3><a class="btn" href="#${esc(mine.hash)}">ಅಭ್ಯಾಸ ಮುಂದುವರಿಸಿ</a></div>`
+      : '<div><span class="kicker">ನಿಮ್ಮ ಪರೀಕ್ಷೆ</span><h3>ಕೆಳಗೆ ನಿಮ್ಮ ಪರೀಕ್ಷೆ ಆರಿಸಿ</h3></div>'}
+      <div class="stat"><b>${done}</b><span>ನೀವು ಉತ್ತರಿಸಿದ ಪ್ರಶ್ನೆ</span></div><div class="stat"><b>${done ? Math.round(right * 100 / done) + '%' : '–'}</b><span>ನಿಖರತೆ</span></div>
+      <a class="stat" href="#my-practice"><b>${store.get('wrong', []).filter(id => BYID.has(id)).length}</b><span>ತಪ್ಪಿದ ಪ್ರಶ್ನೆ ಮತ್ತೆ ಬಿಡಿಸಿ →</span></a></div>
+  </section>
+  <section class="wrap sect" id="tests">${head('ಪರೀಕ್ಷೆವಾರು ವಿಭಾಗ', 'ನಿಮ್ಮ ಗುರಿ ಯಾವುದು?')}
+    ${GROUPS.map(([g, name, ic]) => `<div class="group g-${g}"><h3><i>${ic}</i>${esc(name)}</h3><div class="xgrid">${EXAMS.filter(e => e.group === g).map(examCard).join('')}</div></div>`).join('')}</section>
+  <section class="band2" id="subjects"><div class="wrap">${head('ವಿಷಯವಾರು ಕ್ವಿಜ್', 'ಒಂದು ವಿಷಯ ಆರಿಸಿ, ಅಭ್ಯಾಸ ಆರಂಭಿಸಿ', 'ಉತ್ತರ ಆರಿಸಿದ ತಕ್ಷಣ ಸರಿ–ತಪ್ಪು ಮತ್ತು ವಿವರಣೆ.')}${subjectGrid()}</div></section>
+  <section class="promise"><div class="wrap"><q>ಪ್ರಶ್ನೆ ಕಡಿಮೆ ಇದ್ದರೂ ಸರಿ, ಉತ್ತರ ತಪ್ಪಾಗಬಾರದು.</q><p>ಉತ್ತರಗಳನ್ನು ಎಚ್ಚರಿಕೆಯಿಂದ ಪರಿಶೀಲಿಸುವುದು ನಮ್ಮ ಗುರಿ. ತಪ್ಪು ಕಂಡರೆ ಪ್ರಶ್ನೆಯ ಕೆಳಗೆ ವರದಿ ಮಾಡಿ.</p></div></section>`;
+  bindSubjects();
+  app.querySelectorAll('[data-try]').forEach(b => b.onclick = () => {
+    app.querySelectorAll('[data-try]').forEach(x => { x.disabled = true; if (+x.dataset.try === +sample.a) x.classList.add('right'); });
+    if (+b.dataset.try !== +sample.a) b.classList.add('wrong');
+    document.getElementById('tryExp').innerHTML = `<div class="exp"><b>${+b.dataset.try === +sample.a ? '✓ ಸರಿ ಉತ್ತರ!' : '✗ ತಪ್ಪು ಉತ್ತರ'}</b>${sample.exp ? `<div>${esc(sample.exp)}</div>` : ''}</div>`;
+  });
 }
 function kdate(s) { const [y, m, d] = String(s).split('-').map(Number); return d && m ? `${d} ${MONTHS[m - 1]} ${y}` : String(s); }
 function postItem(p) {
@@ -180,31 +186,36 @@ function postItem(p) {
 function examPage(ex, tab) {
   tab = tab || 'papers';
   const d = daysTo(ex.date);
-  const pat = ex.papers.map(p => `<tr><td>${esc(p.name)}</td><td class="n">${p.questions}</td><td class="n">${p.minutes} ನಿ.</td><td class="n">${p.negative ? '−' + p.negative : 'ಇಲ್ಲ'}</td></tr>`).join('');
+  const pat = ex.papers.map(p => `<tr><td>${esc(p.name)}</td><td class="n">${p.questions}</td><td class="n">${p.minutes} ನಿ.</td><td class="n">${p.negative ? '−' + p.negative : 'ಅಧಿಸೂಚನೆ ನೋಡಿ'}</td></tr>`).join('');
   app.innerHTML = `<section class="hero band"><div class="wrap" style="grid-template-columns:minmax(0,1fr)">
     <div><span class="chip">${esc(ex.body)}</span>
-    <h1>${esc(ex.code)} ಅಭ್ಯಾಸ</h1><p>${esc(ex.full)} · ಪರೀಕ್ಷೆ: <b>${esc(ex.dateLabel)}</b>${ex.dateConfirmed && d >= 0 ? ` · <b>${d}</b> ದಿನ ಬಾಕಿ` : ''}</p></div>
+    <h1>${esc(ex.code)} ಅಭ್ಯಾಸ</h1>${store.get('myexam', '') === ex.hash ? '<span class="chip">★ ನನ್ನ ಪರೀಕ್ಷೆ</span>' : '<button class="gold" id="setMine">☆ ಇದು ನನ್ನ ಪರೀಕ್ಷೆ</button>'}<p>${esc(ex.full)} · ಪರೀಕ್ಷೆ: <b>${esc(ex.dateLabel)}</b>${ex.dateConfirmed && d >= 0 ? ` · <b>${d}</b> ದಿನ ಬಾಕಿ` : ''}</p></div>
   </div></section>
   <div class="wrap">
     <div class="tabs" role="tablist">
       <button data-tab="papers" class="${tab === 'papers' ? 'on' : ''}">ಹಳೆಯ ಪತ್ರಿಕೆಗಳು</button>
       <button data-tab="subjects" class="${tab === 'subjects' ? 'on' : ''}">ವಿಷಯವಾರು ಟೆಸ್ಟ್</button>
-      <button data-tab="mock" class="${tab === 'mock' ? 'on' : ''}">ಮಾಕ್ ಟೆಸ್ಟ್</button>
-      <button data-tab="pattern" class="${tab === 'pattern' ? 'on' : ''}">ಪರೀಕ್ಷಾ ಮಾದರಿ</button>
+      ${ex.pattern === false ? '' : `<button data-tab="mock" class="${tab === 'mock' ? 'on' : ''}">ಮಾಕ್ ಟೆಸ್ಟ್</button>
+      <button data-tab="pattern" class="${tab === 'pattern' ? 'on' : ''}">ಪರೀಕ್ಷಾ ಮಾದರಿ</button>`}
     </div>
     <div id="tabBody"></div>
   </div>`;
   app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => examPage(ex, b.dataset.tab));
+  const sm = document.getElementById('setMine');
+  if (sm) sm.onclick = () => { window.setMyExam(ex.hash); store.set('myexam', ex.hash); examPage(ex, tab); };
   const body = document.getElementById('tabBody');
+  if (ex.pattern === false && tab !== 'subjects') tab = 'papers';
   if (tab === 'papers') {
     const ps = papersOf(ex.code);
     body.innerHTML = ps.length ? `<div class="grid">${ps.map((p, i) => {
       const cfg = paperCfg(ex, p.paper);
-      return `<div class="card"><div>${p.demo ? '<span class="chip demo">ಡೆಮೊ</span>' : '<span class="chip">ಅಧಿಕೃತ ಕೀ ಉತ್ತರ</span>'}</div>
+      return `<div class="card"><div>${p.demo ? '<span class="chip demo">ಡೆಮೊ</span>' : '<span class="chip">ಹಳೆಯ ಪತ್ರಿಕೆ</span>'}</div>
       <h3>${esc(ex.code)} ${esc(p.year)} · ಪತ್ರಿಕೆ ${esc(p.paper)}</h3><p>${esc(cfg.name)} · ${p.qs.length} ಪ್ರಶ್ನೆಗಳು</p>
-      <div class="acts"><button class="ghost" data-read="${i}">ಉತ್ತರ ಸಹಿತ ಓದಿ</button><button data-test="${i}">ಪರೀಕ್ಷೆ ಬರೆಯಿರಿ</button></div></div>`;
+      <div class="acts"><button data-prac="${i}">ಅಭ್ಯಾಸ (ವಿವರಣೆ ಸಹಿತ)</button><button class="ghost" data-read="${i}">ಓದಿ</button>${ex.pattern === false ? '' : `<button class="ghost" data-test="${i}">ಪರೀಕ್ಷೆ ಬರೆಯಿರಿ</button>`}</div></div>`;
     }).join('')}</div>` : `<div class="empty">${esc(ex.code)} ಹಳೆಯ ಪತ್ರಿಕೆಗಳನ್ನು ಸೇರಿಸಲಾಗುತ್ತಿದೆ. ಅಲ್ಲಿಯವರೆಗೆ ವಿಷಯವಾರು ಟೆಸ್ಟ್ ಬರೆಯಿರಿ.</div>`;
     body.querySelectorAll('[data-read]').forEach(b => b.onclick = () => readView(`${ex.code} ${ps[b.dataset.read].year} · ಪತ್ರಿಕೆ ${ps[b.dataset.read].paper}`, ps[b.dataset.read].qs, ex));
+    body.querySelectorAll('[data-prac]').forEach(b => b.onclick = () => { const p = ps[b.dataset.prac];
+      startTest({ title: `${ex.code} ${p.year} · ಪತ್ರಿಕೆ ${p.paper}`, qs: p.qs, minutes: p.qs.length, mark: 1, neg: 0, mode: 'practice', back: ex.hash }); });
     body.querySelectorAll('[data-test]').forEach(b => b.onclick = () => {
       const p = ps[b.dataset.test], cfg = paperCfg(ex, p.paper);
       const mins = Math.max(1, Math.ceil(cfg.minutes * p.qs.length / cfg.questions));
@@ -231,7 +242,7 @@ function examPage(ex, tab) {
     };
   } else if (tab === 'mock') {
     body.innerHTML = `<div class="grid">${ex.papers.map((p, i) => { const n = poolFor(p.subjects).length;
-      return `<div class="card"><h3>${esc(p.name)}</h3><p>${p.questions} ಪ್ರಶ್ನೆ · ${p.minutes} ನಿಮಿಷ · ಋಣಾತ್ಮಕ ಅಂಕ ${p.negative ? p.negative : 'ಇಲ್ಲ'}</p>
+      return `<div class="card"><h3>${esc(p.name)}</h3><p>${p.questions} ಪ್ರಶ್ನೆ · ${p.minutes} ನಿಮಿಷ ${p.negative ? '· ಋಣಾತ್ಮಕ ಅಂಕ ' + p.negative : ''}</p>
       <p>ಪ್ರಶ್ನೆ ಭಂಡಾರ: ${n}${n < p.questions ? ` (ಈಗ ${n} ಪ್ರಶ್ನೆಗಳೊಂದಿಗೆ)` : ''}</p>
       <div class="acts"><button data-mock="${i}" ${n ? '' : 'disabled'}>ಮಾಕ್ ಟೆಸ್ಟ್ ಆರಂಭಿಸಿ</button></div></div>`; }).join('')}</div>
       <p class="src">ಪ್ರತಿ ಬಾರಿ ಹೊಸ ಪ್ರಶ್ನೆಗಳ ಸಂಯೋಜನೆ ಬರುತ್ತದೆ. ವಿಷಯಗಳಿಂದ ಸಮತೋಲನದಲ್ಲಿ ಪ್ರಶ್ನೆ ಆಯ್ಕೆ.</p>`;
@@ -244,7 +255,7 @@ function examPage(ex, tab) {
   } else {
     body.innerHTML = `<div class="scroll"><table class="stack"><thead><tr><th>ಪತ್ರಿಕೆ</th><th class="n">ಪ್ರಶ್ನೆಗಳು</th><th class="n">ಸಮಯ</th><th class="n">ಋಣಾತ್ಮಕ ಅಂಕ</th></tr></thead><tbody>${pat}</tbody></table></div>
     <p class="notice">${esc(ex.note || '')}</p>
-    <p>ಅಧಿಕೃತ ಮಾಹಿತಿ ಮತ್ತು ಕೀ ಉತ್ತರಗಳು: <a href="${esc(ex.keySite)}" target="_blank" rel="noopener">${esc(ex.keySite)}</a></p>`;
+    <p>ಅಧಿಕೃತ ಮಾಹಿತಿ: <a href="${esc(ex.keySite)}" target="_blank" rel="noopener">${esc(ex.keySite)}</a></p>`;
   }
 }
 function balanced(pool, subs, n) {
@@ -261,7 +272,7 @@ function readView(title, qs, ex) {
   const draw = () => {
     app.innerHTML = `<div class="wrap band"><p><a href="#${ex ? ex.hash : ''}">← ಹಿಂದೆ</a></p><h2>${esc(title)}</h2>
     ${qs.some(q => q.type === 'demo') ? '<p class="notice">ಡೆಮೊ ಪ್ರಶ್ನೆಗಳು — ನಿಜವಾದ ಪತ್ರಿಕೆಯದ್ದಲ್ಲ.</p>' : ''}
-    <div class="opts"><button class="ghost" id="tg">${show ? 'ಉತ್ತರ ಮರೆಮಾಡಿ' : 'ಉತ್ತರ ತೋರಿಸಿ'}</button>${ex ? '<button id="asTest">ಈ ಪತ್ರಿಕೆಯನ್ನು ಪರೀಕ್ಷೆಯಾಗಿ ಬರೆಯಿರಿ</button>' : ''}</div>
+    <div class="opts"><button class="ghost" id="tg">${show ? 'ಉತ್ತರ ಮರೆಮಾಡಿ' : 'ಉತ್ತರ ತೋರಿಸಿ'}</button>${ex && ex.pattern !== false ? '<button id="asTest">ಈ ಪತ್ರಿಕೆಯನ್ನು ಪರೀಕ್ಷೆಯಾಗಿ ಬರೆಯಿರಿ</button>' : ''}</div>
     ${qs.map((q, i) => qCardStatic(q, i, show ? q.a : 0)).join('')}</div>`;
     document.getElementById('tg').onclick = () => { show = !show; draw(); };
     const at = document.getElementById('asTest');
@@ -275,8 +286,8 @@ function qCardStatic(q, i, showAns, chosen) {
   return `<div class="qcard"><div class="qmeta"><b>${i + 1}.</b><span class="chip">${esc(q.subject)}</span>${q.topic ? `<span class="chip">${esc(q.topic)}</span>` : ''}${q.type === 'demo' ? '<span class="chip demo">ಡೆಮೊ</span>' : ''}</div>
   <p class="qtext">${esc(q.q)}</p>
   ${q.o.map((o, k) => { let c = ''; if (showAns && k + 1 === +q.a) c = 'right'; else if (chosen && k + 1 === chosen) c = 'wrong';
-    return `<div class="opt ${c}"><span class="b">${k + 1}</span><span>${esc(o)}</span></div>`; }).join('')}
-  ${showAns ? `<div class="exp"><b>ಸರಿ ಉತ್ತರ: (${q.a}) ${esc(q.o[q.a - 1])}</b>${q.exp ? `<div>${esc(q.exp)}</div>` : ''}<div class="src">${esc(srcLine(q))}</div></div>` : ''}
+    return `<div class="opt ${c}"><span class="b">${'ABCD'[k]}</span><span>${esc(o)}</span></div>`; }).join('')}
+  ${showAns ? `<div class="exp"><b>ಸರಿ ಉತ್ತರ: (${'ABCD'[q.a - 1]}) ${esc(q.o[q.a - 1])}</b>${q.exp ? `<div>${esc(q.exp)}</div>` : ''}<div class="src">${esc(srcLine(q))}</div></div>` : ''}
   <div class="opts" style="margin:10px 0 0"><button class="ghost" data-bm="${esc(q.id)}">${isMarked(q.id) ? '★ ಉಳಿಸಲಾಗಿದೆ' : '☆ ಉಳಿಸಿ'}</button><button class="ghost" data-rep="${esc(q.id)}">ತಪ್ಪು ವರದಿ ಮಾಡಿ</button></div></div>`;
 }
 function bindQActs(root, qs) {
@@ -316,8 +327,8 @@ function drawTest() {
       <p class="qtext">${esc(q.q)}</p>
       <div id="opts">${q.o.map((o, k) => { let c = chosen === k + 1 ? 'sel' : '';
         if (prac && chosen) { if (k + 1 === +q.a) c = 'right'; else if (chosen === k + 1) c = 'wrong'; }
-        return `<button class="opt ${c}" data-o="${k + 1}" ${prac && chosen ? 'disabled' : ''}><span class="b">${k + 1}</span><span>${esc(o)}</span></button>`; }).join('')}</div>
-      ${prac && chosen ? `<div class="exp"><b>${chosen === +q.a ? '✓ ಸರಿ ಉತ್ತರ' : '✗ ತಪ್ಪು. ಸರಿ ಉತ್ತರ: (' + q.a + ') ' + esc(q.o[q.a - 1])}</b>${q.exp ? `<div>${esc(q.exp)}</div>` : ''}<div class="src">${esc(srcLine(q))}</div></div>` : ''}
+        return `<button class="opt ${c}" data-o="${k + 1}" ${prac && chosen ? 'disabled' : ''}><span class="b">${'ABCD'[k]}</span><span>${esc(o)}</span></button>`; }).join('')}</div>
+      ${prac && chosen ? `<div class="exp"><b>${chosen === +q.a ? '✓ ಸರಿ ಉತ್ತರ' : '✗ ತಪ್ಪು. ಸರಿ ಉತ್ತರ: (' + 'ABCD'[q.a - 1] + ') ' + esc(q.o[q.a - 1])}</b>${q.exp ? `<div>${esc(q.exp)}</div>` : ''}<div class="src">${esc(srcLine(q))}</div></div>` : ''}
     </div>
     <div class="tnav">
       <div><button class="ghost" id="prev" ${r.cur ? '' : 'disabled'}>← ಹಿಂದೆ</button>${prac ? '' : `<button class="ghost" id="clr" ${chosen ? '' : 'disabled'}>ಅಳಿಸಿ</button><button class="ghost" id="flag">${r.flag[r.cur] ? 'ಗುರುತು ತೆಗೆ' : 'ಪರಿಶೀಲನೆಗೆ ಗುರುತು'}</button>`}</div>
@@ -372,7 +383,7 @@ function finish(timeUp) {
   hist.unshift({ t: r.title, s: fmtNum(score), tot: total, c, w, n, d: `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}` });
   store.set('hist', hist.slice(0, 40));
   const res = { r, c, w, n, score, total, secs, subj, timeUp };
-  setNav('');
+  setNav('-');
   drawResult(res, 'all');
   window.scrollTo(0, 0);
 }
@@ -444,6 +455,26 @@ function minePage() {
   const pb = document.getElementById('pb'); if (pb) pb.onclick = () => startTest({ title: 'ಉಳಿಸಿದ ಪ್ರಶ್ನೆಗಳ ಅಭ್ಯಾಸ', qs: shuffle(book), mode: 'practice', back: 'my-practice' });
 }
 
+function papersPage() {
+  const list = EXAMS.map(e => [e, papersOf(e.code)]).filter(x => x[1].length);
+  app.innerHTML = `<div class="wrap sect">${head('ಹಳೆಯ ಪತ್ರಿಕೆಗಳು', 'ಪರೀಕ್ಷೆ ಆರಿಸಿ')}${list.length ? `<div class="xgrid">${list.map(([e, p]) => `<a class="xcard" href="#${esc(e.hash)}"><b>${esc(e.code)}</b><span>${p.length} ಪತ್ರಿಕೆಗಳು</span></a>`).join('')}</div>` : '<div class="empty">ಹಳೆಯ ಪತ್ರಿಕೆಗಳು ಶೀಘ್ರದಲ್ಲಿ.</div>'}</div>`;
+}
+function aboutPage() {
+  app.innerHTML = `<div class="wrap band"><h2>ನಮ್ಮ ಬಗ್ಗೆ ಮತ್ತು ಗೌಪ್ಯತೆ</h2><p>ಇದು ಉಚಿತ MCQ ಅಭ್ಯಾಸ ತಾಣ; ಯಾವುದೇ ಸರ್ಕಾರಿ ಸಂಸ್ಥೆಯ ಅಧಿಕೃತ ತಾಣವಲ್ಲ.</p><p>ಖಾತೆ ಬೇಕಿಲ್ಲ. ನಿಮ್ಮ ಅಂಕ ಮತ್ತು ಉಳಿಸಿದ ಪ್ರಶ್ನೆಗಳು ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ಉಳಿಯುತ್ತವೆ.</p></div>`;
+}
+function checkPage() {
+  app.innerHTML = `<div class="wrap band"><h2>JSON ಪರಿಶೀಲನೆ</h2><p>ಅಪ್‌ಲೋಡ್ ಮಾಡುವ ಮೊದಲು ಫೈಲ್ ಇಲ್ಲಿ ಆರಿಸಿ. pyq ಫೈಲ್‌ನಲ್ಲಿ ಪ್ರತಿ ಪ್ರಶ್ನೆಗೆ subject ಬೇಕು.</p><input type="file" id="cf" accept=".json"><div id="cr"></div>
+    ${(window.BADLINES || []).length ? `<h3>ಸೈಟ್‌ನಲ್ಲಿರುವ ದೋಷಗಳು</h3><ul>${window.BADLINES.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>`;
+  document.getElementById('cf').onchange = ev => { const f = ev.target.files[0]; if (!f) return; f.text().then(t => {
+    const box = document.getElementById('cr');
+    let arr; try { arr = JSON.parse(t.replace(/^﻿/, '')); if (!Array.isArray(arr)) throw new Error('ಪಟ್ಟಿ [ ] ಆಗಿರಬೇಕು'); } catch (e) { box.innerHTML = `<p class="notice">JSON ತಪ್ಪು: ${esc(e.message)}</p>`; return; }
+    const m = f.name.match(/^q-(.+?)(?:-\d+)?(?: \(\d+\))?\.json$/), hit = m && window.SUBJECT_FILES.find(x => x[0] === m[1]), pyq = /^pyq-\d+\.json$/.test(f.name);
+    if (!hit && !pyq) { box.innerHTML = '<p class="notice">ಫೈಲ್ ಹೆಸರು ತಪ್ಪು. ಉದಾ: q-history.json, q-history-2.json, pyq-1.json</p>'; return; }
+    const res = arr.map(r => checkQuestion(r, hit ? hit[1] : null)), bad = res.map((c, i) => c.errors.length ? `<li>ಪ್ರಶ್ನೆ ${i + 1}: ${esc(c.errors.join(', '))}</li>` : '').join(''), good = res.filter(c => c.q);
+    box.innerHTML = `<p><b>${good.length}</b> ಸರಿ, <b>${arr.length - good.length}</b> ದೋಷ. ${hit ? esc(hit[1]) : 'ಹಳೆಯ ಪತ್ರಿಕೆ'}</p><ul>${bad}</ul>${good.map((c, i) => qCardStatic(c.q, i, c.q.a)).join('')}`;
+  }); };
+}
+
 /* ---------- boot ---------- */
 document.getElementById('siteName').textContent = SITE.name || 'ಸ್ಪರ್ಧಾ ಮಿತ್ರ';
 document.getElementById('logo').onclick = e => { e.preventDefault(); if (location.hash) location.hash = ''; else route(); };
@@ -451,9 +482,7 @@ document.querySelectorAll('#nav a[href^="index.html#"]').forEach(a => a.addEvent
   e.preventDefault(); const h = a.getAttribute('href').split('#')[1];
   if (location.hash === '#' + h) route(); else location.hash = h;
 }));
-document.querySelector('#foot .wrap').innerHTML = `<p><b>${esc(SITE.name || '')}</b> — ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷಾರ್ಥಿಗಳಿಗೆ ಉಚಿತ ಅಭ್ಯಾಸ ವೇದಿಕೆ.
-  ಹಳೆಯ ಪ್ರಶ್ನೆಗಳ ಉತ್ತರಗಳು ಆಯಾ ಪರೀಕ್ಷಾ ಪ್ರಾಧಿಕಾರಗಳ ಅಧಿಕೃತ ಅಂತಿಮ ಕೀ ಉತ್ತರಗಳನ್ನು ಆಧರಿಸಿವೆ. ತಪ್ಪು ಕಂಡರೆ ಪ್ರಶ್ನೆಯ ಕೆಳಗಿನ "ತಪ್ಪು ವರದಿ ಮಾಡಿ" ಬಳಸಿ.</p>
-  <p>${SITE.youtube ? `<a href="${esc(SITE.youtube)}" target="_blank" rel="noopener">YouTube</a> · ` : ''}${SITE.telegram ? `<a href="${esc(SITE.telegram)}" target="_blank" rel="noopener">Telegram</a>` : ''}</p>`;
+document.querySelector('#foot .wrap').innerHTML = `<p><a href="#about">ನಮ್ಮ ಬಗ್ಗೆ ಮತ್ತು ಗೌಪ್ಯತೆ</a></p><p><b>${esc(SITE.name || '')}</b> — ಉಚಿತ MCQ ಅಭ್ಯಾಸ ವೇದಿಕೆ. ತಪ್ಪು ಕಂಡರೆ ಪ್ರಶ್ನೆಯ ಕೆಳಗೆ ವರದಿ ಮಾಡಿ.</p>`;
 // a link to the page we are already on (e.g. back from a test) does not fire hashchange: route by hand
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a || a.id === 'logo') return;
@@ -462,7 +491,8 @@ document.addEventListener('click', e => {
 window.onExamChange = () => { if (location.hash) location.hash = ''; else route(); };
 window.addEventListener('hashchange', route);
 route();
-}
+};
 </script>
+<script src="loader.js"></script>
 </body>
 </html>
