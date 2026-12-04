@@ -315,16 +315,33 @@ write('404.html', page({ file: '404.html', title: 'ಪುಟ ಸಿಗಲಿಲ�
   const kar = stories.filter(p => /ಕರ್ನಾಟಕ|ಕನ್ನಡ/.test(p.title + ' ' + (p.tags || []).join(' ')));
   const num = new Map(stories.map((p, i) => [p, i + 1]));
   const L = ['೧', '೨', '೩', '೪'];
-  const toc = ps => ps.map(p => `<li><a href="#s${num.get(p)}"><span>${esc(p.title)}</span><b>${num.get(p)}</b></a></li>`).join('');
-  const story = p => `<article class="mg-story" id="s${num.get(p)}"><div class="mg-no">${num.get(p)}</div><div class="mg-sb"><div class="mg-kick">${esc(kdate(p.date))}${(p.tags || []).length ? ' · ' + esc(p.tags.slice(0, 3).join(' · ')) : ''}</div><h2>${esc(p.title)}</h2>${p.summary ? `<p class="mg-lead">${esc(p.summary)}</p>` : ''}<div class="mg-body">${md(p.body)}</div>${(p.links || []).length ? `<p class="mg-src">ಮೂಲ: ${p.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p>` : ''}</div></article>`;
+  const PAL = ['#c1121f', '#1565c0', '#2e7d32', '#6a1b9a', '#e65100', '#00838f', '#ad1457', '#4e5d00'];
+  const col = i => PAL[(i - 1) % PAL.length];
+  const ICONS = [[/ಕ್ರೀಡೆ|ಚೆಸ್/, '♟️'], [/ರಕ್ಷಣೆ|ನೌಕಾ/, '⚓'], [/ಪ್ರಶಸ್ತಿ/, '🏆'], [/ರಾಜಕೀಯ|ಸಂಸತ್ತು|ಮಸೂದೆ/, '🏛️'], [/ಆರ್ಥಿಕ/, '💰'], [/ವಿಜ್ಞಾನ|ತಂತ್ರಜ್ಞಾನ|AI/, '🔬'], [/ಕರ್ನಾಟಕ/, '🗺️'], [/ಅಂತರರಾಷ್ಟ್ರೀಯ/, '🌍'], [/ವರದಿ|ಸೂಚ್ಯಂಕ/, '📊'], [/ದಿನ/, '📅'], [/ರಾಷ್ಟ್ರೀಯ/, '🇮🇳']];
+  const icon = p => { const t = (p.tags || []).join(' ') + ' ' + p.title; const m = ICONS.find(([r]) => r.test(t)); return m ? m[1] : '📰'; };
+  const tint = c => `color-mix(in srgb,${c} 11%,#fff)`;
+  const cnt = new Map(); stories.forEach(p => (p.tags || []).forEach(t => cnt.set(t, (cnt.get(t) || 0) + 1)));
+  const cats = [...cnt].sort((a, b) => b[1] - a[1]).slice(0, 8), mx = Math.max(1, ...cats.map(c => c[1]));
+  const bars = `<svg viewBox="0 0 300 ${cats.length * 26 + 6}" class="mg-chart" role="img" aria-label="ವಿಷಯವಾರು ಸುದ್ದಿಗಳ ಸಂಖ್ಯೆ">${cats.map(([t, n], i) => `<text x="0" y="${i * 26 + 17}" font-size="12" fill="#222">${esc(t)}</text><rect x="104" y="${i * 26 + 5}" width="${Math.max(8, n / mx * 160)}" height="16" rx="3" fill="${col(i + 1)}"/><text x="${104 + Math.max(8, n / mx * 160) + 6}" y="${i * 26 + 18}" font-size="12" font-weight="700" fill="#222">${n}</text>`).join('')}</svg>`;
+  const tile = (p, big) => `<a class="mg-tile${big ? ' big' : ''}" href="#s${num.get(p)}" style="--c:${col(num.get(p))}"><span class="ti">${icon(p)}</span><b>${esc(p.title)}</b><i>${esc((p.tags || [])[0] || '')}</i></a>`;
+  const story = p => { const c = col(num.get(p)); return `<article class="mg-story" id="s${num.get(p)}" style="--c:${c};--t:${tint(c)}"><header class="mg-sh"><span class="mg-no">${num.get(p)}</span><div><div class="mg-kick">${esc(kdate(p.date))}${(p.tags || []).length ? ' · ' + esc(p.tags.slice(0, 3).join(' · ')) : ''}</div><h2>${esc(p.title)}</h2></div><span class="mg-ic">${icon(p)}</span></header>${p.summary ? `<p class="mg-lead">${esc(p.summary)}</p>` : ''}<div class="mg-body">${md(p.body)}</div>${(p.links || []).length ? `<p class="mg-src">ಮೂಲ: ${p.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p>` : ''}</article>`; };
   const qhtml = qs.map((q, i) => `<div class="mg-q"><p><b>${i + 1}.</b> ${esc(q.q)}</p><ol type="A">${q.o.map(o => `<li>${esc(o)}</li>`).join('')}</ol></div>`).join('');
   const key = qs.map((q, i) => `<li><b>${i + 1}.</b> ${'ABCD'[q.a - 1]}${q.exp ? ` — ${esc(q.exp)}` : ''}</li>`).join('');
+  const strip = [['KAS', '#c1121f'], ['PDO', '#e65100'], ['PSI', '#6a1b9a'], ['FDA', '#1565c0'], ['SDA', '#ad1457'], ['Group-C', '#2e7d32'], ['PC', '#f9a825']].map(([n, c]) => `<span style="background:${c}">${n}</span>`).join('');
+  const top = stories.slice().reverse();
   const body = stories.length ? `<div class="mag">
-<section class="mg-cover"><div class="mg-flag">ಮಾದರಿ ಸಂಚಿಕೆ</div><div class="mg-brand">${esc(NAME)}</div><h1>ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ<br>ಮಾಸಪತ್ರಿಕೆ</h1><div class="mg-month">${esc(mname)} ${yy}</div><p>ಕರ್ನಾಟಕದ ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷೆಗಳಿಗಾಗಿ · ${stories.length} ಪ್ರಮುಖ ಸುದ್ದಿಗಳು${qs.length ? ` · ${qs.length} ಅಭ್ಯಾಸ ಪ್ರಶ್ನೆಗಳು` : ''}</p></section>
-<section class="mg-page"><h2 class="mg-h">ಈ ಸಂಚಿಕೆಯಲ್ಲಿ</h2><ol class="mg-toc">${toc(stories)}</ol>${kar.length ? `<h3 class="mg-h3">ಕರ್ನಾಟಕ ವಿಶೇಷ</h3><ol class="mg-toc">${toc(kar)}</ol>` : ''}<p class="notice noprint">ಇದು ಮಾದರಿ ಸಂಚಿಕೆ. ಈ ತಾಣದ ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ ಲೇಖನಗಳು ಮತ್ತು ಪರಿಶೀಲಿತ ಪ್ರಶ್ನೆಗಳಿಂದ ತಾನಾಗಿ ತಯಾರಾಗಿದೆ. <button class="btn" onclick="window.print()">PDF / ಪ್ರಿಂಟ್</button></p></section>
-${stories.map(story).join('\n')}
+<section class="mg-cover"><div class="mg-mast"><div class="mg-brand">${esc(NAME)}</div><small>ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ ಮಾಸಪತ್ರಿಕೆ</small></div>
+<div class="mg-bar"><b>ಎಲ್ಲಾ ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷೆಗಳಿಗಾಗಿ</b><span>${esc(mname)} ${yy}</span><em>ಉಚಿತ</em></div><div class="mg-strip">${strip}</div>
+<div class="mg-cgrid"><div class="mg-cmain">${tile(top[0], true)}<div class="mg-row2">${top.slice(1, 3).map(p => tile(p)).join('')}</div></div>
+<aside class="mg-cside"><h3>📊 ಈ ತಿಂಗಳ ವಿಷಯಗಳು</h3>${bars}<p class="mg-n"><b>${stories.length}</b> ಸುದ್ದಿಗಳು${qs.length ? ` · <b>${qs.length}</b> ಪ್ರಶ್ನೆಗಳು` : ''}</p></aside></div>
+<div class="mg-row3">${top.slice(3, 9).map(p => tile(p)).join('')}</div>
+<div class="mg-foot">${BASE ? esc(BASE.replace(/^https?:\/\//, '')) : esc(NAME)} · ಮಾದರಿ ಸಂಚಿಕೆ · ಉಚಿತ PDF</div></section>
+<section class="mg-page"><h2 class="mg-h">ಈ ಸಂಚಿಕೆಯಲ್ಲಿ</h2><ol class="mg-toc">${stories.map(p => `<li><a href="#s${num.get(p)}" style="--c:${col(num.get(p))}"><b>${num.get(p)}</b><span>${icon(p)} ${esc(p.title)}</span></a></li>`).join('')}</ol>
+${kar.length ? `<h3 class="mg-h3">🗺️ ಕರ್ನಾಟಕ ವಿಶೇಷ</h3><div class="mg-kar">${kar.map(p => `<a href="#s${num.get(p)}" style="--c:${col(num.get(p))};--t:${tint(col(num.get(p)))}"><b>${esc(p.title)}</b><span>${esc(p.summary || '')}</span></a>`).join('')}</div>` : ''}
+<p class="notice noprint">ಇದು ಮಾದರಿ ಸಂಚಿಕೆ. ಈ ತಾಣದ ಲೇಖನಗಳು ಮತ್ತು ಪರಿಶೀಲಿತ ಪ್ರಶ್ನೆಗಳಿಂದ ತಾನಾಗಿ ತಯಾರಾಗಿದೆ. <button class="btn" onclick="window.print()">PDF / ಪ್ರಿಂಟ್</button></p></section>
+<div class="mg-flow">${stories.map(story).join('\n')}</div>
 ${qs.length ? `<section class="mg-page"><h2 class="mg-h">ಅಭ್ಯಾಸ ಪ್ರಶ್ನೆಗಳು</h2><div class="mg-qs">${qhtml}</div></section><section class="mg-page"><h2 class="mg-h">ಉತ್ತರ ಕೀ</h2><ol class="mg-key">${key}</ol></section>` : ''}
-</div>` : `<div class="wrap band"><h1>ಮಾಸಪತ್ರಿಕೆ</h1><p>ಈ ತಿಂಗಳ ಲೇಖನಗಳು ಇನ್ನೂ ಸೇರಿಲ್ಲ.</p></div>`;
+</div></div>` : `<div class="wrap band"><h1>ಮಾಸಪತ್ರಿಕೆ</h1><p>ಈ ತಿಂಗಳ ಲೇಖನಗಳು ಇನ್ನೂ ಸೇರಿಲ್ಲ.</p></div>`;
   write('magazine.html', page({ file: 'magazine.html', title: `ಮಾಸಪತ್ರಿಕೆ – ${mname} ${yy}`, desc: `${NAME} ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ ಮಾಸಪತ್ರಿಕೆ (ಮಾದರಿ ಸಂಚಿಕೆ)`, body, active: 'mag' }));
   pages.push('magazine.html');
 }
