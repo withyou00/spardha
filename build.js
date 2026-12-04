@@ -306,6 +306,12 @@ ${contact.length ? `<h2>ಸಂಪರ್ಕ</h2><ul>${contact.map(c => `<li>${c}<
 write('404.html', page({ file: '404.html', title: 'ಪುಟ ಸಿಗಲಿಲ್ಲ', desc: 'ಪುಟ ಸಿಗಲಿಲ್ಲ', noindex: true,
   body: `<div class="wrap band"><h1>ಈ ಪುಟ ಸಿಗಲಿಲ್ಲ</h1><p><a class="btn" href="index.html">ಮುಖಪುಟಕ್ಕೆ ಹೋಗಿ</a></p></div>` }));
 
+// 6b. ಮಾಸಿಕ ಇ-ಮ್ಯಾಗಜಿನ್ (magazine.js + mag.js → magazine.html)
+{
+  const ISSUE = load('magazine.js').ISSUE;
+  if (ISSUE) write('magazine.html', require('./mag.js')(ISSUE, { NAME, BASE, MONTHS, SITE }));
+}
+
 // 7. ಮುಖಪುಟ (ಟೆಸ್ಟ್ ಆ್ಯಪ್) ಮತ್ತು ಇತರ ಫೈಲ್‌ಗಳು
 let index = fs.readFileSync(path.join(SRC, 'index.html'), 'utf8');
 index = index.replace(/<!--NAV-->[\s\S]*?<!--\/NAV-->/, `<!--NAV-->${navLinks('', '')}<!--/NAV-->`);
@@ -313,7 +319,7 @@ const homeHead = [BASE ? `<link rel="canonical" href="${esc(BASE)}/"><meta prope
   `<meta property="og:title" content="${esc(NAME)}"><meta property="og:description" content="${esc(SITE.tagline || '')}"><meta property="og:type" content="website">`, ADS].join('\n');
 index = index.replace('</head>', homeHead + '\n</head>');
 fs.writeFileSync(path.join(OUT, 'index.html'), index); pages.push('index.html');
-for (const f of ['admin.html', 'site.css', 'masthead.js', 'exams.js', 'questions.js', 'posts.js', 'notes.js', 'notebodies.js', 'pdf', 'questions_template.xlsx', 'CNAME', 'ads.txt', 'favicon.ico']) copy(f);
+for (const f of ['admin.html', 'site.css', 'masthead.js', 'exams.js', 'questions.js', 'posts.js', 'notes.js', 'notebodies.js', 'magazine.css', 'pdf', 'questions_template.xlsx', 'CNAME', 'ads.txt', 'favicon.ico']) copy(f);
 for (const f of fs.readdirSync(SRC)) if (/\.(pdf|png|jpe?g|webp)$/i.test(f)) copy(f);
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 // ಬ್ರೌಸರ್ ಹಳೆಯ site.css ಉಳಿಸಿಕೊಳ್ಳದಂತೆ: ಪ್ರತಿ ಬಿಲ್ಡ್‌ಗೂ ಹೊಸ ಆವೃತ್ತಿ ಸಂಖ್ಯೆ
