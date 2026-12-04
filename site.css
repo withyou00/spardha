@@ -259,3 +259,10 @@ footer a{color:var(--yel)}footer b{color:#fff}
  .chapter{break-before:page}.chapter:first-of-type{break-before:auto}.pagehead{background:none;border-bottom:2px solid #000}
  .wrap{max-width:none;padding:0}
 }
+
+/* ಇಡೀ ಸೈಟ್‌ಗೆ ಕನ್ನಡ ಫಾಂಟ್: ಎಲ್ಲ ಅಂಶಗಳು, ಫಾರ್ಮ್ ಕಂಟ್ರೋಲ್‌ಗಳು, ಟೇಬಲ್, ಪ್ರಿಂಟ್ */
+:root{--kn:"Noto Sans Kannada","Tunga","Nirmala UI","Noto Sans",sans-serif;--knserif:"Noto Serif Kannada","Noto Sans Kannada","Tunga",serif}
+html,body,button,input,select,textarea,table,th,td,label,summary,li,p,span,div,a,small,b,strong,em{font-family:var(--kn)}
+h1,h2,h3,h4,.logo,.big,.timer,.side .cd b,.item h3{font-family:var(--knserif)}
+button,input,select,textarea{font-family:var(--kn);font-size:inherit}
+@media print{html,body,*{font-family:var(--kn)}h1,h2,h3,h4,.logo{font-family:var(--knserif)}}
