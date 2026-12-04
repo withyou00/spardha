@@ -316,6 +316,12 @@ fs.writeFileSync(path.join(OUT, 'index.html'), index); pages.push('index.html');
 for (const f of ['admin.html', 'site.css', 'masthead.js', 'exams.js', 'questions.js', 'posts.js', 'notes.js', 'notebodies.js', 'pdf', 'questions_template.xlsx', 'CNAME', 'ads.txt', 'favicon.ico']) copy(f);
 for (const f of fs.readdirSync(SRC)) if (/\.(pdf|png|jpe?g|webp)$/i.test(f)) copy(f);
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
+// ಬ್ರೌಸರ್ ಹಳೆಯ site.css ಉಳಿಸಿಕೊಳ್ಳದಂತೆ: ಪ್ರತಿ ಬಿಲ್ಡ್‌ಗೂ ಹೊಸ ಆವೃತ್ತಿ ಸಂಖ್ಯೆ
+const VER = Date.now().toString(36);
+for (const f of fs.readdirSync(OUT)) if (f.endsWith('.html')) {
+  const fp = path.join(OUT, f), h = fs.readFileSync(fp, 'utf8');
+  fs.writeFileSync(fp, h.replace(/(site\.css|masthead\.js)(?=")/g, `$1?v=${VER}`));
+}
 
 // 8. sitemap.xml ಮತ್ತು robots.txt
 const listed = pages.filter(f => !['404.html'].includes(f) && !POSTS.some(p => p.demo && postFile(p) === f));
