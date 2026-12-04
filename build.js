@@ -95,8 +95,8 @@ for (const p of PAPERS.values()) p.qs.sort((a, b) => (+a.qno || 0) - (+b.qno || 
 const paperList = [...PAPERS.values()].sort((a, b) => a.ex.code.localeCompare(b.ex.code) || String(b.year).localeCompare(String(a.year)) || String(a.paper).localeCompare(String(b.paper)));
 
 /* ---------- layout ---------- */
-const NAV = [['ca', 'current-affairs.html', 'ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ'], ['jobs', 'jobs.html', 'ಉದ್ಯೋಗ ಮಾಹಿತಿ'], ['study', 'notes.html', 'ಟಿಪ್ಪಣಿಗಳು'],
-  ['mag', 'magazine.html', 'ಮಾಸಪತ್ರಿಕೆ'], ['papers', 'papers.html', 'ಹಳೆಯ ಪತ್ರಿಕೆಗಳು'], ['tests', 'index.html#tests', 'ಟೆಸ್ಟ್'], ['mine', 'index.html#my-practice', 'ನನ್ನ ಅಭ್ಯಾಸ']];
+const NAV = [['home', 'index.html', 'ಮುಖಪುಟ'], ['tests', 'index.html#tests', 'ಪರೀಕ್ಷೆಗಳು'], ['subjects', 'index.html#subjects', 'ವಿಷಯವಾರು ಕ್ವಿಜ್'],
+  ['papers', 'papers.html', 'ಹಳೆಯ ಪತ್ರಿಕೆಗಳು'], ['ca', 'index.html#ca-quiz', 'ಪ್ರಚಲಿತ ಕ್ವಿಜ್'], ['mine', 'index.html#my-practice', 'ನನ್ನ ಅಭ್ಯಾಸ']];
 const navLinks = (r, active) => NAV.map(([k, h, l]) => `<a data-k="${k}" href="${r}${h}"${k === active ? ' class="on"' : ''}>${l}</a>`).join('');
 const FONTS = '<link rel="preload" href="__R__fonts/AnekKannada-Variable.woff2" as="font" type="font/woff2" crossorigin>';
 const ADS = SITE.adsenseClient ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(SITE.adsenseClient)}" crossorigin="anonymous"></script>` : '';
@@ -133,13 +133,11 @@ ${LASTDATE_JS}
 `;
 }
 function mast(r, active) {
-  return `<div class="dateline"><div class="wrap"><span data-today></span><label>ನನ್ನ ಪರೀಕ್ಷೆ <select data-examsel data-root="${r}" aria-label="ನನ್ನ ಪರೀಕ್ಷೆ"></select></label></div></div>
-<header class="mast"><div class="wrap"><a class="logo" href="${r}index.html">${esc(NAME)}</a><p class="tag">ಕರ್ನಾಟಕದ ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷೆಗಳ ಉಚಿತ ಕನ್ನಡ ವೇದಿಕೆ</p></div></header>
-<div class="navrow"><div class="wrap"><nav class="nav">${navLinks(r, active)}</nav></div></div>`;
+  return `<header class="top"><div class="wrap"><a class="logo" href="${r}index.html"><i>ಸ್ಪ</i><span>${esc(NAME)}<small>MCQ ಅಭ್ಯಾಸ ವೇದಿಕೆ</small></span></a><nav class="nav">${navLinks(r, active)}</nav></div></header>`;
 }
 function footer(r) {
   return `<footer><div class="wrap"><p><b>${esc(NAME)}</b> — ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷಾರ್ಥಿಗಳಿಗೆ ಉಚಿತ ಅಭ್ಯಾಸ ವೇದಿಕೆ. ಹಳೆಯ ಪ್ರಶ್ನೆಗಳ ಉತ್ತರಗಳು ಆಯಾ ಪರೀಕ್ಷಾ ಪ್ರಾಧಿಕಾರಗಳ ಅಧಿಕೃತ ಅಂತಿಮ ಕೀ ಉತ್ತರಗಳನ್ನು ಆಧರಿಸಿವೆ.</p>
-<p><a href="${r}about.html">ನಮ್ಮ ಬಗ್ಗೆ</a> · <a href="${r}contact.html">ಸಂಪರ್ಕ</a> · <a href="${r}privacy.html">ಗೌಪ್ಯತಾ ನೀತಿ</a>${SITE.youtube ? ` · <a href="${esc(SITE.youtube)}" target="_blank" rel="noopener">YouTube</a>` : ''}${SITE.telegram ? ` · <a href="${esc(SITE.telegram)}" target="_blank" rel="noopener">Telegram</a>` : ''}</p></div></footer>`;
+<p><a href="${r}jobs.html">ಉದ್ಯೋಗ ಮಾಹಿತಿ</a> · <a href="${r}about.html">ನಮ್ಮ ಬಗ್ಗೆ</a> · <a href="${r}contact.html">ಸಂಪರ್ಕ</a> · <a href="${r}privacy.html">ಗೌಪ್ಯತಾ ನೀತಿ</a>${SITE.youtube ? ` · <a href="${esc(SITE.youtube)}" target="_blank" rel="noopener">YouTube</a>` : ''}${SITE.telegram ? ` · <a href="${esc(SITE.telegram)}" target="_blank" rel="noopener">Telegram</a>` : ''}</p></div></footer>`;
 }
 const head = (crumbs, h1, extra) => `<div class="pagehead"><div class="wrap"><div class="crumb">${crumbs.map(([h, l]) => h ? `<a href="${h}">${esc(l)}</a>` : esc(l)).join(' › ')}</div><h1>${esc(h1)}</h1>${extra || ''}</div></div>`;
 const chips = arr => (arr || []).filter(Boolean).map(t => `<span class="chip">${esc(t)}</span>`).join('');
@@ -282,8 +280,8 @@ write('papers.html', page({ file: 'papers.html', active: 'papers', title: 'ಹ�
       ${ps.length ? `<div class="list">${ps.map(p => `<a class="item" href="${p.file}"><span class="when">${esc(p.year)}</span><div><h3>${esc(e.code)} ${esc(p.year)} ಪತ್ರಿಕೆ ${esc(p.paper)}</h3><p>${p.qs.length} ಪ್ರಶ್ನೆಗಳು, ಉತ್ತರ ಮತ್ತು ವಿವರಣೆ ಸಹಿತ</p></div></a>`).join('')}</div>` : '<p class="src">ಪತ್ರಿಕೆಗಳನ್ನು ಸೇರಿಸಲಾಗುತ್ತಿದೆ.</p>'}</section>`; }).join('')}</div>` }));
 for (const p of paperList) {
   const t = `${p.ex.code} ${p.year} ಪತ್ರಿಕೆ ${p.paper} ಪ್ರಶ್ನೆಪತ್ರಿಕೆ ಮತ್ತು ಕೀ ಉತ್ತರ`;
-  const qs = p.qs.map(q => `<div class="pq"><p><b>${esc(q.qno || '')}.</b> ${esc(q.q)}</p><ol>${q.o.map((o, k) => `<li>${esc(o)}</li>`).join('')}</ol>
-    <details><summary>ಉತ್ತರ ನೋಡಿ</summary><p class="open">ಸರಿ ಉತ್ತರ: (${q.a}) ${esc(q.o[q.a - 1])}</p>${q.exp ? `<p>${esc(q.exp)}</p>` : ''}${q.source ? `<p class="src">ಮೂಲ: ${esc(q.source)}</p>` : ''}</details></div>`).join('');
+  const qs = p.qs.map(q => `<div class="pq"><p><b>${esc(q.qno || '')}.</b> ${esc(q.q)}</p><ol type="A">${q.o.map(o => `<li>${esc(o)}</li>`).join('')}</ol>
+    <details><summary>ಉತ್ತರ ನೋಡಿ</summary><p class="open">ಸರಿ ಉತ್ತರ: (${'ABCD'[q.a - 1]}) ${esc(q.o[q.a - 1])}</p>${q.exp ? `<p>${esc(q.exp)}</p>` : ''}${q.source ? `<p class="src">ಮೂಲ: ${esc(q.source)}</p>` : ''}</details></div>`).join('');
   write(p.file, page({ file: p.file, active: 'papers', title: t, desc: `${p.ex.full} ${p.year} ಪತ್ರಿಕೆ ${p.paper}: ${p.qs.length} ಪ್ರಶ್ನೆಗಳು, ಅಧಿಕೃತ ಕೀ ಉತ್ತರ ಮತ್ತು ವಿವರಣೆ.`,
     body: head([['../index.html', 'ಮುಖಪುಟ'], ['../papers.html', 'ಹಳೆಯ ಪತ್ರಿಕೆಗಳು'], ['', `${p.ex.code} ${p.year}`]], t) +
       `<div class="wrap band"><div class="opts"><a class="btn" href="../index.html#${esc(p.ex.hash)}">ಈ ಪತ್ರಿಕೆಯನ್ನು ಆನ್‌ಲೈನ್ ಪರೀಕ್ಷೆಯಾಗಿ ಬರೆಯಿರಿ</a></div><div class="prose">${qs}</div></div>` }));

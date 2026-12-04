@@ -37,7 +37,7 @@ var LANG_COMP = ["ಸಾಮಾನ್ಯ ಕನ್ನಡ", "ಸಾಮಾನ್ಯ
    mix (ಐಚ್ಛಿಕ): ವಿಷಯವಾರು ಪ್ರಶ್ನೆ ಸಂಖ್ಯೆ, ಉದಾ: {"ಸಾಮಾನ್ಯ ಕನ್ನಡ":35,"ಸಾಮಾನ್ಯ ಇಂಗ್ಲಿಷ್":35,"ಕಂಪ್ಯೂಟರ್ ಜ್ಞಾನ":30} */
 window.EXAMS = [
   {
-    code: "GPSTR",
+    code: "GPSTR", group: "teacher",
     hash: "gpstr",
     full: "ಪದವೀಧರ ಪ್ರಾಥಮಿಕ ಶಾಲಾ ಶಿಕ್ಷಕರ ನೇಮಕಾತಿ (6–8ನೇ ತರಗತಿ)",
     body: "ಶಾಲಾ ಶಿಕ್ಷಣ ಇಲಾಖೆ, ಕರ್ನಾಟಕ",
@@ -52,7 +52,7 @@ window.EXAMS = [
     ]
   },
   {
-    code: "HSTR",
+    code: "HSTR", group: "teacher",
     hash: "hstr",
     full: "ಪ್ರೌಢಶಾಲಾ ಸಹ ಶಿಕ್ಷಕರ ನೇಮಕಾತಿ (9–10ನೇ ತರಗತಿ)",
     body: "ಶಾಲಾ ಶಿಕ್ಷಣ ಇಲಾಖೆ, ಕರ್ನಾಟಕ",
@@ -67,7 +67,7 @@ window.EXAMS = [
     ]
   },
   {
-    code: "FDA",
+    code: "FDA", group: "kea",
     hash: "fda",
     full: "ಪ್ರಥಮ ದರ್ಜೆ ಸಹಾಯಕರು (First Division Assistant)",
     body: "ಕರ್ನಾಟಕ ಪರೀಕ್ಷಾ ಪ್ರಾಧಿಕಾರ (KEA) / KPSC",
@@ -80,7 +80,7 @@ window.EXAMS = [
     ]
   },
   {
-    code: "SDA",
+    code: "SDA", group: "kea",
     hash: "sda",
     full: "ದ್ವಿತೀಯ ದರ್ಜೆ ಸಹಾಯಕರು (Second Division Assistant)",
     body: "ಕರ್ನಾಟಕ ಪರೀಕ್ಷಾ ಪ್ರಾಧಿಕಾರ (KEA) / KPSC",
@@ -92,4 +92,28 @@ window.EXAMS = [
       { id: "P2", name: "ಪತ್ರಿಕೆ 2 – ಸಾಮಾನ್ಯ ಕನ್ನಡ, ಇಂಗ್ಲಿಷ್, ಕಂಪ್ಯೂಟರ್ ಜ್ಞಾನ", questions: 100, minutes: 120, mark: 1, negative: 0.25, subjects: LANG_COMP }
     ]
   }
+];
+
+/* ಇನ್ನಷ್ಟು ಪರೀಕ್ಷೆಗಳು: ಅಧಿಕೃತ ಅಧಿಸೂಚನೆ ನೋಡಿ ಮಾದರಿ ಸೇರಿಸುವವರೆಗೆ pattern:false
+   (ಅಭ್ಯಾಸ ಮಾತ್ರ; ಮಾಕ್ ಟೆಸ್ಟ್ ಮತ್ತು ಪರೀಕ್ಷಾ ಮಾದರಿ ತೋರಿಸುವುದಿಲ್ಲ) */
+function more(group, code, hash, full, body, site) {
+  return { group: group, code: code, hash: hash, full: full, body: body, date: "", dateConfirmed: false, dateLabel: "ದಿನಾಂಕ ಸೇರಿಸಿಲ್ಲ",
+    keySite: site, note: "", pattern: false,
+    papers: [{ id: "P1", name: "ಅಭ್ಯಾಸ", questions: 100, minutes: 100, mark: 1, negative: 0, subjects: GK_PAPER.concat(LANG_COMP) }] };
+}
+var KPSC = "https://kpsc.kar.nic.in", KEA = "https://cetonline.karnataka.gov.in/kea/", KSP = "https://ksp.karnataka.gov.in";
+window.EXAMS.push(
+  more("kpsc", "KAS", "kas", "ಗೆಜೆಟೆಡ್ ಪ್ರೊಬೇಷನರ್ಸ್", "KPSC", KPSC),
+  more("kpsc", "GROUP-C", "groupc", "ಗ್ರೂಪ್ ಸಿ ಹುದ್ದೆಗಳು", "KPSC", KPSC),
+  more("kea", "VAO", "vao", "ಗ್ರಾಮ ಆಡಳಿತ ಅಧಿಕಾರಿ (ಗ್ರಾಮ ಲೆಕ್ಕಾಧಿಕಾರಿ)", "ನೇಮಕಾತಿ ಪರೀಕ್ಷೆ", KEA),
+  more("kea", "PDO", "pdo", "ಪಂಚಾಯತ್ ಅಭಿವೃದ್ಧಿ ಅಧಿಕಾರಿ", "ನೇಮಕಾತಿ ಪರೀಕ್ಷೆ", KEA),
+  more("police", "PSI", "psi", "ಪೊಲೀಸ್ ಸಬ್ ಇನ್ಸ್‌ಪೆಕ್ಟರ್", "ಪೊಲೀಸ್ ನೇಮಕಾತಿ", KSP),
+  more("police", "PC", "pc", "ಪೊಲೀಸ್ ಕಾನ್‌ಸ್ಟೆಬಲ್", "ಪೊಲೀಸ್ ನೇಮಕಾತಿ", KSP),
+  more("central", "RRB", "rrb", "ರೈಲ್ವೆ ನೇಮಕಾತಿ ಪರೀಕ್ಷೆಗಳು", "ರೈಲ್ವೆ ನೇಮಕಾತಿ ಮಂಡಳಿ", "https://www.rrbbnc.gov.in"),
+  more("central", "SSC", "ssc", "ಸಿಬ್ಬಂದಿ ಆಯ್ಕೆ ಆಯೋಗದ ಪರೀಕ್ಷೆಗಳು", "SSC", "https://ssc.gov.in"),
+  more("central", "IBPS", "ibps", "ಬ್ಯಾಂಕ್ ನೇಮಕಾತಿ ಪರೀಕ್ಷೆಗಳು", "IBPS", "https://www.ibps.in")
+);
+window.GROUPS = [
+  ["teacher", "ಶಿಕ್ಷಕರ ನೇಮಕಾತಿ", "🎓"], ["kpsc", "KPSC ಪರೀಕ್ಷೆಗಳು", "🏛️"], ["kea", "FDA · SDA · ಗ್ರಾಮ ಆಡಳಿತ · PDO", "🗂️"],
+  ["police", "ಪೊಲೀಸ್ ನೇಮಕಾತಿ", "🛡️"], ["central", "ರೈಲ್ವೆ ಮತ್ತು ಕೇಂದ್ರ ಪರೀಕ್ಷೆಗಳು", "🚆"]
 ];

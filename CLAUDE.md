@@ -22,6 +22,13 @@ Usage limits are tight: keep sessions short, read only the files you need.
 - Every fact/MCQ must be stated by a fetched source (PIB, govt sites, KTBS/NCERT textbooks). Second-pass
   check: answer each MCQ without the key; drop on mismatch. No guesses, no copied sentences.
 
+## Current direction (2026-12-04, replaces the plan below where they differ)
+- MCQ only, each with a short explanation. No subject notes, no daily articles; current affairs = monthly MCQ quiz.
+- The daily scheduled task is turned off at the owner's request; do not re-enable it (DAILY.md is inactive).
+- Design v6 (navy/cream/gold, end of site.css). Exams grouped via `group` / `GROUPS` in exams.js.
+- Exams with `pattern:false` have no verified paper pattern: add one only from an official notification.
+- Priority: GPSTR/HSTR (18 Jan 2027), then FDA/SDA.
+
 ## Agreed v4 plan (1 done: newspaper + v5 colour layer at end of site.css; 2 structure done, content pending)
 1. Newspaper-style design (owner chose it): white, black ink, one Karnataka red; Noto Serif Kannada
    headlines; masthead + date; main column of dated news + right sidebar (today's quiz, categories,
