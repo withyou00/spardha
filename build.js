@@ -98,7 +98,7 @@ const paperList = [...PAPERS.values()].sort((a, b) => a.ex.code.localeCompare(b.
 const NAV = [['ca', 'current-affairs.html', 'ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ'], ['jobs', 'jobs.html', 'ಉದ್ಯೋಗ ಮಾಹಿತಿ'], ['study', 'notes.html', 'ಟಿಪ್ಪಣಿಗಳು'],
   ['papers', 'papers.html', 'ಹಳೆಯ ಪತ್ರಿಕೆಗಳು'], ['tests', 'index.html#tests', 'ಟೆಸ್ಟ್'], ['mine', 'index.html#my-practice', 'ನನ್ನ ಅಭ್ಯಾಸ']];
 const navLinks = (r, active) => NAV.map(([k, h, l]) => `<a data-k="${k}" href="${r}${h}"${k === active ? ' class="on"' : ''}>${l}</a>`).join('');
-const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Kannada:wght@600;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">';
+const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Kannada:wght@400;600;800\family=Noto+Serif+Kannada:wght@600;800&family=Noto+Sans+Kannada:wght@400;600;700family=Noto+Sans+Kannada:wght@400;500;600;700;800&display=swap">';
 const ADS = SITE.adsenseClient ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(SITE.adsenseClient)}" crossorigin="anonymous"></script>` : '';
 const LASTDATE_JS = `<script>{const t=new Date();t.setHours(0,0,0,0);document.querySelectorAll('[data-last]').forEach(e=>{const[y,m,d]=e.dataset.last.split('-').map(Number);if(!d)return;const n=Math.round((new Date(y,m-1,d)-t)/864e5);e.classList.add(n<0?'closed':'open');if(n<0)e.textContent='ಮುಕ್ತಾಯವಾಗಿದೆ ('+e.textContent+')';else e.textContent+=n===0?' (ಇಂದೇ ಕೊನೆ)':' ('+n+' ದಿನ ಬಾಕಿ)'})}</script>`;
 
