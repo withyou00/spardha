@@ -96,9 +96,9 @@ const paperList = [...PAPERS.values()].sort((a, b) => a.ex.code.localeCompare(b.
 
 /* ---------- layout ---------- */
 const NAV = [['ca', 'current-affairs.html', 'ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ'], ['jobs', 'jobs.html', 'ಉದ್ಯೋಗ ಮಾಹಿತಿ'], ['study', 'notes.html', 'ಟಿಪ್ಪಣಿಗಳು'],
-  ['papers', 'papers.html', 'ಹಳೆಯ ಪತ್ರಿಕೆಗಳು'], ['tests', 'index.html#tests', 'ಟೆಸ್ಟ್'], ['mine', 'index.html#my-practice', 'ನನ್ನ ಅಭ್ಯಾಸ']];
+  ['mag', 'magazine.html', 'ಮಾಸಪತ್ರಿಕೆ'], ['papers', 'papers.html', 'ಹಳೆಯ ಪತ್ರಿಕೆಗಳು'], ['tests', 'index.html#tests', 'ಟೆಸ್ಟ್'], ['mine', 'index.html#my-practice', 'ನನ್ನ ಅಭ್ಯಾಸ']];
 const navLinks = (r, active) => NAV.map(([k, h, l]) => `<a data-k="${k}" href="${r}${h}"${k === active ? ' class="on"' : ''}>${l}</a>`).join('');
-const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Kannada:wght@400;600;800\family=Noto+Serif+Kannada:wght@600;800&family=Noto+Sans+Kannada:wght@400;600;700family=Noto+Sans+Kannada:wght@400;500;600;700;800&display=swap">';
+const FONTS = '<link rel="preload" href="__R__fonts/AnekKannada-Variable.woff2" as="font" type="font/woff2" crossorigin>';
 const ADS = SITE.adsenseClient ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(SITE.adsenseClient)}" crossorigin="anonymous"></script>` : '';
 const LASTDATE_JS = `<script>{const t=new Date();t.setHours(0,0,0,0);document.querySelectorAll('[data-last]').forEach(e=>{const[y,m,d]=e.dataset.last.split('-').map(Number);if(!d)return;const n=Math.round((new Date(y,m-1,d)-t)/864e5);e.classList.add(n<0?'closed':'open');if(n<0)e.textContent='ಮುಕ್ತಾಯವಾಗಿದೆ ('+e.textContent+')';else e.textContent+=n===0?' (ಇಂದೇ ಕೊನೆ)':' ('+n+' ದಿನ ಬಾಕಿ)'})}</script>`;
 
@@ -115,7 +115,7 @@ ${canon ? `<link rel="canonical" href="${esc(canon)}"><meta property="og:url" co
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="${type || 'website'}"><meta property="og:site_name" content="${esc(NAME)}"><meta property="og:locale" content="kn_IN">
 ${noindex ? '<meta name="robots" content="noindex">' : ''}
-${FONTS}
+${FONTS.replace('__R__', r)}
 <link rel="stylesheet" href="${r}site.css">
 ${ADS}
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
@@ -306,6 +306,29 @@ ${contact.length ? `<h2>ಸಂಪರ್ಕ</h2><ul>${contact.map(c => `<li>${c}<
 write('404.html', page({ file: '404.html', title: 'ಪುಟ ಸಿಗಲಿಲ್ಲ', desc: 'ಪುಟ ಸಿಗಲಿಲ್ಲ', noindex: true,
   body: `<div class="wrap band"><h1>ಈ ಪುಟ ಸಿಗಲಿಲ್ಲ</h1><p><a class="btn" href="index.html">ಮುಖಪುಟಕ್ಕೆ ಹೋಗಿ</a></p></div>` }));
 
+// 6b. ಮಾಸಪತ್ರಿಕೆ (ಮಾದರಿ ಸಂಚಿಕೆ): ಇತ್ತೀಚಿನ ತಿಂಗಳ ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ ಲೇಖನಗಳು + ಪರಿಶೀಲಿತ ಪ್ರಶ್ನೆಗಳಿಂದ ತಾನಾಗಿ ರಚನೆ
+{
+  const ym = CA.length ? CA[0].date.slice(0, 7) : '';
+  const stories = CA.filter(p => p.date.startsWith(ym)).sort((a, b) => a.date.localeCompare(b.date));
+  const qs = QUESTIONS.filter(q => q.status === 'verified' && q.type === 'practice' && String(q.ca || '').startsWith(ym) && Array.isArray(q.o) && q.o.length === 4);
+  const [yy, mm] = ym.split('-').map(Number), mname = MONTHS[(mm || 1) - 1] || '';
+  const kar = stories.filter(p => /ಕರ್ನಾಟಕ|ಕನ್ನಡ/.test(p.title + ' ' + (p.tags || []).join(' ')));
+  const num = new Map(stories.map((p, i) => [p, i + 1]));
+  const L = ['೧', '೨', '೩', '೪'];
+  const toc = ps => ps.map(p => `<li><a href="#s${num.get(p)}"><span>${esc(p.title)}</span><b>${num.get(p)}</b></a></li>`).join('');
+  const story = p => `<article class="mg-story" id="s${num.get(p)}"><div class="mg-no">${num.get(p)}</div><div class="mg-sb"><div class="mg-kick">${esc(kdate(p.date))}${(p.tags || []).length ? ' · ' + esc(p.tags.slice(0, 3).join(' · ')) : ''}</div><h2>${esc(p.title)}</h2>${p.summary ? `<p class="mg-lead">${esc(p.summary)}</p>` : ''}<div class="mg-body">${md(p.body)}</div>${(p.links || []).length ? `<p class="mg-src">ಮೂಲ: ${p.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p>` : ''}</div></article>`;
+  const qhtml = qs.map((q, i) => `<div class="mg-q"><p><b>${i + 1}.</b> ${esc(q.q)}</p><ol type="A">${q.o.map(o => `<li>${esc(o)}</li>`).join('')}</ol></div>`).join('');
+  const key = qs.map((q, i) => `<li><b>${i + 1}.</b> ${'ABCD'[q.a - 1]}${q.exp ? ` — ${esc(q.exp)}` : ''}</li>`).join('');
+  const body = stories.length ? `<div class="mag">
+<section class="mg-cover"><div class="mg-flag">ಮಾದರಿ ಸಂಚಿಕೆ</div><div class="mg-brand">${esc(NAME)}</div><h1>ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ<br>ಮಾಸಪತ್ರಿಕೆ</h1><div class="mg-month">${esc(mname)} ${yy}</div><p>ಕರ್ನಾಟಕದ ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷೆಗಳಿಗಾಗಿ · ${stories.length} ಪ್ರಮುಖ ಸುದ್ದಿಗಳು${qs.length ? ` · ${qs.length} ಅಭ್ಯಾಸ ಪ್ರಶ್ನೆಗಳು` : ''}</p></section>
+<section class="mg-page"><h2 class="mg-h">ಈ ಸಂಚಿಕೆಯಲ್ಲಿ</h2><ol class="mg-toc">${toc(stories)}</ol>${kar.length ? `<h3 class="mg-h3">ಕರ್ನಾಟಕ ವಿಶೇಷ</h3><ol class="mg-toc">${toc(kar)}</ol>` : ''}<p class="notice noprint">ಇದು ಮಾದರಿ ಸಂಚಿಕೆ. ಈ ತಾಣದ ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ ಲೇಖನಗಳು ಮತ್ತು ಪರಿಶೀಲಿತ ಪ್ರಶ್ನೆಗಳಿಂದ ತಾನಾಗಿ ತಯಾರಾಗಿದೆ. <button class="btn" onclick="window.print()">PDF / ಪ್ರಿಂಟ್</button></p></section>
+${stories.map(story).join('\n')}
+${qs.length ? `<section class="mg-page"><h2 class="mg-h">ಅಭ್ಯಾಸ ಪ್ರಶ್ನೆಗಳು</h2><div class="mg-qs">${qhtml}</div></section><section class="mg-page"><h2 class="mg-h">ಉತ್ತರ ಕೀ</h2><ol class="mg-key">${key}</ol></section>` : ''}
+</div>` : `<div class="wrap band"><h1>ಮಾಸಪತ್ರಿಕೆ</h1><p>ಈ ತಿಂಗಳ ಲೇಖನಗಳು ಇನ್ನೂ ಸೇರಿಲ್ಲ.</p></div>`;
+  write('magazine.html', page({ file: 'magazine.html', title: `ಮಾಸಪತ್ರಿಕೆ – ${mname} ${yy}`, desc: `${NAME} ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ ಮಾಸಪತ್ರಿಕೆ (ಮಾದರಿ ಸಂಚಿಕೆ)`, body, active: 'mag' }));
+  pages.push('magazine.html');
+}
+
 // 7. ಮುಖಪುಟ (ಟೆಸ್ಟ್ ಆ್ಯಪ್) ಮತ್ತು ಇತರ ಫೈಲ್‌ಗಳು
 let index = fs.readFileSync(path.join(SRC, 'index.html'), 'utf8');
 index = index.replace(/<!--NAV-->[\s\S]*?<!--\/NAV-->/, `<!--NAV-->${navLinks('', '')}<!--/NAV-->`);
@@ -313,7 +336,7 @@ const homeHead = [BASE ? `<link rel="canonical" href="${esc(BASE)}/"><meta prope
   `<meta property="og:title" content="${esc(NAME)}"><meta property="og:description" content="${esc(SITE.tagline || '')}"><meta property="og:type" content="website">`, ADS].join('\n');
 index = index.replace('</head>', homeHead + '\n</head>');
 fs.writeFileSync(path.join(OUT, 'index.html'), index); pages.push('index.html');
-for (const f of ['admin.html', 'site.css', 'masthead.js', 'exams.js', 'questions.js', 'posts.js', 'notes.js', 'notebodies.js', 'pdf', 'questions_template.xlsx', 'CNAME', 'ads.txt', 'favicon.ico']) copy(f);
+for (const f of ['admin.html', 'site.css', 'masthead.js', 'exams.js', 'questions.js', 'posts.js', 'notes.js', 'notebodies.js', 'fonts', 'pdf', 'questions_template.xlsx', 'CNAME', 'ads.txt', 'favicon.ico']) copy(f);
 for (const f of fs.readdirSync(SRC)) if (/\.(pdf|png|jpe?g|webp)$/i.test(f)) copy(f);
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 // ಬ್ರೌಸರ್ ಹಳೆಯ site.css ಉಳಿಸಿಕೊಳ್ಳದಂತೆ: ಪ್ರತಿ ಬಿಲ್ಡ್‌ಗೂ ಹೊಸ ಆವೃತ್ತಿ ಸಂಖ್ಯೆ
