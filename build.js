@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* =====================================================================
    ಸ್ಪರ್ಧಾ ಮಿತ್ರ – ಸ್ಥಿರ ಪುಟ ತಯಾರಕ
-   data/ ಫೋಲ್ಡರ್‌ನ ಫೈಲ್‌ಗಳಿಂದ ಪ್ರತಿ ಲೇಖನ, ಉದ್ಯೋಗ ಮಾಹಿತಿ, ಅಧ್ಯಯನ ಟಿಪ್ಪಣಿ ಮತ್ತು
+   exams.js, questions.js, posts.js ಫೈಲ್‌ಗಳಿಂದ ಪ್ರತಿ ಲೇಖನ, ಉದ್ಯೋಗ ಮಾಹಿತಿ, ಅಧ್ಯಯನ ಟಿಪ್ಪಣಿ ಮತ್ತು
    ಹಳೆಯ ಪತ್ರಿಕೆಗೆ ಪ್ರತ್ಯೇಕ ಪುಟ + sitemap.xml ತಯಾರಿಸುತ್ತದೆ (_site ಫೋಲ್ಡರ್).
    GitHub ಪ್ರತಿ ಅಪ್‌ಲೋಡ್ ನಂತರ ಇದನ್ನು ತಾನಾಗಿಯೇ ಓಡಿಸುತ್ತದೆ. ಕೈಯಿಂದ: node build.js
    ಯಾವುದೇ ಹೆಚ್ಚುವರಿ ಪ್ಯಾಕೇಜ್ ಬೇಕಿಲ್ಲ.
@@ -11,10 +11,10 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const SRC = __dirname, OUT = path.join(SRC, '_site');
 
 function load(file) {
-  const ctx = { window: {} }, p = path.join(SRC, 'data', file);
+  const ctx = { window: {} }, p = path.join(SRC, file);
   if (!fs.existsSync(p)) return ctx.window;
   try { vm.runInNewContext(fs.readFileSync(p, 'utf8'), ctx, { filename: file }); }
-  catch (e) { console.error(`✗ data/${file} ಫೈಲ್‌ನಲ್ಲಿ ದೋಷ: ${e.message}`); process.exit(1); }
+  catch (e) { console.error(`✗ ${file} ಫೈಲ್‌ನಲ್ಲಿ ದೋಷ: ${e.message}`); process.exit(1); }
   return ctx.window;
 }
 const W = load('exams.js'), SITE = W.SITE || {}, EXAMS = W.EXAMS || [];
@@ -31,7 +31,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const isDate = s => /^\d{4}-\d{2}-\d{2}$/.test(String(s || ''));
 function kdate(s) { if (!isDate(s)) return String(s || ''); const [y, m, d] = s.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; }
 const monthLabel = ym => `${MONTHS[+ym.slice(5, 7) - 1]} ${ym.slice(0, 4)}`;
-const safeUrl = u => /^(https?:\/\/|pdf\/|\.\.\/pdf\/)/i.test(String(u || '').trim()) ? String(u).trim() : '';
+const safeUrl = u => { u = String(u || '').trim(); return /^https?:\/\//i.test(u) || /^[\w.-]+\.pdf$/i.test(u) || /^pdf\/[\w.-]+\.pdf$/i.test(u) ? u : ''; };
 function write(file, html) {
   const p = path.join(OUT, file); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, html);
   pages.push(file);
@@ -115,7 +115,7 @@ ${canon ? `<link rel="canonical" href="${esc(canon)}"><meta property="og:url" co
 <meta property="og:type" content="${type || 'website'}"><meta property="og:site_name" content="${esc(NAME)}"><meta property="og:locale" content="kn_IN">
 ${noindex ? '<meta name="robots" content="noindex">' : ''}
 ${FONTS}
-<link rel="stylesheet" href="${r}assets/site.css">
+<link rel="stylesheet" href="${r}site.css">
 ${ADS}
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
@@ -141,7 +141,7 @@ const head = (crumbs, h1, extra) => `<div class="pagehead"><div class="wrap"><di
 const chips = arr => (arr || []).filter(Boolean).map(t => `<span class="chip">${esc(t)}</span>`).join('');
 const linkBtns = (links, r) => {
   const ok = (links || []).map(l => ({ label: String(l.label || '').trim() || 'ಲಿಂಕ್', url: safeUrl(l.url) })).filter(l => l.url);
-  return ok.length ? `<div class="links">${ok.map((l, i) => `<a class="btn${i ? ' ghost' : ''}" href="${esc(/^pdf\//.test(l.url) ? r + l.url : l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div>` : '';
+  return ok.length ? `<div class="links">${ok.map((l, i) => `<a class="btn${i ? ' ghost' : ''}" href="${esc(/^https?:/i.test(l.url) ? l.url : r + l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div>` : '';
 };
 const item = (p, r, when) => `<a class="item" href="${r}${postFile(p)}"><span class="when">${when || `<time datetime="${p.date}">${esc(kdate(p.date))}</time>`}</span><div><h3>${esc(p.title)}</h3>${p.summary ? `<p>${esc(p.summary)}</p>` : ''}${(p.tags || []).length ? `<div class="chips">${chips(p.tags.slice(0, 3))}</div>` : ''}</div></a>`;
 const jobWhen = p => p.lastDate && isDate(p.lastDate) ? `<span data-last="${p.lastDate}">${esc(kdate(p.lastDate))}</span>` : `<time>${esc(kdate(p.date))}</time>`;
@@ -254,7 +254,8 @@ const homeHead = [BASE ? `<link rel="canonical" href="${esc(BASE)}/"><meta prope
   `<meta property="og:title" content="${esc(NAME)}"><meta property="og:description" content="${esc(SITE.tagline || '')}"><meta property="og:type" content="website">`, ADS].join('\n');
 index = index.replace('</head>', homeHead + '\n</head>');
 fs.writeFileSync(path.join(OUT, 'index.html'), index); pages.push('index.html');
-for (const f of ['admin.html', 'assets', 'data', 'pdf', 'questions_template.xlsx', 'CNAME', 'ads.txt']) copy(f);
+for (const f of ['admin.html', 'site.css', 'exams.js', 'questions.js', 'posts.js', 'pdf', 'questions_template.xlsx', 'CNAME', 'ads.txt', 'favicon.ico']) copy(f);
+for (const f of fs.readdirSync(SRC)) if (/\.(pdf|png|jpe?g|webp)$/i.test(f)) copy(f);
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 
 // 8. sitemap.xml ಮತ್ತು robots.txt
@@ -263,7 +264,7 @@ const lastmod = f => { const p = POSTS.find(x => postFile(x) === f); return p ? 
 if (BASE) {
   fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
     listed.map(f => `  <url><loc>${esc(BASE + '/' + (f === 'index.html' ? '' : f))}</loc>${lastmod(f) ? `<lastmod>${lastmod(f)}</lastmod>` : ''}</url>`).join('\n') + '\n</urlset>\n');
-} else warnings.push('data/exams.js ನಲ್ಲಿ url ಖಾಲಿ ಇದೆ — sitemap.xml ತಯಾರಾಗಿಲ್ಲ.');
+} else warnings.push('exams.js ನಲ್ಲಿ url ಖಾಲಿ ಇದೆ — sitemap.xml ತಯಾರಾಗಿಲ್ಲ.');
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin.html\n${BASE ? `Sitemap: ${BASE}/sitemap.xml\n` : ''}`);
 
 console.log(`✓ ${pages.length} ಪುಟಗಳು ತಯಾರಾದವು: ಪ್ರಚಲಿತ ${CA.length}, ಉದ್ಯೋಗ ${JOBS.length}, ಅಧ್ಯಯನ ${STUDY.length}, ಪತ್ರಿಕೆ ${paperList.length}`);

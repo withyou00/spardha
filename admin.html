@@ -102,7 +102,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:6px 8px;b
           <div data-for="study"><label>ವಿಷಯ (ಅಧ್ಯಯನ)<select name="subject" id="pSubject"></select></label></div>
           <div data-for="job"><label>ಅರ್ಜಿ ಕೊನೆಯ ದಿನಾಂಕ<input name="lastDate" type="date"></label></div>
           <div class="w" data-for="job"><label>ವಿವರ ಪಟ್ಟಿ — ಪ್ರತಿ ಸಾಲು: ಹೆಸರು | ಮೌಲ್ಯ<textarea name="facts" placeholder="ಹುದ್ದೆಗಳ ಸಂಖ್ಯೆ | 750&#10;ವಿದ್ಯಾರ್ಹತೆ | ಪದವಿ"></textarea></label></div>
-          <div class="w"><label>ಲಿಂಕ್‌ಗಳು (ಮೂಲ / ಅಧಿಸೂಚನೆ / ಅರ್ಜಿ / PDF) — ಪ್ರತಿ ಸಾಲು: ಹೆಸರು | https://…<textarea name="links" placeholder="ಅಧಿಕೃತ ಅಧಿಸೂಚನೆ | https://kea.kar.nic.in/…"></textarea></label></div>
+          <div class="w"><label>ಲಿಂಕ್‌ಗಳು (ಮೂಲ / ಅಧಿಸೂಚನೆ / ಅರ್ಜಿ / PDF) — ಪ್ರತಿ ಸಾಲು: ಹೆಸರು | https://… ಅಥವಾ ರೆಪೊಗೆ ಹಾಕಿದ PDF ಹೆಸರು<textarea name="links" placeholder="ಅಧಿಕೃತ ಅಧಿಸೂಚನೆ | https://kea.kar.nic.in/…"></textarea></label></div>
           <div><label>ಸ್ಥಿತಿ<select name="status"><option value="draft">ಕರಡು</option><option value="published">ಪ್ರಕಟಿತ</option></select></label></div>
           <div class="w row"><button type="submit">ಉಳಿಸಿ</button><button type="button" class="ghost" id="edClose">ಮುಚ್ಚಿ</button><span id="pMsg"></span></div>
         </form>
@@ -152,11 +152,11 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:6px 8px;b
       <div class="kv" id="sum"></div>
       <div id="bySub" class="box mute"></div>
       <div class="row"><label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="dropDemo"> ಡೆಮೊ ಪ್ರಶ್ನೆ ಮತ್ತು ಲೇಖನಗಳನ್ನು ತೆಗೆದುಹಾಕಿ</label></div>
-      <h3>ಲೇಖನಗಳು → data/posts.js</h3>
+      <h3>ಲೇಖನಗಳು → posts.js</h3>
       <div class="row"><button id="dlP">posts.js ಡೌನ್‌ಲೋಡ್</button><button class="ghost" id="cpP">ಪಠ್ಯ ನಕಲಿಸಿ</button></div>
-      <h3>ಪ್ರಶ್ನೆಗಳು → data/questions.js</h3>
+      <h3>ಪ್ರಶ್ನೆಗಳು → questions.js</h3>
       <div class="row"><button id="dlQ">questions.js ಡೌನ್‌ಲೋಡ್</button><button class="ghost" id="cpQ">ಪಠ್ಯ ನಕಲಿಸಿ</button><button class="ghost" id="toXl">ಎಲ್ಲಾ ಪ್ರಶ್ನೆಗಳು Excel ಆಗಿ</button></div>
-      <p class="mute">GitHub: ರೆಪೊ → <b>data</b> ಫೋಲ್ಡರ್ → Add file → Upload files → ಎರಡೂ ಫೈಲ್ → Commit changes. 1–2 ನಿಮಿಷದಲ್ಲಿ ಎಲ್ಲಾ ಪುಟಗಳು ತಾನಾಗಿಯೇ ನವೀಕರಣಗೊಳ್ಳುತ್ತವೆ (Actions ಟ್ಯಾಬ್‌ನಲ್ಲಿ ✓ ಕಾಣುತ್ತದೆ).</p>
+      <p class="mute">GitHub: ರೆಪೊದ ಮುಖ್ಯ ಪುಟ → Add file → Upload files → ಎರಡೂ ಫೈಲ್ → Commit changes (ಹಳೆಯದರ ಮೇಲೆ ತಾನಾಗಿಯೇ ಬದಲಾಗುತ್ತದೆ). 1–2 ನಿಮಿಷದಲ್ಲಿ ಎಲ್ಲಾ ಪುಟಗಳು ತಾನಾಗಿಯೇ ನವೀಕರಣಗೊಳ್ಳುತ್ತವೆ (Actions ಟ್ಯಾಬ್‌ನಲ್ಲಿ ✓ ಕಾಣುತ್ತದೆ).</p>
       <p id="dlMsg"></p>
     </div>
     <div class="step"><h2>ಬೇರೆ ಫೈಲ್‌ನಿಂದ ಲೋಡ್ ಮಾಡಿ (ಐಚ್ಛಿಕ)</h2>
@@ -166,7 +166,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:6px 8px;b
   </section>
 </div>
 
-<script src="data/exams.js"></script>
+<script src="exams.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 {
@@ -256,7 +256,7 @@ function normP(p) {
   if (!o.slug) o.slug = `${o.date}-${hash(o.title)}`;
   if (!/^[a-z0-9][a-z0-9-]*$/.test(o.slug)) errs.push('slug: ಇಂಗ್ಲಿಷ್ ಸಣ್ಣ ಅಕ್ಷರ, ಅಂಕಿ ಮತ್ತು - ಮಾತ್ರ');
   if (o.lastDate && !isDate(o.lastDate)) errs.push('ಕೊನೆಯ ದಿನಾಂಕ YYYY-MM-DD ಆಗಿರಬೇಕು');
-  o.links.forEach(l => { if (!/^(https?:\/\/|pdf\/)/i.test(l.url)) errs.push(`ಲಿಂಕ್ "${l.label}" https:// ಅಥವಾ pdf/ ನಿಂದ ಆರಂಭವಾಗಬೇಕು`); });
+  o.links.forEach(l => { if (!/^https?:\/\//i.test(l.url) && !/^[\w.-]+\.pdf$/i.test(l.url)) errs.push(`ಲಿಂಕ್ "${l.label}" https:// ನಿಂದ ಆರಂಭವಾಗಬೇಕು ಅಥವಾ ರೆಪೊದಲ್ಲಿರುವ PDF ಹೆಸರು (ಉದಾ: notes.pdf) ಆಗಿರಬೇಕು`); });
   if (o.status === 'published' && o.type === 'ca' && !o.links.length) errs.push('ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ ಲೇಖನಕ್ಕೆ ಕನಿಷ್ಠ ಒಂದು ಮೂಲದ ಲಿಂಕ್ ಬೇಕು');
   if (!o.id) o.id = `${o.type}-${o.slug}`;
   const clash = [...posts.values()].find(x => x.id !== o.id && x.type === o.type && x.slug === o.slug);
@@ -419,7 +419,7 @@ function download(name, text) {
   catch (err) { $('dlMsg').innerHTML = '<span class="bad">ಡೌನ್‌ಲೋಡ್ ಆಗಲಿಲ್ಲ — "ಪಠ್ಯ ನಕಲಿಸಿ" ಬಳಸಿ.</span>'; }
 }
 async function copyText(text, name) {
-  try { await navigator.clipboard.writeText(text); $('dlMsg').innerHTML = `<span class="ok">ನಕಲಿಸಲಾಗಿದೆ — GitHub‌ನಲ್ಲಿ data/${esc(name)} ತೆರೆದು ✎ Edit ಮಾಡಿ, ಎಲ್ಲವನ್ನೂ ಅಳಿಸಿ ಅಂಟಿಸಿ, Commit ಮಾಡಿ.</span>`; }
+  try { await navigator.clipboard.writeText(text); $('dlMsg').innerHTML = `<span class="ok">ನಕಲಿಸಲಾಗಿದೆ — GitHub‌ನಲ್ಲಿ ${esc(name)} ತೆರೆದು ✎ Edit ಮಾಡಿ, ಎಲ್ಲವನ್ನೂ ಅಳಿಸಿ ಅಂಟಿಸಿ, Commit ಮಾಡಿ.</span>`; }
   catch (err) { $('dlMsg').innerHTML = '<span class="bad">ನಕಲಿಸಲು ಆಗಲಿಲ್ಲ.</span>'; }
 }
 $('dlP').onclick = () => download('posts.js', pText().text); $('cpP').onclick = () => copyText(pText().text, 'posts.js');
@@ -437,7 +437,7 @@ function info() {
   $('dropDemo').checked = (dq && dq < bank.size) || (dp && dp < posts.size) ? true : false;
   counts(); dirty = false; summary();
 }
-const get = f => fetch('data/' + f, { cache: 'no-store' }).then(r => r.ok ? r.text() : Promise.reject(new Error(r.status))).then(parseArr).catch(() => null);
+const get = f => fetch(f, { cache: 'no-store' }).then(r => r.ok ? r.text() : Promise.reject(new Error(r.status))).then(parseArr).catch(() => null);
 Promise.all([get('posts.js'), get('questions.js')]).then(([p, q]) => {
   if (p) posts = new Map(p.map(x => [x.id, x])); if (q) bank = new Map(q.map(x => [x.id, x]));
   info(); if (!p || !q) $('loadInfo').innerHTML += ' <span class="warn">ಕೆಲವು ಫೈಲ್ ಸಿಗಲಿಲ್ಲ — "ಪ್ರಕಟಿಸಿ" ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಆಯ್ಕೆ ಮಾಡಬಹುದು.</span>';

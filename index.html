@@ -7,7 +7,7 @@
 <meta name="description" content="GPSTR, HSTR, FDA, SDA ಸೇರಿದಂತೆ ಕರ್ನಾಟಕದ ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷೆಗಳ ಹಳೆಯ ಪ್ರಶ್ನೆಪತ್ರಿಕೆಗಳು, ಅಧಿಕೃತ ಕೀ ಉತ್ತರಗಳು, ವಿಷಯವಾರು ಟೆಸ್ಟ್ ಮತ್ತು ಮಾಕ್ ಟೆಸ್ಟ್ — ಉಚಿತ.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@600;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="site.css">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -19,9 +19,9 @@
 <footer id="foot"><div class="wrap"></div></footer>
 <div id="modal"></div>
 
-<script src="data/exams.js"></script>
-<script src="data/questions.js"></script>
-<script src="data/posts.js"></script>
+<script src="exams.js"></script>
+<script src="questions.js"></script>
+<script src="posts.js"></script>
 <script>
 {
 const SITE = window.SITE || {}, EXAMS = window.EXAMS || [], RAW = window.QUESTIONS || [];
@@ -95,7 +95,7 @@ function report(q) {
   let how = '';
   if (SITE.whatsapp) how += `<p><a class="btn" href="https://wa.me/${esc(SITE.whatsapp)}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">WhatsApp ಮೂಲಕ ಕಳುಹಿಸಿ</a></p>`;
   if (SITE.email) how += `<p>ಇಮೇಲ್: <a href="mailto:${esc(SITE.email)}?subject=${encodeURIComponent('ತಪ್ಪು ವರದಿ ' + q.id)}&body=${encodeURIComponent(text)}">${esc(SITE.email)}</a></p>`;
-  if (!how) how = '<p class="notice">ವರದಿ ಸ್ವೀಕರಿಸುವ ಸಂಪರ್ಕವನ್ನು ಇನ್ನೂ ಸೇರಿಸಿಲ್ಲ (data/exams.js → whatsapp / email).</p>';
+  if (!how) how = '<p class="notice">ವರದಿ ಸ್ವೀಕರಿಸುವ ಸಂಪರ್ಕವನ್ನು ಇನ್ನೂ ಸೇರಿಸಿಲ್ಲ (exams.js → whatsapp / email).</p>';
   modal(`<h3>ಈ ಪ್ರಶ್ನೆಯಲ್ಲಿ ತಪ್ಪು ಇದೆಯೇ?</h3><p>ಪ್ರಶ್ನೆ ID: <b>${esc(q.id)}</b></p>${how}
     <div class="acts"><button class="ghost" data-copy>ID ನಕಲಿಸಿ</button><button data-close>ಮುಚ್ಚಿ</button></div>`,
     m => m.querySelector('[data-copy]').onclick = () => copy(q.id));

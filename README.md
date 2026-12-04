@@ -4,32 +4,32 @@
 
 ## ಮೊದಲ ಬಾರಿ ಸೆಟ್‌ಅಪ್ (ಒಮ್ಮೆ ಮಾತ್ರ)
 
-1. GitHub‌ನಲ್ಲಿ ಹೊಸ **Public** ರೆಪೊ ತೆರೆಯಿರಿ (ಉದಾ: `spardha-mitra`).
-2. zip ಬಿಚ್ಚಿ ಎಲ್ಲಾ ಫೈಲ್/ಫೋಲ್ಡರ್‌ಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ — `.github` ಫೋಲ್ಡರ್ ಸಹ (ಅದು ಕಾಣದಿದ್ದರೆ ಕೆಳಗಿನ ಸೂಚನೆ ನೋಡಿ).
-3. ರೆಪೊ → **Settings → Pages → Build and deployment → Source: GitHub Actions** ಆಯ್ಕೆ ಮಾಡಿ.
-4. **Actions** ಟ್ಯಾಬ್‌ನಲ್ಲಿ "Build and publish site" ✓ ಆದ ಮೇಲೆ ಸೈಟ್ `https://<username>.github.io/spardha-mitra/` ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ.
-5. `data/exams.js` ನಲ್ಲಿ `url:` ಗೆ ಆ ವಿಳಾಸ ಹಾಕಿ (Google sitemap ಗೆ ಬೇಕು). WhatsApp/ಇಮೇಲ್ ಸಹ ಹಾಕಿ.
-6. Google Search Console‌ನಲ್ಲಿ ಸೈಟ್ ಸೇರಿಸಿ, `sitemap.xml` ಸಲ್ಲಿಸಿ.
+ಎಲ್ಲಾ ಫೈಲ್‌ಗಳು ರೆಪೊದ ಮುಖ್ಯ ಪುಟದಲ್ಲೇ ಇರುತ್ತವೆ — ಯಾವುದೇ ಫೋಲ್ಡರ್ ಬೇಕಿಲ್ಲ. ಒಂದೇ ಒಂದು ಫೈಲ್ ಮಾತ್ರ ವಿಶೇಷ ಸ್ಥಳದಲ್ಲಿರಬೇಕು:
 
-> `.github` ಫೋಲ್ಡರ್ ಅಪ್‌ಲೋಡ್ ಆಗದಿದ್ದರೆ: ರೆಪೊದಲ್ಲಿ **Add file → Create new file**, ಹೆಸರು `.github/workflows/build.yml`, zip‌ನಲ್ಲಿರುವ ಅದೇ ಫೈಲ್‌ನ ಪಠ್ಯ ಅಂಟಿಸಿ, Commit.
+1. ರೆಪೊ → **Add file → Create new file**. ಹೆಸರಿನ ಜಾಗದಲ್ಲಿ `.github/workflows/build.yml` ಎಂದು ಟೈಪ್ ಮಾಡಿ (`/` ಟೈಪ್ ಮಾಡಿದಾಗ ಫೋಲ್ಡರ್ ತಾನಾಗಿಯೇ ಆಗುತ್ತದೆ). zip‌ನಲ್ಲಿರುವ `build.yml` ಪಠ್ಯವನ್ನು ಅಂಟಿಸಿ → **Commit changes**.
+2. ರೆಪೊ → **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+3. **Actions** ಟ್ಯಾಬ್‌ನಲ್ಲಿ "Build and publish site" ಹಸಿರು ✓ ಆದ ಮೇಲೆ ಸೈಟ್ ಸಿದ್ಧ.
+4. `exams.js` ನಲ್ಲಿ `url:` ಗೆ ಸೈಟ್ ವಿಳಾಸ (ಉದಾ: `https://withyou00.github.io/spardha`), WhatsApp/ಇಮೇಲ್ ಹಾಕಿ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.
+5. Google Search Console‌ನಲ್ಲಿ ಸೈಟ್ ಸೇರಿಸಿ, `sitemap.xml` ಸಲ್ಲಿಸಿ.
 
 ## ಪ್ರತಿದಿನದ ಕೆಲಸ (5–15 ನಿಮಿಷ)
 
 1. ಬೆಳಿಗ್ಗೆ ಬರುವ `spardha-draft-YYYY-MM-DD.json` ಕರಡು ಫೈಲ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.
-2. ನಿಮ್ಮ ಸೈಟ್‌ನ `admin.html` ತೆರೆಯಿರಿ → **ದೈನಂದಿನ ಕರಡು** → ಫೈಲ್ ಆಯ್ಕೆ.
+2. ನಿಮ್ಮ ಸೈಟ್‌ನ `admin.html` ತೆರೆಯಿರಿ (ಉದಾ: `https://withyou00.github.io/spardha/admin.html`) → **ದೈನಂದಿನ ಕರಡು** → ಫೈಲ್ ಆಯ್ಕೆ.
 3. **ಲೇಖನಗಳು**: ಪ್ರತಿ ಲೇಖನ ಓದಿ, ಮೂಲದ ಲಿಂಕ್ ತೆರೆದು ಹೋಲಿಸಿ → **ಪ್ರಕಟಿಸು**. ಸಂದೇಹವಿದ್ದರೆ ಅಳಿಸಿ.
 4. **ಪ್ರಶ್ನೆಗಳು**: ಪ್ರತಿ ಉತ್ತರ ಖಚಿತವಾದರೆ **ಸರಿ – ಪ್ರಕಟಿಸು**.
-5. **ಪ್ರಕಟಿಸಿ**: `posts.js` ಮತ್ತು `questions.js` ಡೌನ್‌ಲೋಡ್ → GitHub `data` ಫೋಲ್ಡರ್‌ಗೆ ಅಪ್‌ಲೋಡ್ → Commit.
+5. **ಪ್ರಕಟಿಸಿ**: `posts.js` ಮತ್ತು `questions.js` ಡೌನ್‌ಲೋಡ್ → ರೆಪೊದ ಮುಖ್ಯ ಪುಟದಲ್ಲಿ Add file → Upload files → Commit.
 6. 1–2 ನಿಮಿಷದಲ್ಲಿ ಹೊಸ ಪುಟಗಳು, sitemap ಎಲ್ಲವೂ ತಾನಾಗಿಯೇ ನವೀಕರಣ.
 
 ## ಫೈಲ್‌ಗಳು
 
 | ಫೈಲ್ | ಏನು |
 |---|---|
-| `data/exams.js` | ಸೈಟ್ ಹೆಸರು, ಸಂಪರ್ಕ, url, AdSense, ಪರೀಕ್ಷೆಗಳ ದಿನಾಂಕ ಮತ್ತು ಮಾದರಿ |
-| `data/questions.js` | ಎಲ್ಲಾ ಪ್ರಶ್ನೆಗಳು (admin.html ಮೂಲಕ ಮಾತ್ರ ಬದಲಿಸಿ) |
-| `data/posts.js` | ಲೇಖನ, ಉದ್ಯೋಗ ಮಾಹಿತಿ, ಅಧ್ಯಯನ ಟಿಪ್ಪಣಿ (admin.html ಮೂಲಕ) |
-| `pdf/` | ಅಧ್ಯಯನ PDF‌ಗಳು ಇಲ್ಲಿ ಹಾಕಿ; ಲಿಂಕ್: `pdf/ಹೆಸರು.pdf` |
+| `exams.js` | ಸೈಟ್ ಹೆಸರು, ಸಂಪರ್ಕ, url, AdSense, ಪರೀಕ್ಷೆಗಳ ದಿನಾಂಕ ಮತ್ತು ಮಾದರಿ |
+| `questions.js` | ಎಲ್ಲಾ ಪ್ರಶ್ನೆಗಳು (admin.html ಮೂಲಕ ಮಾತ್ರ ಬದಲಿಸಿ) |
+| `posts.js` | ಲೇಖನ, ಉದ್ಯೋಗ ಮಾಹಿತಿ, ಅಧ್ಯಯನ ಟಿಪ್ಪಣಿ (admin.html ಮೂಲಕ) |
+| `*.pdf` | ಅಧ್ಯಯನ PDF‌ಗಳನ್ನು ರೆಪೊಗೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ (ಇಂಗ್ಲಿಷ್ ಹೆಸರು, ಉದಾ: `constitution-notes.pdf`); ಲೇಖನದ ಲಿಂಕ್‌ನಲ್ಲಿ ಅದೇ ಹೆಸರು |
+| `site.css` | ಸೈಟ್‌ನ ವಿನ್ಯಾಸ |
 | `index.html` | ಮುಖಪುಟ ಮತ್ತು ಟೆಸ್ಟ್ ವ್ಯವಸ್ಥೆ |
 | `admin.html` | ನಿರ್ವಹಣೆ ಪುಟ |
 | `build.js` | ಪ್ರತ್ಯೇಕ ಪುಟಗಳ ತಯಾರಕ (GitHub ತಾನಾಗಿಯೇ ಓಡಿಸುತ್ತದೆ) |
@@ -57,4 +57,4 @@
 
 ## AdSense
 
-ಅನುಮೋದನೆ ಸಿಕ್ಕ ನಂತರ `data/exams.js` ನಲ್ಲಿ `adsenseClient: "ca-pub-…"` ಹಾಕಿ ಮತ್ತು AdSense ಕೊಡುವ `ads.txt` ಫೈಲ್ ಅನ್ನು ರೆಪೊದ ಮೂಲಕ್ಕೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ. ಎಲ್ಲಾ ಪುಟಗಳಿಗೆ ತಾನಾಗಿಯೇ ಸೇರುತ್ತದೆ. ಸ್ವಂತ ಡೊಮೇನ್ ಬಳಸಿದರೆ `CNAME` ಫೈಲ್ ಸಹ ರೆಪೊದ ಮೂಲದಲ್ಲಿ ಇಡಿ.
+ಅನುಮೋದನೆ ಸಿಕ್ಕ ನಂತರ `exams.js` ನಲ್ಲಿ `adsenseClient: "ca-pub-…"` ಹಾಕಿ ಮತ್ತು AdSense ಕೊಡುವ `ads.txt` ಫೈಲ್ ಅನ್ನು ರೆಪೊದ ಮೂಲಕ್ಕೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ. ಎಲ್ಲಾ ಪುಟಗಳಿಗೆ ತಾನಾಗಿಯೇ ಸೇರುತ್ತದೆ. ಸ್ವಂತ ಡೊಮೇನ್ ಬಳಸಿದರೆ `CNAME` ಫೈಲ್ ಸಹ ರೆಪೊದ ಮೂಲದಲ್ಲಿ ಇಡಿ.
