@@ -13,6 +13,7 @@ Usage limits are tight: keep sessions short, read only the files you need.
   topic,q,o[4],a 1-4,status verified|draft,source,exp,ca,ref). One JSON per line.
 - `notes.js` – ಟಿಪ್ಪಣಿ ರಚನೆ (ವಿಷಯ→ವಿಭಾಗ→ಅಧ್ಯಾಯ, 11/32/207, ಐಡಿ ಬದಲಿಸಬೇಡಿ); `notebodies.js` – ಅಧ್ಯಾಯದ ಟಿಪ್ಪಣಿ ವಿಷಯ
   (ಕೀ "subj/sec/ch", ಮೂಲ `src` ಕಡ್ಡಾಯ); questions ನ `chapter` ಕ್ಷೇತ್ರ ಅಧ್ಯಾಯಕ್ಕೆ ಜೋಡಿಸುತ್ತದೆ. build.js ವಿಷಯ ಇರುವ ಅಧ್ಯಾಯಕ್ಕೆ ಮಾತ್ರ ಪುಟ ಮಾಡುತ್ತದೆ.
+- `magazine.js` (ISSUE: ವಿಭಾಗ, ಪುಟಗಳು, ಬ್ಲಾಕ್‌ಗಳು) + `mag.js` (HTML ತಯಾರಕ) + `magazine.css` (A4 ವಿನ್ಯಾಸ) → build.js `magazine.html` ಮಾಡುತ್ತದೆ. `status:"sample"` ಇದ್ದರೆ ಮಾದರಿ ಮುದ್ರೆ+noindex. PDF: Playwright `page.pdf` ನಿಂದ ಮಾಡಿ `pdf` ಕ್ಷೇತ್ರದ ಹೆಸರಿನಲ್ಲಿ ರೂಟ್‌ನಲ್ಲಿ ಇಡಿ.
 - `index.html` – current home + test app; `admin.html` – manual review page; `build.js` – static pages,
   sitemap; `site.css`; `DAILY.md` – the daily scheduled update procedure.
 - Never delete or rewrite the owner's existing posts/questions.
