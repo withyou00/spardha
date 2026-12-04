@@ -1,57 +1,39 @@
-/* VOICE: calm, trustworthy exam hall; the answer is always exact.
-   IDEA: the OMR answer sheet — salmon-printed bubbles, ballpoint-blue fills.
-   PICTURE: the hero is an OMR strip counting down to each exam; options are OMR bubbles.
-   COLOUR and TYPE: paper white, OMR salmon fields, ballpoint blue ink; Baloo Tamma 2 titles, Noto Sans Kannada body.
-   LAYOUT: one column app, bands full width, cards in a minmax grid, sticky test bar. */
+/* VOICE: a trusted morning newspaper; plain, exact, calm.
+   IDEA: front page — masthead with date, dated news column, sidebar with the day's quiz and countdowns.
+   COLOUR and TYPE: white paper, black ink, ONE Karnataka red; Noto Serif Kannada headlines, Noto Sans Kannada body.
+   LAYOUT: masthead + sticky section bar, main column + 300px sidebar, hairline rules instead of boxes. */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0e1422);--ink:light-dark(#141b2d,#e9edf6);--mute:light-dark(#5b6378,#9aa3b8);
---omr:light-dark(#e0566a,#ff7d8e);--field:light-dark(#fdecee,#2a1720);--line:light-dark(#f3c3ca,#4a2a35);
---pen:light-dark(#1d3fa6,#7ea0ff);--card:light-dark(#ffffff,#151d30);--soft:light-dark(#f5f6fa,#1b2438);
+--bg:light-dark(#ffffff,#121212);--ink:light-dark(#111111,#ececec);--mute:light-dark(#585858,#a3a3a3);
+--red:light-dark(#c1121f,#ff6b6b);--line:light-dark(#d6d6d6,#3a3a3a);--rule:light-dark(#111111,#ececec);
+--pen:var(--ink);--field:light-dark(#f6f6f4,#1c1c1c);--card:var(--bg);--soft:light-dark(#f3f3f1,#1f1f1f);
 --ok:light-dark(#11803f,#4fd08a);--okbg:light-dark(#e4f6ea,#123222);--bad:light-dark(#c62828,#ff7a7a);--badbg:light-dark(#fdeaea,#3a1616);
 --warn:light-dark(#9a5b00,#ffc062);--warnbg:light-dark(#fff4dc,#33260c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Kannada","Tunga",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Baloo Tamma 2","Noto Sans Kannada",sans-serif;line-height:1.15;margin:0 0 .4em;text-wrap:balance}
+h1,h2,h3{font-family:"Noto Serif Kannada","Noto Sans Kannada",sans-serif;line-height:1.15;margin:0 0 .4em;text-wrap:balance}
 h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
-a{color:var(--pen)}
+a{color:var(--ink);text-decoration-color:var(--red);text-underline-offset:3px}a:hover{color:var(--red)}
 .wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
 .band{padding:clamp(24px,4vw,52px) 0}
-.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:12px;min-height:58px;flex-wrap:wrap}
-.logo{font:800 22px "Baloo Tamma 2",sans-serif;color:var(--omr);text-decoration:none;display:flex;align-items:center;gap:8px}
-.logo i{width:20px;height:20px;border-radius:50%;border:2px solid var(--omr);display:inline-grid;place-items:center}
-.logo i::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--pen)}
-.nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
-.nav a{padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px}
-.nav a:hover,.nav a.on{background:var(--field)}
-.hero{background:var(--field);border-bottom:2px solid var(--line)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
 .hero p{font-size:17px;max-width:34em}
 .stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;color:var(--mute);font-size:15px}
 .stats b{color:var(--ink);font-size:20px}
-.sheet{background:var(--card);border:2px solid var(--omr);border-radius:14px;padding:16px;box-shadow:0 10px 0 -4px var(--line)}
-.sheet h3{color:var(--omr);display:flex;justify-content:space-between;font-size:16px;margin-bottom:8px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 8px;border-top:1px dashed var(--line);text-decoration:none;color:inherit;border-radius:8px}
-.row:hover{background:var(--field)}
-.row b{font:800 20px "Baloo Tamma 2",sans-serif}.row small{display:block;color:var(--mute);font-size:13px}
-.bub{display:flex;gap:5px}.bub span{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--omr)}.bub span.f{background:var(--pen);border-color:var(--pen)}
-.days{text-align:right;white-space:nowrap}.days b{font-size:26px;color:var(--pen)}.days small{text-align:right}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
 .card{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
 .card p{margin:0;color:var(--mute);font-size:15px}
 .card .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
-button,.btn{font:600 16px "Noto Sans Kannada",sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--pen);background:var(--pen);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button,.btn{font:600 16px "Noto Sans Kannada",sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--pen);background:var(--pen);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 button.ghost,.btn.ghost{background:transparent;color:var(--pen)}
 button:disabled{opacity:.45;cursor:not-allowed}
-button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--omr);outline-offset:2px}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 select{font:16px "Noto Sans Kannada",sans-serif;min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
 .chip{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--mute)}
 .chip.demo{background:var(--warnbg);color:var(--warn)}
 .notice{background:var(--warnbg);color:var(--warn);padding:10px 14px;border-radius:10px;font-size:15px;margin:12px 0}
 .tabs{display:flex;gap:6px;border-bottom:2px solid var(--line);margin:18px 0;overflow-x:auto}
 .tabs button{background:transparent;border:0;color:var(--mute);border-radius:10px 10px 0 0;flex:none}
-.tabs button.on{background:var(--field);color:var(--omr)}
+.tabs button.on{background:var(--field);color:var(--red)}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 td.n,th.n{text-align:right;white-space:nowrap}
@@ -63,20 +45,20 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .opts{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px 0}
 .empty{padding:28px;text-align:center;color:var(--mute);border:2px dashed var(--line);border-radius:12px}
 /* test */
-.tbar{position:sticky;top:0;z-index:30;background:var(--pen);color:#fff}
+.tbar{position:sticky;top:0;z-index:30;background:var(--pen);color:var(--bg)}
 .tbar .wrap{display:flex;gap:12px;align-items:center;min-height:56px;flex-wrap:wrap}
 .tbar .tt{font-weight:700;flex:1}
-.timer{font:800 22px "Baloo Tamma 2",sans-serif;background:rgba(255,255,255,.15);padding:2px 12px;border-radius:8px;white-space:nowrap}
-.timer.low{background:var(--omr)}
-.tbar button{background:#fff;color:var(--pen);border-color:#fff;min-height:40px}
+.timer{font:800 22px "Noto Serif Kannada",sans-serif;background:color-mix(in srgb,var(--bg) 20%,transparent);padding:2px 12px;border-radius:8px;white-space:nowrap}
+.timer.low{background:var(--red)}
+.tbar button{background:var(--bg);color:var(--ink);border-color:var(--bg);min-height:40px}
 .qcard{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,26px);margin:18px 0}
 .qmeta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;font-size:14px;color:var(--mute)}
 .qtext{font-size:18px;font-weight:600;white-space:pre-wrap;margin:0 0 16px}
 .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;font-weight:400;min-height:52px}
 .opt:hover{border-color:var(--pen)}
-.opt .b{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--omr);display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--omr)}
+.opt .b{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--red);display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--red)}
 .opt.sel{border-color:var(--pen);background:var(--soft)}
-.opt.sel .b{background:var(--pen);border-color:var(--pen);color:#fff}
+.opt.sel .b{background:var(--pen);border-color:var(--pen);color:var(--bg)}
 .opt.right{border-color:var(--ok);background:var(--okbg)}.opt.right .b{background:var(--ok);border-color:var(--ok);color:#fff}
 .opt.wrong{border-color:var(--bad);background:var(--badbg)}.opt.wrong .b{background:var(--bad);border-color:var(--bad);color:#fff}
 .exp{background:var(--soft);border-radius:10px;padding:12px 14px;margin-top:12px;font-size:15px}
@@ -86,14 +68,14 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .tnav div{display:flex;gap:8px;flex-wrap:wrap}
 .pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin:12px 0}
 .pal button{min-height:44px;padding:0;background:var(--card);color:var(--ink);border:1.5px solid var(--line);font-weight:600}
-.pal button.a{background:var(--pen);color:#fff;border-color:var(--pen)}
+.pal button.a{background:var(--pen);color:var(--bg);border-color:var(--pen)}
 .pal button.m{box-shadow:inset 0 -5px 0 var(--warn)}
-.pal button.c{outline:3px solid var(--omr)}
+.pal button.c{outline:3px solid var(--red)}
 .pal button.ok{background:var(--ok);border-color:var(--ok);color:#fff}.pal button.no{background:var(--bad);border-color:var(--bad);color:#fff}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
 /* result */
 .score{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:center;background:var(--field);border:2px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px)}
-.big{font:800 clamp(48px,9vw,84px)/1 "Baloo Tamma 2",sans-serif;color:var(--pen)}
+.big{font:800 clamp(48px,9vw,84px)/1 "Noto Serif Kannada",sans-serif;color:var(--pen)}
 .big small{font-size:.4em;color:var(--mute)}
 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
 .kv div{background:var(--card);border-radius:10px;padding:10px 12px}.kv b{display:block;font-size:22px}.kv span{font-size:13px;color:var(--mute)}
@@ -109,9 +91,7 @@ footer{border-top:2px solid var(--line);color:var(--mute);font-size:14px;padding
 table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.opt,.row,.pal button{transition:background .15s,border-color .15s}}
 /* ---- content pages (articles, jobs, study, papers) ---- */
-.nav a{white-space:nowrap}
 @media(max-width:600px){.nav{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:6px}.nav a{flex:none}}
-.pagehead{background:var(--field);border-bottom:2px solid var(--line);padding:clamp(22px,3.5vw,44px) 0}
 .pagehead p{margin:0;max-width:40em}
 .crumb{font-size:14px;color:var(--mute);margin-bottom:6px}.crumb a{color:var(--mute)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;align-items:start}
@@ -127,7 +107,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 .prose{max-width:720px;font-size:17px}
 .prose h2{font-size:24px;margin:1.4em 0 .4em}.prose h3{font-size:20px;margin:1.2em 0 .3em}
 .prose p,.prose li{line-height:1.75}.prose ul{padding-left:1.3em}
-.prose .lead{font-size:18px;color:var(--mute);border-left:4px solid var(--omr);padding-left:14px}
+.prose .lead{font-size:18px;color:var(--mute);border-left:4px solid var(--red);padding-left:14px}
 .meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--mute);margin:8px 0 0}
 .facts{margin:16px 0;max-width:720px}.facts th{width:38%;color:var(--mute);font-weight:600}
 .links{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
@@ -139,9 +119,59 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 .months a.on{border-color:var(--pen);background:var(--soft)}
 .sec{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
 .sec a{font-size:15px}
-.daygroup h3{font-size:16px;color:var(--omr);margin:22px 0 4px}
+.daygroup h3{font-size:16px;color:var(--red);margin:22px 0 4px}
 .pq{border-bottom:1px solid var(--line);padding:16px 0}
 .pq ol{margin:8px 0;padding-left:1.6em}.pq li.ans{color:var(--ok);font-weight:700}
 .pq details{margin-top:6px}.pq summary{cursor:pointer;color:var(--pen);font-weight:600;min-height:32px}
 .wrap.band{padding:clamp(24px,4vw,52px) max(4vw,16px)}
 .prose .tnav>div{flex:1 1 240px}.prose .tnav a{overflow-wrap:anywhere}.prose .tnav>div:last-child{justify-content:flex-end;text-align:right}
+
+/* ---- v4 newspaper front page ---- */
+.dateline{border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.dateline .wrap{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;min-height:40px}
+.dateline label{display:flex;gap:8px;align-items:center}
+.dateline select{min-height:32px;padding:2px 8px;font-size:14px;border-radius:2px}
+.mast{text-align:center;padding:14px 0 10px}
+.logo{display:inline-block;font:800 clamp(38px,8vw,72px)/1.1 "Noto Serif Kannada",serif;color:var(--ink);text-decoration:none}
+.logo:hover{color:var(--ink)}
+.mast .tag{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.mast .tag::before,.mast .tag::after{content:"";display:inline-block;width:2.5em;border-top:2px solid var(--red);vertical-align:middle;margin:0 .6em}
+.navrow{position:sticky;top:0;z-index:20;background:var(--bg);border-top:3px double var(--rule);border-bottom:3px solid var(--red)}
+.nav{display:flex;gap:2px;justify-content:center;flex-wrap:wrap;margin:0;width:auto;overflow:visible;padding:0}
+.nav a{padding:10px 14px;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-3px;border-radius:0}
+.nav a:hover,.nav a.on{color:var(--red);border-bottom-color:var(--red);background:none}
+@media(max-width:700px){.nav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto}.nav a{flex:none}.dateline .wrap{justify-content:center}}
+.hero,.pagehead{background:none;border-bottom:3px double var(--rule);padding:clamp(20px,3vw,36px) 0}
+.hero h1,.pagehead h1{font-size:clamp(28px,4.5vw,44px);margin-bottom:.25em}
+.hero p{max-width:40em;color:var(--mute);font-size:17px}
+.stats{display:flex;gap:18px;flex-wrap:wrap;color:var(--mute);font-size:15px}.stats b{color:var(--ink);font-size:20px}
+.secthead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:3px solid var(--rule);border-bottom:1px solid var(--line);padding:6px 0;margin:0 0 4px}
+.secthead h2{font-size:22px;margin:0}
+.secthead h2::before{content:"";display:inline-block;width:10px;height:10px;background:var(--red);margin-right:8px}
+.secthead a{font-size:14px}
+.lead-story{display:block;text-decoration:none;color:inherit;padding:16px 0;border-bottom:1px solid var(--line)}
+.lead-story h3{font-size:clamp(24px,3.4vw,34px);margin:4px 0 8px}.lead-story:hover h3{color:var(--red)}
+.lead-story p{margin:0;color:var(--mute);font-size:17px}
+.kicker{font-size:13px;font-weight:700;color:var(--red)}
+.item h3{font-family:"Noto Serif Kannada",serif}.item:hover{background:none}.item:hover h3{color:var(--red)}
+.side{background:none;border:0;border-top:3px solid var(--rule);border-radius:0;padding:8px 0 0;margin-bottom:22px}
+.side h3{font-size:18px;display:flex;align-items:center;gap:8px}.side h3::before{content:"";width:9px;height:9px;background:var(--red);flex:none}
+.side .sec{display:block}.side .sec a{display:block;font-size:14px;margin-bottom:4px}
+.side a.s:hover{color:var(--red)}
+.side .cd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;font-size:15px}
+.side .cd b{font:800 24px "Noto Serif Kannada",serif;color:var(--red);white-space:nowrap}.side .cd small{color:var(--mute);font-size:12px;display:block}
+.side .cd.me{background:var(--field);padding-inline:8px;margin-inline:-8px}
+.side .btn{width:100%;margin-top:10px}
+.myexam{border:2px solid var(--rule);padding:14px 16px;margin:0 0 18px;background:var(--field)}
+.myexam h3{margin:0 0 6px;font-size:22px}.myexam p{margin:0 0 4px}.myexam .go{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.myexam .go .btn{min-height:38px;padding:4px 14px;font-size:15px}
+.picker{border:2px dashed var(--line);padding:14px 16px;margin:0 0 18px}.picker p{margin:0}
+.picker .opts{margin:8px 0 0}
+.card,.qcard,.score,.modal .box,.empty,.notice{border-radius:2px}
+.card{border-width:1px;border-top:3px solid var(--rule)}
+.tabs button.on{background:none;color:var(--red);box-shadow:inset 0 -3px 0 var(--red)}
+.chip{border-radius:2px}
+footer{border-top:3px double var(--rule);margin-top:40px}
+@media print{.navrow,.dateline,footer{display:none}}
+.side .cd .nm{font-weight:700;display:block}
+@media(max-width:600px){.mast .tag::before,.mast .tag::after{display:none}}

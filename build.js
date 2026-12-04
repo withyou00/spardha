@@ -97,7 +97,7 @@ const paperList = [...PAPERS.values()].sort((a, b) => a.ex.code.localeCompare(b.
 const NAV = [['ca', 'current-affairs.html', 'ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ'], ['jobs', 'jobs.html', 'ಉದ್ಯೋಗ ಮಾಹಿತಿ'], ['study', 'study.html', 'ಅಧ್ಯಯನ ಸಾಮಗ್ರಿ'],
   ['papers', 'papers.html', 'ಹಳೆಯ ಪತ್ರಿಕೆಗಳು'], ['tests', 'index.html#tests', 'ಟೆಸ್ಟ್'], ['mine', 'index.html#my-practice', 'ನನ್ನ ಅಭ್ಯಾಸ']];
 const navLinks = (r, active) => NAV.map(([k, h, l]) => `<a data-k="${k}" href="${r}${h}"${k === active ? ' class="on"' : ''}>${l}</a>`).join('');
-const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@600;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">';
+const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Kannada:wght@600;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">';
 const ADS = SITE.adsenseClient ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(SITE.adsenseClient)}" crossorigin="anonymous"></script>` : '';
 const LASTDATE_JS = `<script>{const t=new Date();t.setHours(0,0,0,0);document.querySelectorAll('[data-last]').forEach(e=>{const[y,m,d]=e.dataset.last.split('-').map(Number);if(!d)return;const n=Math.round((new Date(y,m-1,d)-t)/864e5);e.classList.add(n<0?'closed':'open');if(n<0)e.textContent='ಮುಕ್ತಾಯವಾಗಿದೆ ('+e.textContent+')';else e.textContent+=n===0?' (ಇಂದೇ ಕೊನೆ)':' ('+n+' ದಿನ ಬಾಕಿ)'})}</script>`;
 
@@ -120,18 +120,21 @@ ${ADS}
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <a class="logo" href="${r}index.html"><i></i><span>${esc(NAME)}</span></a>
-  <nav class="nav">${navLinks(r, active)}</nav>
-</div></header>
+${mast(r, active)}
 <main>
 ${body}
 </main>
 ${footer(r)}
+<script src="${r}exams.js"></script><script src="${r}masthead.js"></script>
 ${LASTDATE_JS}
 </body>
 </html>
 `;
+}
+function mast(r, active) {
+  return `<div class="dateline"><div class="wrap"><span data-today></span><label>ನನ್ನ ಪರೀಕ್ಷೆ <select data-examsel data-root="${r}" aria-label="ನನ್ನ ಪರೀಕ್ಷೆ"></select></label></div></div>
+<header class="mast"><div class="wrap"><a class="logo" href="${r}index.html">${esc(NAME)}</a><p class="tag">ಕರ್ನಾಟಕದ ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷೆಗಳ ಉಚಿತ ಕನ್ನಡ ವೇದಿಕೆ</p></div></header>
+<div class="navrow"><div class="wrap"><nav class="nav">${navLinks(r, active)}</nav></div></div>`;
 }
 function footer(r) {
   return `<footer><div class="wrap"><p><b>${esc(NAME)}</b> — ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷಾರ್ಥಿಗಳಿಗೆ ಉಚಿತ ಅಭ್ಯಾಸ ವೇದಿಕೆ. ಹಳೆಯ ಪ್ರಶ್ನೆಗಳ ಉತ್ತರಗಳು ಆಯಾ ಪರೀಕ್ಷಾ ಪ್ರಾಧಿಕಾರಗಳ ಅಧಿಕೃತ ಅಂತಿಮ ಕೀ ಉತ್ತರಗಳನ್ನು ಆಧರಿಸಿವೆ.</p>
@@ -254,7 +257,7 @@ const homeHead = [BASE ? `<link rel="canonical" href="${esc(BASE)}/"><meta prope
   `<meta property="og:title" content="${esc(NAME)}"><meta property="og:description" content="${esc(SITE.tagline || '')}"><meta property="og:type" content="website">`, ADS].join('\n');
 index = index.replace('</head>', homeHead + '\n</head>');
 fs.writeFileSync(path.join(OUT, 'index.html'), index); pages.push('index.html');
-for (const f of ['admin.html', 'site.css', 'exams.js', 'questions.js', 'posts.js', 'pdf', 'questions_template.xlsx', 'CNAME', 'ads.txt', 'favicon.ico']) copy(f);
+for (const f of ['admin.html', 'site.css', 'masthead.js', 'exams.js', 'questions.js', 'posts.js', 'pdf', 'questions_template.xlsx', 'CNAME', 'ads.txt', 'favicon.ico']) copy(f);
 for (const f of fs.readdirSync(SRC)) if (/\.(pdf|png|jpe?g|webp)$/i.test(f)) copy(f);
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 
