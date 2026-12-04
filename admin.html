@@ -100,6 +100,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:6px 8px;b
           <div><label>ಟ್ಯಾಗ್‌ಗಳು (ಅಲ್ಪವಿರಾಮದಿಂದ)<input name="tags" placeholder="ಕರ್ನಾಟಕ, ಆರ್ಥಿಕತೆ"></label></div>
           <div><label>ಪರೀಕ್ಷೆಗಳು<input name="exams" placeholder="FDA, SDA"></label></div>
           <div data-for="study"><label>ವಿಷಯ (ಅಧ್ಯಯನ)<select name="subject" id="pSubject"></select></label></div>
+          <div data-for="study"><label>ಅಧ್ಯಾಯ ಕೋಡ್ (syllabus.js ನಿಂದ, ಉದಾ: hist-anc-03)<input name="chapter" placeholder="hist-anc-03"></label></div>
           <div data-for="job"><label>ಅರ್ಜಿ ಕೊನೆಯ ದಿನಾಂಕ<input name="lastDate" type="date"></label></div>
           <div class="w" data-for="job"><label>ವಿವರ ಪಟ್ಟಿ — ಪ್ರತಿ ಸಾಲು: ಹೆಸರು | ಮೌಲ್ಯ<textarea name="facts" placeholder="ಹುದ್ದೆಗಳ ಸಂಖ್ಯೆ | 750&#10;ವಿದ್ಯಾರ್ಹತೆ | ಪದವಿ"></textarea></label></div>
           <div class="w"><label>ಲಿಂಕ್‌ಗಳು (ಮೂಲ / ಅಧಿಸೂಚನೆ / ಅರ್ಜಿ / PDF) — ಪ್ರತಿ ಸಾಲು: ಹೆಸರು | https://… ಅಥವಾ ರೆಪೊಗೆ ಹಾಕಿದ PDF ಹೆಸರು<textarea name="links" placeholder="ಅಧಿಕೃತ ಅಧಿಸೂಚನೆ | https://kea.kar.nic.in/…"></textarea></label></div>
@@ -131,6 +132,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:6px 8px;b
         <div><label>ಪ್ರಶ್ನೆ ಸಂಖ್ಯೆ<input name="qno" inputmode="numeric"></label></div>
         <div><label>ವಿಷಯ<select name="subject" id="subSel"></select></label></div>
         <div><label>ಉಪವಿಷಯ<input name="topic"></label></div>
+        <div><label>ಅಧ್ಯಾಯ ಕೋಡ್ (ಐಚ್ಛಿಕ)<input name="chapter" placeholder="hist-anc-03"></label></div>
         <div><label>ಪ್ರಚಲಿತ ದಿನಾಂಕ/ತಿಂಗಳು<input name="ca_month" placeholder="2026-12-05 ಅಥವಾ 2026-12"></label></div>
         <div class="w"><label>ಪ್ರಶ್ನೆ<textarea name="question" required></textarea></label></div>
         <div><label>ಆಯ್ಕೆ 1<input name="option1" required></label></div>
@@ -212,7 +214,7 @@ function normQ(r) {
   const q = { id: g('id'), type: (g('type') || 'pyq').toLowerCase(), exam: g('exam').toUpperCase(), year: g('year'), paper: g('paper'),
     qno: g('qno') ? +g('qno') : '', subject: g('subject'), topic: g('topic'), q: String(r.question ?? '').trim(),
     o: [g('option1'), g('option2'), g('option3'), g('option4')], a: ANS[g('answer').toLowerCase()] || 0,
-    status: (g('status') || 'draft').toLowerCase(), source: g('source'), exp: String(r.explanation ?? '').trim(), ca: g('ca_month') };
+    status: (g('status') || 'draft').toLowerCase(), source: g('source'), exp: String(r.explanation ?? '').trim(), ca: g('ca_month'), chapter: g('chapter') };
   if (!q.q) errs.push('ಪ್ರಶ್ನೆ ಖಾಲಿ');
   q.o.forEach((o, i) => { if (!o) errs.push(`ಆಯ್ಕೆ ${i + 1} ಖಾಲಿ`); });
   if (q.o.every(Boolean) && new Set(q.o.map(o => o.toLowerCase())).size < 4) errs.push('ಎರಡು ಆಯ್ಕೆಗಳು ಒಂದೇ ಆಗಿವೆ');
@@ -238,7 +240,7 @@ function normQ(r) {
   return { q, errs, warns };
 }
 const qToRow = q => ({ id: q.id, type: q.type, exam: q.exam, year: q.year, paper: q.paper, qno: q.qno, subject: q.subject, topic: q.topic,
-  question: q.q, option1: q.o[0], option2: q.o[1], option3: q.o[2], option4: q.o[3], answer: q.a, status: q.status, source: q.source, explanation: q.exp, ca_month: q.ca });
+  question: q.q, option1: q.o[0], option2: q.o[1], option3: q.o[2], option4: q.o[3], answer: q.a, status: q.status, source: q.source, explanation: q.exp, ca_month: q.ca, chapter: q.chapter || '' });
 
 /* ---------- post rules ---------- */
 const splitList = v => (Array.isArray(v) ? v : String(v ?? '').split(/[,،]/)).map(clean).filter(Boolean);
@@ -247,7 +249,7 @@ function normP(p) {
   const errs = [];
   const o = { id: clean(p.id), type: clean(p.type) || 'ca', slug: clean(p.slug).toLowerCase(), title: clean(p.title), date: clean(p.date) || today(),
     summary: clean(p.summary), body: String(p.body ?? '').replace(/\r/g, '').trim(), tags: splitList(p.tags), exams: splitList(p.exams).map(x => x.toUpperCase()),
-    subject: clean(p.subject), lastDate: clean(p.lastDate), facts: pairs(p.facts).filter(x => x[0]).map(x => [clean(x[0]), clean(x[1])]),
+    subject: clean(p.subject), chapter: clean(p.chapter), lastDate: clean(p.lastDate), facts: pairs(p.facts).filter(x => x[0]).map(x => [clean(x[0]), clean(x[1])]),
     links: (Array.isArray(p.links) ? p.links.map(l => [l.label, l.url]) : pairs(p.links)).map(([label, url]) => ({ label: clean(label), url: clean(url) })).filter(l => l.label || l.url),
     status: clean(p.status) === 'published' ? 'published' : 'draft', demo: !!p.demo, updated: today() };
   if (!TYPES[o.type]) errs.push('ವಿಭಾಗ ca / job / study ಆಗಿರಬೇಕು');
@@ -321,7 +323,7 @@ $('edClose').onclick = () => { $('editor').hidden = true; };
 function openEditor(p) {
   const f = $('pForm'); f.reset();
   const v = { ...p, tags: (p.tags || []).join(', '), exams: (p.exams || []).join(', '), facts: (p.facts || []).map(x => x.join(' | ')).join('\n'), links: (p.links || []).map(l => `${l.label} | ${l.url}`).join('\n') };
-  ['id','type','date','title','slug','summary','body','tags','exams','subject','lastDate','facts','links','status'].forEach(k => { if (f.elements[k]) f.elements[k].value = v[k] ?? ''; });
+  ['id','type','date','title','slug','summary','body','tags','exams','subject','chapter','lastDate','facts','links','status'].forEach(k => { if (f.elements[k]) f.elements[k].value = v[k] ?? ''; });
   $('edTitle').textContent = p.id ? 'ಲೇಖನ ತಿದ್ದಿ' : 'ಹೊಸ ಲೇಖನ'; $('pMsg').textContent = '';
   $('editor').hidden = false; preview(); $('editor').scrollIntoView({ behavior: 'smooth' });
 }

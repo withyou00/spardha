@@ -20,6 +20,7 @@ function load(file) {
 const W = load('exams.js'), SITE = W.SITE || {}, EXAMS = W.EXAMS || [];
 const QUESTIONS = (load('questions.js').QUESTIONS || []);
 const ALLPOSTS = (load('posts.js').POSTS || []);
+const SYLLABUS = (load('syllabus.js').SYLLABUS || []);
 const BASE = String(SITE.url || '').replace(/\/+$/, '');
 const NAME = SITE.name || 'ಸ್ಪರ್ಧಾ ಮಿತ್ರ';
 const MONTHS = ['ಜನವರಿ','ಫೆಬ್ರವರಿ','ಮಾರ್ಚ್','ಏಪ್ರಿಲ್','ಮೇ','ಜೂನ್','ಜುಲೈ','ಆಗಸ್ಟ್','ಸೆಪ್ಟೆಂಬರ್','ಅಕ್ಟೋಬರ್','ನವೆಂಬರ್','ಡಿಸೆಂಬರ್'];
@@ -154,6 +155,30 @@ const ldArticle = (p, file) => ({ '@context': 'https://schema.org', '@type': p.t
 const pages = [];
 fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
 
+// 0. ಟಿಪ್ಪಣಿಗಳ ರಚನೆ (syllabus.js)
+const chQs = new Map();
+QUESTIONS.filter(q => q && q.chapter && q.id && q.status === 'verified' && ['pyq', 'practice'].includes(q.type) && String(q.q || '').trim() && Array.isArray(q.o) && q.o.length === 4 && [1, 2, 3, 4].includes(+q.a))
+  .forEach(q => { if (!chQs.has(q.chapter)) chQs.set(q.chapter, []); chQs.get(q.chapter).push(q); });
+const chPosts = new Map();
+STUDY.filter(p => p.chapter).forEach(p => { if (!chPosts.has(p.chapter)) chPosts.set(p.chapter, []); chPosts.get(p.chapter).push(p); });
+const slugOf = id => id.toLowerCase().replace(/[^a-z0-9-]/g, '');
+const ALLCH = [];
+const sids = new Set();
+for (const sub of SYLLABUS) {
+  sub.file = `notes/${slugOf(sub.id)}.html`;
+  for (const sec of sub.sections) {
+    if (sids.has(sec.id)) warnings.push(`syllabus.js: ವಿಭಾಗ id ಪುನರಾವರ್ತನೆ: ${sec.id}`); sids.add(sec.id);
+    sec.sub = sub; sec.full = `notes/${slugOf(sec.id)}-full.html`;
+    sec.chapters = sec.ch.map((name, i) => {
+      const id = `${sec.id}-${String(i + 1).padStart(2, '0')}`;
+      const c = { id, name, sec, sub, file: `notes/${id}.html`, posts: chPosts.get(id) || [], qs: (chQs.get(id) || []).sort((a, b) => (a.type === b.type ? 0 : a.type === 'pyq' ? -1 : 1) || (+a.qno || 0) - (+b.qno || 0)) };
+      c.ready = c.posts.length > 0 || c.qs.length > 0; ALLCH.push(c); return c;
+    });
+  }
+}
+const chById = new Map(ALLCH.map(c => [c.id, c]));
+for (const id of [...chPosts.keys(), ...chQs.keys()]) if (!chById.has(id)) warnings.push(`ಅಧ್ಯಾಯ ಕೋಡ್ "${id}" syllabus.js ನಲ್ಲಿ ಇಲ್ಲ — ಆ ಟಿಪ್ಪಣಿ/ಪ್ರಶ್ನೆ ಅಧ್ಯಾಯ ಪುಟದಲ್ಲಿ ಕಾಣುವುದಿಲ್ಲ`);
+
 // 1. ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ
 const caMonths = [...new Set(CA.map(p => p.date.slice(0, 7)))].sort().reverse();
 const monthNav = (r, on) => caMonths.length ? `<div class="months">${caMonths.map(m => `<a href="${r}current-affairs-${m}.html"${m === on ? ' class="on"' : ''}>${monthLabel(m)} (${CA.filter(p => p.date.startsWith(m)).length})</a>`).join('')}</div>` : '';
@@ -177,7 +202,9 @@ for (const p of POSTS) {
   const f = postFile(p), r = '../', same = POSTS.filter(x => x.type === p.type), i = same.indexOf(p);
   const crumbs = [[r + 'index.html', 'ಮುಖಪುಟ'], [r + listPage[p.type][0], listPage[p.type][1]]];
   if (p.type === 'ca') crumbs.push([`${r}current-affairs-${p.date.slice(0, 7)}.html`, monthLabel(p.date.slice(0, 7))]);
-  if (p.type === 'study' && p.subject) crumbs.push([`${r}study.html#${encodeURIComponent(p.subject)}`, p.subject]);
+  const pch = p.type === 'study' && p.chapter && chById.get(p.chapter);
+  if (pch) crumbs.push([`${r}${pch.sub.file}`, pch.sub.name], [`${r}${pch.file}`, pch.name]);
+  else if (p.type === 'study' && p.subject) crumbs.push([`${r}study.html#${encodeURIComponent(p.subject)}`, p.subject]);
   const meta = `<div class="meta"><time datetime="${p.date}">${esc(kdate(p.date))}</time>${chips(p.tags)}${chips(p.exams)}</div>`;
   let main = demoNote(p) + (p.summary ? `<p class="lead">${esc(p.summary)}</p>` : '');
   if (p.type === 'job') {
@@ -205,14 +232,43 @@ write('jobs.html', page({ file: 'jobs.html', active: 'jobs', title: 'ಉದ್�
   body: head([['index.html', 'ಮುಖಪುಟ'], ['', 'ಉದ್ಯೋಗ ಮಾಹಿತಿ']], 'ಉದ್ಯೋಗ ಮಾಹಿತಿ', '<p>ಹೊಸ ನೇಮಕಾತಿ ಅಧಿಸೂಚನೆಗಳು. ಎಡಭಾಗದಲ್ಲಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಲು ಕೊನೆಯ ದಿನಾಂಕ.</p>') +
     `<div class="wrap band">${JOBS.length ? `<div class="list">${JOBS.map(p => item(p, '', jobWhen(p))).join('')}</div>` : '<div class="empty">ಉದ್ಯೋಗ ಮಾಹಿತಿ ಶೀಘ್ರದಲ್ಲಿ.</div>'}</div>` }));
 
-// 4. ಅಧ್ಯಯನ ಸಾಮಗ್ರಿ ಪಟ್ಟಿ
-const subjects = [...new Set(STUDY.map(p => p.subject || 'ಇತರೆ'))];
-write('study.html', page({ file: 'study.html', active: 'study', title: 'ಅಧ್ಯಯನ ಸಾಮಗ್ರಿ – ವಿಷಯವಾರು ಟಿಪ್ಪಣಿಗಳು ಮತ್ತು PDF',
-  desc: 'ಇತಿಹಾಸ, ಭೂಗೋಳ, ಸಂವಿಧಾನ, ಅರ್ಥಶಾಸ್ತ್ರ, ವಿಜ್ಞಾನ, ಶೈಕ್ಷಣಿಕ ಮನೋವಿಜ್ಞಾನ — ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷೆಗಳಿಗೆ ಕನ್ನಡ ಟಿಪ್ಪಣಿಗಳು.',
-  body: head([['index.html', 'ಮುಖಪುಟ'], ['', 'ಅಧ್ಯಯನ ಸಾಮಗ್ರಿ']], 'ಅಧ್ಯಯನ ಸಾಮಗ್ರಿ', '<p>ವಿಷಯವಾರು ಸರಳ ಟಿಪ್ಪಣಿಗಳು ಮತ್ತು ಡೌನ್‌ಲೋಡ್ ಮಾಡಬಹುದಾದ PDF‌ಗಳು.</p>') +
-    `<div class="wrap band">${subjects.length ? `<div class="months">${subjects.map(s => `<a href="#${encodeURIComponent(s)}">${esc(s)}</a>`).join('')}</div>` +
-      subjects.map(s => `<section id="${esc(encodeURIComponent(s))}" class="daygroup"><h3>${esc(s)}</h3><div class="list">${STUDY.filter(p => (p.subject || 'ಇತರೆ') === s).map(p => item(p, '')).join('')}</div></section>`).join('')
-      : '<div class="empty">ಅಧ್ಯಯನ ಸಾಮಗ್ರಿ ಶೀಘ್ರದಲ್ಲಿ.</div>'}</div>` }));
+// 4. ಅಧ್ಯಯನ ಸಾಮಗ್ರಿ: ವಿಷಯ → ವಿಭಾಗ → ಅಧ್ಯಾಯ
+const subCount = sub => { const cs = sub.sections.flatMap(s => s.chapters); return [cs.length, cs.filter(c => c.ready).length]; };
+const chLink = (c, r) => `<li><a href="${r}${c.file}">${esc(c.name)}</a>${c.ready ? `<span class="chip ok">${c.posts.length ? 'ಟಿಪ್ಪಣಿ' : ''}${c.posts.length && c.qs.length ? ' · ' : ''}${c.qs.length ? c.qs.length + ' ಪ್ರಶ್ನೆ' : ''}</span>` : ''}</li>`;
+const loose = STUDY.filter(p => !p.chapter);
+const lsubjects = [...new Set(loose.map(p => p.subject || 'ಇತರೆ'))];
+write('study.html', page({ file: 'study.html', active: 'study', title: 'ಅಧ್ಯಯನ ಸಾಮಗ್ರಿ – ವಿಷಯ, ವಿಭಾಗ, ಅಧ್ಯಾಯವಾರು ಟಿಪ್ಪಣಿಗಳು',
+  desc: 'ಇತಿಹಾಸ, ಭೂಗೋಳ, ವಿಜ್ಞಾನ, ಕರ್ನಾಟಕ ವಿಶೇಷ, ಸಂವಿಧಾನ, ಅರ್ಥಶಾಸ್ತ್ರ, ಶೈಕ್ಷಣಿಕ ಮನೋವಿಜ್ಞಾನ — ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷೆಗಳಿಗೆ ಅಧ್ಯಾಯವಾರು ಕನ್ನಡ ಟಿಪ್ಪಣಿಗಳು ಮತ್ತು ಹಳೆಯ ಪ್ರಶ್ನೆಗಳು.',
+  body: head([['index.html', 'ಮುಖಪುಟ'], ['', 'ಅಧ್ಯಯನ ಸಾಮಗ್ರಿ']], 'ಅಧ್ಯಯನ ಸಾಮಗ್ರಿ', '<p>ವಿಷಯ ಆರಿಸಿ → ವಿಭಾಗ → ಅಧ್ಯಾಯ. ಪ್ರತಿ ಅಧ್ಯಾಯದಲ್ಲಿ ಟಿಪ್ಪಣಿ, ಒಂದು ಸಾಲಿನ ಸಾರಾಂಶ ಮತ್ತು ಆ ಅಧ್ಯಾಯದ ಹಳೆಯ ಪ್ರಶ್ನೆಗಳು.</p>') +
+    `<div class="wrap band"><div class="grid">${SYLLABUS.map(sub => { const [t, d] = subCount(sub);
+      return `<a class="card subj-card" href="${sub.file}"><h3>${esc(sub.name)}</h3><p>${sub.sections.map(s => esc(s.name)).join(' · ')}</p><p><b>${t}</b> ಅಧ್ಯಾಯಗಳು · <b>${d}</b> ಸಿದ್ಧ</p></a>`; }).join('')}</div>
+    ${loose.length ? `<h2 style="margin-top:40px">ಇತರ ಅಧ್ಯಯನ ಟಿಪ್ಪಣಿಗಳು</h2><div class="months">${lsubjects.map(s => `<a href="#${encodeURIComponent(s)}">${esc(s)}</a>`).join('')}</div>` +
+      lsubjects.map(s => `<section id="${esc(encodeURIComponent(s))}" class="daygroup"><h3>${esc(s)}</h3><div class="list">${loose.filter(p => (p.subject || 'ಇತರೆ') === s).map(p => item(p, '')).join('')}</div></section>`).join('') : ''}</div>` }));
+for (const sub of SYLLABUS) {
+  write(sub.file, page({ file: sub.file, active: 'study', title: `${sub.name} – ಅಧ್ಯಾಯವಾರು ಟಿಪ್ಪಣಿಗಳು`, desc: `${sub.name}: ${sub.sections.map(s => s.name).join(', ')} — ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷೆಗಳಿಗೆ ಅಧ್ಯಾಯವಾರು ಕನ್ನಡ ಟಿಪ್ಪಣಿಗಳು.`,
+    body: head([['../index.html', 'ಮುಖಪುಟ'], ['../study.html', 'ಅಧ್ಯಯನ ಸಾಮಗ್ರಿ'], ['', sub.name]], sub.name) +
+      `<div class="wrap band">${sub.sections.map(sec => { const ready = sec.chapters.some(c => c.posts.length);
+        return `<section class="daygroup"><div class="sec"><h2>${esc(sec.name)}</h2>${ready ? `<a href="../${sec.full}">ಇಡೀ ವಿಭಾಗದ ಟಿಪ್ಪಣಿ (ಮುದ್ರಿಸಿ / PDF) →</a>` : ''}</div><ol class="chlist">${sec.chapters.map(c => chLink(c, '../')).join('')}</ol></section>`; }).join('')}</div>` }));
+}
+for (const c of ALLCH) {
+  const r = '../', sib = c.sec.chapters, i = sib.indexOf(c), pv = sib[i - 1], nx = sib[i + 1];
+  let main = '';
+  if (!c.ready) main = '<div class="empty">ಈ ಅಧ್ಯಾಯದ ಟಿಪ್ಪಣಿ ಸಿದ್ಧವಾಗುತ್ತಿದೆ. ಶೀಘ್ರದಲ್ಲಿ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.</div>';
+  main += c.posts.map(p => `<section class="note"><h2>${esc(p.title)}</h2>${p.summary ? `<p class="lead">${esc(p.summary)}</p>` : ''}${md(p.body)}${(p.links || []).length ? '<h3>ಮೂಲ / ಡೌನ್‌ಲೋಡ್</h3>' + linkBtns(p.links, r) : ''}</section>`).join('');
+  if (c.qs.length) main += `<h2>ಈ ಅಧ್ಯಾಯದ ಪ್ರಶ್ನೆಗಳು (${c.qs.length})</h2>` + c.qs.map((q, k) => `<div class="pq"><p><b>${k + 1}.</b> ${esc(q.q)}${q.type === 'pyq' ? ` <span class="chip">${esc(q.exam)} ${esc(q.year)}</span>` : ''}</p><ol>${q.o.map(o => `<li>${esc(o)}</li>`).join('')}</ol>
+    <details><summary>ಉತ್ತರ ನೋಡಿ</summary><p class="open">ಸರಿ ಉತ್ತರ: (${q.a}) ${esc(q.o[q.a - 1])}</p>${q.exp ? `<p>${esc(q.exp)}</p>` : ''}${q.source ? `<p class="src">ಮೂಲ: ${esc(q.source)}</p>` : ''}</details></div>`).join('');
+  main += `<div class="tnav" style="margin-top:24px"><div>${pv ? `<a href="${pv.id}.html">← ${esc(pv.name)}</a>` : ''}</div><div>${nx ? `<a href="${nx.id}.html">${esc(nx.name)} →</a>` : ''}</div></div>`;
+  const aside = `<aside class="side"><h3>${esc(c.sec.name)} – ಅಧ್ಯಾಯಗಳು</h3>${sib.map(x => `<a class="s${x === c ? ' cur' : ''}" href="${x.id}.html">${esc(x.name)}</a>`).join('')}</aside>`;
+  write(c.file, page({ file: c.file, active: 'study', noindex: !c.ready, title: `${c.name} – ${c.sub.name} (${c.sec.name})`, desc: `${c.name}: ${c.sub.name} – ${c.sec.name} ವಿಷಯದ ಕನ್ನಡ ಟಿಪ್ಪಣಿ ಮತ್ತು ಅಭ್ಯಾಸ ಪ್ರಶ್ನೆಗಳು.`, type: 'article',
+    body: head([[r + 'index.html', 'ಮುಖಪುಟ'], [r + 'study.html', 'ಅಧ್ಯಯನ ಸಾಮಗ್ರಿ'], [`${slugOf(c.sub.id)}.html`, c.sub.name], ['', c.sec.name]], c.name) + `<div class="wrap band two"><article class="prose">${main}</article>${aside}</div>` }));
+}
+for (const sec of SYLLABUS.flatMap(s => s.sections)) {
+  const cs = sec.chapters.filter(c => c.posts.length); if (!cs.length) continue;
+  write(sec.full, page({ file: sec.full, active: 'study', title: `${sec.name} – ಇಡೀ ವಿಭಾಗದ ಟಿಪ್ಪಣಿ`, desc: `${sec.sub.name} – ${sec.name}: ಎಲ್ಲಾ ಅಧ್ಯಾಯಗಳ ಟಿಪ್ಪಣಿಗಳು ಒಂದೇ ಪುಟದಲ್ಲಿ (ಮುದ್ರಿಸಲು / PDF ಮಾಡಲು).`,
+    body: head([['../index.html', 'ಮುಖಪುಟ'], ['../study.html', 'ಅಧ್ಯಯನ ಸಾಮಗ್ರಿ'], [`${slugOf(sec.sub.id)}.html`, sec.sub.name], ['', sec.name]], `${sec.name} – ಇಡೀ ವಿಭಾಗದ ಟಿಪ್ಪಣಿ`, '<p class="noprint"><button onclick="window.print()">ಮುದ್ರಿಸಿ / PDF ಮಾಡಿ</button> &nbsp;(ಮುದ್ರಣ ವಿಂಡೋದಲ್ಲಿ "Save as PDF" ಆರಿಸಿ)</p>') +
+      `<div class="wrap band"><div class="prose">${cs.map(c => `<section class="note"><h2>${esc(c.name)}</h2>${c.posts.map(p => md(p.body)).join('')}</section>`).join('')}
+      ${cs.length < sec.chapters.length ? `<p class="src">ಉಳಿದ ${sec.chapters.length - cs.length} ಅಧ್ಯಾಯಗಳ ಟಿಪ್ಪಣಿ ಸಿದ್ಧವಾದಂತೆ ಇಲ್ಲಿ ಸೇರುತ್ತದೆ.</p>` : ''}</div></div>` }));
+}
 
 // 5. ಹಳೆಯ ಪತ್ರಿಕೆಗಳು
 write('papers.html', page({ file: 'papers.html', active: 'papers', title: 'ಹಳೆಯ ಪ್ರಶ್ನೆಪತ್ರಿಕೆಗಳು ಮತ್ತು ಅಧಿಕೃತ ಕೀ ಉತ್ತರಗಳು',
@@ -254,12 +310,13 @@ const homeHead = [BASE ? `<link rel="canonical" href="${esc(BASE)}/"><meta prope
   `<meta property="og:title" content="${esc(NAME)}"><meta property="og:description" content="${esc(SITE.tagline || '')}"><meta property="og:type" content="website">`, ADS].join('\n');
 index = index.replace('</head>', homeHead + '\n</head>');
 fs.writeFileSync(path.join(OUT, 'index.html'), index); pages.push('index.html');
-for (const f of ['admin.html', 'site.css', 'exams.js', 'questions.js', 'posts.js', 'pdf', 'questions_template.xlsx', 'CNAME', 'ads.txt', 'favicon.ico']) copy(f);
+for (const f of ['admin.html', 'site.css', 'exams.js', 'questions.js', 'posts.js', 'syllabus.js', 'pdf', 'questions_template.xlsx', 'CNAME', 'ads.txt', 'favicon.ico']) copy(f);
 for (const f of fs.readdirSync(SRC)) if (/\.(pdf|png|jpe?g|webp)$/i.test(f)) copy(f);
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 
 // 8. sitemap.xml ಮತ್ತು robots.txt
-const listed = pages.filter(f => !['404.html'].includes(f) && !POSTS.some(p => p.demo && postFile(p) === f));
+const hidden = new Set(ALLCH.filter(c => !c.ready).map(c => c.file));
+const listed = pages.filter(f => !['404.html'].includes(f) && !hidden.has(f) && !POSTS.some(p => p.demo && postFile(p) === f));
 const lastmod = f => { const p = POSTS.find(x => postFile(x) === f); return p ? p.updated || p.date : null; };
 if (BASE) {
   fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +

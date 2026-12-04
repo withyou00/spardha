@@ -7,6 +7,7 @@ him to upload files; commit and push yourself. Give one complete, tested change 
 Usage limits are tight: keep sessions short, read only the files you need.
 
 ## Files (flat, no folders except .github)
+- `syllabus.js` – `window.SYLLABUS` subject→section→chapter tree (ids auto: section-id + 2-digit position; only append, never reorder). Study posts and questions link via `chapter` field. build.js makes `notes/*.html` (subject, chapter, section-full print pages); chapters with no content are noindex + not in sitemap.
 - `exams.js` – SITE settings, SUBJECTS, EXAMS (dates, paper patterns).
 - `posts.js` – `window.POSTS` articles: type `ca` (current affairs), `job`, `study` (notes). One JSON per line.
 - `questions.js` – `window.QUESTIONS` MCQs (fields: id,type pyq|practice|demo,exam,year,paper,qno,subject,
@@ -25,7 +26,7 @@ Usage limits are tight: keep sessions short, read only the files you need.
    headlines; masthead + date; main column of dated news + right sidebar (today's quiz, categories,
    jobs, exam countdown). Remove the old pink "OMR" look. Keep navigation simple; exam-first:
    user picks their exam once (remembered) and sees that exam's syllabus, PYQs, mocks.
-2. Notes: subject → section → chapter (~250 chapters), e.g. History: ancient / medieval / modern /
+2. Notes (BUILT: structure, chapter/section/print pages, `chapter` field in admin; TODO: write chapter notes, tag PYQs, interactive chapter quiz): subject → section → chapter (~250 chapters), e.g. History: ancient / medieval / modern /
    world; Geography: physical / India / world; Science: physics / chemistry / biology / technology;
    Karnataka special: history, geography, art & culture, literature, administration & schemes;
    GK: awards, books, days, sports, art & culture, firsts; plus polity, economy, environment,
