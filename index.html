@@ -6,20 +6,20 @@
 <title>ಸ್ಪರ್ಧಾ ಮಿತ್ರ – ಹಳೆಯ ಪ್ರಶ್ನೆಪತ್ರಿಕೆ ಮತ್ತು ಆನ್‌ಲೈನ್ ಟೆಸ್ಟ್</title>
 <meta name="description" content="GPSTR, HSTR, FDA, SDA ಸೇರಿದಂತೆ ಕರ್ನಾಟಕದ ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷೆಗಳ ಹಳೆಯ ಪ್ರಶ್ನೆಪತ್ರಿಕೆಗಳು, ಅಧಿಕೃತ ಕೀ ಉತ್ತರಗಳು, ವಿಷಯವಾರು ಟೆಸ್ಟ್ ಮತ್ತು ಮಾಕ್ ಟೆಸ್ಟ್ — ಉಚಿತ.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@600;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Kannada:wght@600;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="site.css">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="top" id="top"><div class="wrap">
-  <a class="logo" href="index.html" id="logo"><i></i><span id="siteName">ಸ್ಪರ್ಧಾ ಮಿತ್ರ</span></a>
-  <nav class="nav" id="nav"><!--NAV--><a data-k="ca" href="current-affairs.html">ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ</a><a data-k="jobs" href="jobs.html">ಉದ್ಯೋಗ ಮಾಹಿತಿ</a><a data-k="study" href="study.html">ಅಧ್ಯಯನ ಸಾಮಗ್ರಿ</a><a data-k="papers" href="papers.html">ಹಳೆಯ ಪತ್ರಿಕೆಗಳು</a><a data-k="tests" href="index.html#tests">ಟೆಸ್ಟ್</a><a data-k="mine" href="index.html#my-practice">ನನ್ನ ಅಭ್ಯಾಸ</a><!--/NAV--></nav>
-</div></header>
+<div class="dateline"><div class="wrap"><span data-today></span><label>ನನ್ನ ಪರೀಕ್ಷೆ <select data-examsel aria-label="ನನ್ನ ಪರೀಕ್ಷೆ"></select></label></div></div>
+<header class="mast"><div class="wrap"><a class="logo" href="index.html" id="logo"><span id="siteName">ಸ್ಪರ್ಧಾ ಮಿತ್ರ</span></a><p class="tag">ಕರ್ನಾಟಕದ ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷೆಗಳ ಉಚಿತ ಕನ್ನಡ ವೇದಿಕೆ</p></div></header>
+<div class="navrow"><div class="wrap"><nav class="nav" id="nav"><!--NAV--><a data-k="ca" href="current-affairs.html">ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ</a><a data-k="jobs" href="jobs.html">ಉದ್ಯೋಗ ಮಾಹಿತಿ</a><a data-k="study" href="study.html">ಅಧ್ಯಯನ ಸಾಮಗ್ರಿ</a><a data-k="papers" href="papers.html">ಹಳೆಯ ಪತ್ರಿಕೆಗಳು</a><a data-k="tests" href="index.html#tests">ಟೆಸ್ಟ್</a><a data-k="mine" href="index.html#my-practice">ನನ್ನ ಅಭ್ಯಾಸ</a><!--/NAV--></nav></div></div>
 <main id="app"><div class="wrap band"><p>ಲೋಡ್ ಆಗುತ್ತಿದೆ…</p></div></main>
 <footer id="foot"><div class="wrap"></div></footer>
 <div id="modal"></div>
 
 <script src="exams.js"></script>
+<script src="masthead.js"></script>
 <script src="questions.js"></script>
 <script src="posts.js"></script>
 <script>
@@ -117,9 +117,9 @@ function route() {
   if (running) stopTimer();
   running = null;
   const h = location.hash.replace('#', '');
-  const ex = examByHash(h);
-  setNav(h);
-  if (ex) examPage(ex);
+  const [hx, htab] = h.split('/'), ex = examByHash(hx);
+  setNav(hx);
+  if (ex) examPage(ex, htab);
   else if (h === 'ca-quiz') caPage();
   else if (h === 'my-practice') minePage();
   else { home(); if (h === 'tests') { const t = document.getElementById('tests'); if (t) { t.scrollIntoView(); return; } } }
@@ -128,49 +128,48 @@ function route() {
 
 /* ---------- home ---------- */
 function home() {
-  const rows = EXAMS.map(e => {
-    const d = daysTo(e.date), n = Q.filter(q => subjectsOf(e).includes(q.subject)).length;
-    const fill = Math.max(0, Math.min(3, Math.floor((90 - d) / 30)));
-    const right = e.dateConfirmed && d >= 0 ? `<div class="days"><b>${d}</b><small>ದಿನ ಬಾಕಿ</small></div>` : `<div class="days"><small>${esc(e.dateLabel)}</small></div>`;
-    return `<a class="row" href="#${e.hash}"><div><b>${esc(e.code)}</b><small>${esc(e.dateLabel)} · ${n} ಪ್ರಶ್ನೆಗಳು</small></div>
-      <div class="bub" aria-hidden="true">${[0,1,2,3].map(i => `<span class="${i <= fill ? 'f' : ''}"></span>`).join('')}</div>${right}</a>`;
-  }).join('');
-  const papers = EXAMS.reduce((s, e) => s + papersOf(e.code).length, 0);
-  const ca = POSTS.filter(p => p.type === 'ca').slice(0, 6), jobs = POSTS.filter(p => p.type === 'job').slice(0, 5), study = POSTS.filter(p => p.type === 'study').slice(0, 6);
-  app.innerHTML = `
-  <section class="hero band"><div class="wrap">
+  const mine = examByHash(store.get('myexam', '')), sel = ex => ex && ex.dateConfirmed && daysTo(ex.date) >= 0;
+  const ca = POSTS.filter(p => p.type === 'ca'), jobs = POSTS.filter(p => p.type === 'job').slice(0, 5), study = POSTS.filter(p => p.type === 'study').slice(0, 5);
+  const lastDay = Q.filter(q => q.subject === CA && /^\d{4}-\d{2}-\d{2}$/.test(q.ca || '')).map(q => q.ca).sort().pop();
+  const dayN = lastDay ? Q.filter(q => q.ca === lastDay).length : 0;
+  const cd = EXAMS.map(e => `<a class="cd${mine && mine.hash === e.hash ? ' me' : ''}" href="#${esc(e.hash)}"><span><span class="nm">${esc(e.code)}</span><small>${esc(e.dateLabel)}</small></span>${sel(e) ? `<b>${daysTo(e.date)}<small>ದಿನ ಬಾಕಿ</small></b>` : ''}</a>`).join('');
+  const myBlock = mine ? `<div class="myexam"><span class="kicker">ನಿಮ್ಮ ಪರೀಕ್ಷೆ</span><h3>${esc(mine.code)} — ${esc(mine.full)}</h3>
+      <p>ಪರೀಕ್ಷೆ: <b>${esc(mine.dateLabel)}</b>${sel(mine) ? ` · <b>${daysTo(mine.date)}</b> ದಿನ ಬಾಕಿ` : ''}</p>
+      <p><b>ಪಠ್ಯಕ್ರಮ (ವಿಷಯಗಳು):</b> ${subjectsOf(mine).map(esc).join(' · ')}</p>
+      <div class="go"><a class="btn" href="#${esc(mine.hash)}/papers">ಹಳೆಯ ಪತ್ರಿಕೆಗಳು</a><a class="btn ghost" href="#${esc(mine.hash)}/subjects">ವಿಷಯವಾರು ಟೆಸ್ಟ್</a><a class="btn ghost" href="#${esc(mine.hash)}/mock">ಮಾಕ್ ಟೆಸ್ಟ್</a><a class="btn ghost" href="#${esc(mine.hash)}/pattern">ಪರೀಕ್ಷಾ ಮಾದರಿ</a></div></div>`
+    : `<div class="picker"><p><b>ನೀವು ಯಾವ ಪರೀಕ್ಷೆಗೆ ಸಿದ್ಧರಾಗುತ್ತಿದ್ದೀರಿ?</b> ಒಮ್ಮೆ ಆರಿಸಿ — ನಿಮ್ಮ ಪರೀಕ್ಷೆಯ ಪಠ್ಯಕ್ರಮ, ಹಳೆಯ ಪತ್ರಿಕೆ ಮತ್ತು ಮಾಕ್ ಟೆಸ್ಟ್ ಇಲ್ಲಿ ಕಾಣುತ್ತದೆ.</p>
+      <div class="opts">${EXAMS.map(e => `<button class="ghost" data-pick="${esc(e.hash)}">${esc(e.code)}</button>`).join('')}</div></div>`;
+  app.innerHTML = `<div class="wrap band"><div class="two">
     <div>
-      <h1>ಪರೀಕ್ಷೆಗೆ ಮುನ್ನ, ಇಲ್ಲಿ ಪರೀಕ್ಷೆ ಬರೆಯಿರಿ</h1>
-      <p>${esc(SITE.tagline || '')}. ಪ್ರತಿ ಹಳೆಯ ಪ್ರಶ್ನೆಯ ಉತ್ತರ ಅಧಿಕೃತ ಅಂತಿಮ ಕೀ ಉತ್ತರದಿಂದ ಪರಿಶೀಲಿತ, ಮೂಲದ ಉಲ್ಲೇಖದೊಂದಿಗೆ.</p>
-      <div class="stats"><span><b>${Q.length}</b> ಪರಿಶೀಲಿತ ಪ್ರಶ್ನೆಗಳು</span><span><b>${papers}</b> ಪತ್ರಿಕೆಗಳು</span><span><b>${EXAMS.length}</b> ಪರೀಕ್ಷೆಗಳು</span></div>
-      ${hasDemo ? '<p class="notice">ಈಗ ತೋರಿಸುತ್ತಿರುವುದು ಡೆಮೊ ಪ್ರಶ್ನೆಗಳು — ಟೆಸ್ಟ್ ವ್ಯವಸ್ಥೆ ಪರೀಕ್ಷಿಸಲು ಮಾತ್ರ. ನಿಜವಾದ ಪತ್ರಿಕೆಗಳು ಶೀಘ್ರದಲ್ಲಿ.</p>' : ''}
-    </div>
-    <div class="sheet"><h3><span>ಮುಂಬರುವ ಪರೀಕ್ಷೆಗಳು</span><span>OMR</span></h3>${rows}</div>
-  </div></section>
-  <section class="band"><div class="wrap two">
-    <div>
-      <div class="sec"><h2>ಇತ್ತೀಚಿನ ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ</h2><a href="current-affairs.html">ಎಲ್ಲಾ ಲೇಖನಗಳು →</a></div>
-      ${ca.length ? `<div class="list">${ca.map(postItem).join('')}</div>` : '<div class="empty">ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ ಲೇಖನಗಳು ಶೀಘ್ರದಲ್ಲಿ.</div>'}
-      <div class="opts"><a class="btn" href="#ca-quiz">ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ ಕ್ವಿಜ್</a></div>
+      ${hasDemo ? '<p class="notice">ಈಗ ತೋರಿಸುತ್ತಿರುವ ಪ್ರಶ್ನೆಗಳು ಡೆಮೊ — ಟೆಸ್ಟ್ ವ್ಯವಸ್ಥೆ ಪರೀಕ್ಷಿಸಲು ಮಾತ್ರ. ನಿಜವಾದ ಪತ್ರಿಕೆಗಳು ಶೀಘ್ರದಲ್ಲಿ.</p>' : ''}
+      ${myBlock}
+      <div class="secthead"><h2>ಇಂದಿನ ಸುದ್ದಿ · ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ</h2><a href="current-affairs.html">ಎಲ್ಲಾ ಲೇಖನಗಳು →</a></div>
+      ${ca.length ? `<a class="lead-story" href="c/${esc(ca[0].slug)}.html"><span class="kicker">${esc(kdate(ca[0].date))}</span><h3>${esc(ca[0].title)}</h3>${ca[0].summary ? `<p>${esc(ca[0].summary)}</p>` : ''}</a>
+        <div class="list" style="border-top:0">${ca.slice(1, 8).map(postItem).join('')}</div>` : '<div class="empty">ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ ಲೇಖನಗಳು ಶೀಘ್ರದಲ್ಲಿ.</div>'}
     </div>
     <aside>
-      <div class="side"><div class="sec"><h3>ಹೊಸ ಉದ್ಯೋಗ ಮಾಹಿತಿ</h3><a href="jobs.html">ಎಲ್ಲವೂ →</a></div>
+      <div class="side"><h3>ಇಂದಿನ ಕ್ವಿಜ್</h3>
+        <p style="margin:4px 0;font-size:15px;color:var(--mute)">${dayN ? `${esc(kdate(lastDay))} · ${dayN} ಪ್ರಶ್ನೆಗಳು` : 'ದೈನಂದಿನ ಮತ್ತು ತಿಂಗಳುವಾರು ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ ಕ್ವಿಜ್'}</p>
+        <a class="btn" href="#ca-quiz">ಕ್ವಿಜ್ ಆಡಿ</a></div>
+      <div class="side"><h3>ಪರೀಕ್ಷೆಯ ದಿನಗಣನೆ</h3>${cd}</div>
+      <div class="side"><h3>ವಿಭಾಗಗಳು</h3>
+        <a class="s" href="current-affairs.html">ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ</a><a class="s" href="study.html">ಅಧ್ಯಯನ ಸಾಮಗ್ರಿ</a><a class="s" href="papers.html">ಹಳೆಯ ಪತ್ರಿಕೆಗಳು</a><a class="s" href="jobs.html">ಉದ್ಯೋಗ ಮಾಹಿತಿ</a><a class="s" href="#my-practice">ನನ್ನ ಅಭ್ಯಾಸ</a></div>
+      <div class="side"><h3>ಹೊಸ ಉದ್ಯೋಗ ಮಾಹಿತಿ</h3>
         ${jobs.length ? jobs.map(j => `<a class="s" href="j/${esc(j.slug)}.html">${esc(j.title)}${j.lastDate ? `<br><small class="${daysTo(j.lastDate) < 0 ? 'closed' : 'open'}">${daysTo(j.lastDate) < 0 ? 'ಮುಕ್ತಾಯವಾಗಿದೆ' : 'ಕೊನೆಯ ದಿನ: ' + esc(kdate(j.lastDate))}</small>` : ''}</a>`).join('') : '<p class="src">ಶೀಘ್ರದಲ್ಲಿ</p>'}
-      </div>
-      <div class="side" style="margin-top:14px"><div class="sec"><h3>ಅಧ್ಯಯನ ಸಾಮಗ್ರಿ</h3><a href="study.html">ಎಲ್ಲವೂ →</a></div>
+        <a href="jobs.html" style="font-size:14px">ಎಲ್ಲವೂ →</a></div>
+      <div class="side"><h3>ಅಧ್ಯಯನ ಸಾಮಗ್ರಿ</h3>
         ${study.length ? study.map(p => `<a class="s" href="s/${esc(p.slug)}.html">${esc(p.title)}</a>`).join('') : '<p class="src">ಶೀಘ್ರದಲ್ಲಿ</p>'}
-      </div>
+        <a href="study.html" style="font-size:14px">ಎಲ್ಲವೂ →</a></div>
     </aside>
-  </div></section>
-  <section class="band" id="tests" style="background:var(--soft)"><div class="wrap">
-    <h2>ಟೆಸ್ಟ್ ಬರೆಯಿರಿ</h2>
-    <div class="grid">
+  </div></div>
+  <section class="wrap band" id="tests"><div class="secthead"><h2>ಟೆಸ್ಟ್ ಬರೆಯಿರಿ</h2></div>
+    <div class="grid" style="margin-top:14px">
       ${EXAMS.map(e => `<div class="card"><h3>${esc(e.code)}</h3><p>${esc(e.full)}</p><p>ಪರೀಕ್ಷೆ: ${esc(e.dateLabel)}</p>
         <div class="acts"><a class="btn" href="#${esc(e.hash)}">ಹಳೆಯ ಪತ್ರಿಕೆ · ವಿಷಯವಾರು · ಮಾಕ್</a></div></div>`).join('')}
       <div class="card"><h3>ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ ಕ್ವಿಜ್</h3><p>ದೈನಂದಿನ ಮತ್ತು ತಿಂಗಳುವಾರು ಕ್ವಿಜ್‌ಗಳು.</p><div class="acts"><a class="btn ghost" href="#ca-quiz">ತೆರೆಯಿರಿ</a></div></div>
       <div class="card"><h3>ನನ್ನ ಅಭ್ಯಾಸ</h3><p>ತಪ್ಪಿದ ಪ್ರಶ್ನೆಗಳು, ಉಳಿಸಿದ ಪ್ರಶ್ನೆಗಳು ಮತ್ತು ಹಿಂದಿನ ಅಂಕಗಳು.</p><div class="acts"><a class="btn ghost" href="#my-practice">ತೆರೆಯಿರಿ</a></div></div>
-    </div>
-  </div></section>`;
+    </div></section>`;
+  app.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { window.setMyExam(b.dataset.pick); store.set('myexam', b.dataset.pick); home(); });
 }
 function kdate(s) { const [y, m, d] = String(s).split('-').map(Number); return d && m ? `${d} ${MONTHS[m - 1]} ${y}` : String(s); }
 function postItem(p) {
@@ -461,6 +460,7 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a || a.id === 'logo') return;
   if (a.getAttribute('href') === (location.hash || '#')) { e.preventDefault(); route(); }
 });
+window.onExamChange = () => { if (location.hash) location.hash = ''; else route(); };
 window.addEventListener('hashchange', route);
 route();
 }
