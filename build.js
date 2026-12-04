@@ -253,14 +253,14 @@ NOTES.forEach((s, si) => {
     body: head([['../index.html', 'ಮುಖಪುಟ'], ['../notes.html', 'ಟಿಪ್ಪಣಿಗಳು'], ['', s.name]], `${s.icon} ${s.name}`) +
       `<div class="wrap band ${KC(si)}">${s.sections.map(sec => `<section class="secblock"><h2>${esc(sec.name)}</h2>
         <ul class="chlist">${sec.chs.map(c => c.ready ? `<li><a href="../${c.file}">${esc(c.name)}</a><small>${c.pyq.length ? c.pyq.length + ' PYQ' : ''}</small></li>` : `<li><span class="soon">${esc(c.name)}</span><small>ಶೀಘ್ರದಲ್ಲಿ</small></li>`).join('')}</ul>
-        ${secReady(sec).length ? `<div class="secacts"><a class="btn" href="../n/${s.id}/${sec.id}/all.html">📄 ಪೂರ್ಣ ವಿಭಾಗದ ಟಿಪ್ಪಣಿ (PDF)</a></div>` : ''}</section>`).join('')}</div>` }));
+        ${secReady(sec).length ? `<div class="secacts"><a class="btn" href="../n/${s.id}/${sec.id}/all.html">📄 ಪೂರ್ಣ ವಿಭಾಗದ ಟಿಪ್ಪಣಿ (PDF)</a></div>` : ''}</section>`).join('')}</div><script>addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true))</script>` }));
   s.sections.forEach(sec => {
     const rd = secReady(sec); if (!rd.length) return;
     sec.chs.forEach((c, ci) => { if (!c.ready) return;
       const prev = rd[rd.indexOf(c) - 1], next = rd[rd.indexOf(c) + 1], R = '../../../';
       write(c.file, page({ file: c.file, active: 'study', title: `${c.name} – ${sec.name} ಟಿಪ್ಪಣಿ`, desc: `${s.name} › ${sec.name} › ${c.name}: ಟಿಪ್ಪಣಿ, ಒಂದು ಸಾಲಿನ ಅಂಶಗಳು ಮತ್ತು ಹಿಂದಿನ ಪ್ರಶ್ನೆಗಳು.`, type: 'article',
         body: head([[R + 'index.html', 'ಮುಖಪುಟ'], [R + 'notes.html', 'ಟಿಪ್ಪಣಿಗಳು'], [R + `n/${s.id}.html`, s.name], ['', sec.name]], c.name, `<p class="meta"><span class="chip">${esc(s.name)}</span><span class="chip">${esc(sec.name)}</span></p>`) +
-          `<div class="wrap band">${chBody(c) || '<div class="empty">ಈ ಅಧ್ಯಾಯದ ಟಿಪ್ಪಣಿ ಶೀಘ್ರದಲ್ಲಿ. ಕೆಳಗಿನ ಪ್ರಶ್ನೆಗಳನ್ನು ಅಭ್ಯಾಸ ಮಾಡಿ.</div>'}
+          `<div class="wrap band pcols">${chBody(c) || '<div class="empty">ಈ ಅಧ್ಯಾಯದ ಟಿಪ್ಪಣಿ ಶೀಘ್ರದಲ್ಲಿ. ಕೆಳಗಿನ ಪ್ರಶ್ನೆಗಳನ್ನು ಅಭ್ಯಾಸ ಮಾಡಿ.</div>'}
           ${c.pyq.length ? `<div class="prose"><h2>ಹಿಂದಿನ ವರ್ಷದ ಪ್ರಶ್ನೆಗಳು</h2>${c.pyq.map(pyqHtml).join('')}</div>` : ''}
           ${c.prac.length ? `<div class="prose"><h2>ಅಭ್ಯಾಸ ಪ್ರಶ್ನೆಗಳು</h2>${c.prac.map((q, i) => qHtml(q, i + 1)).join('')}</div>` : ''}
           <div class="chnav prose noprint"><div>${prev ? `<a href="${R + prev.file}">← ${esc(prev.name)}</a>` : ''}</div><div>${next ? `<a href="${R + next.file}">${esc(next.name)} →</a>` : ''}</div></div>
@@ -269,7 +269,7 @@ NOTES.forEach((s, si) => {
     const R = '../../../', af = `n/${s.id}/${sec.id}/all.html`;
     write(af, page({ file: af, active: 'study', title: `${s.name} – ${sec.name}: ಪೂರ್ಣ ವಿಭಾಗದ ಟಿಪ್ಪಣಿ`, desc: `${s.name} › ${sec.name}: ಎಲ್ಲಾ ಅಧ್ಯಾಯಗಳ ಟಿಪ್ಪಣಿ ಒಂದೇ ಪುಟದಲ್ಲಿ; PDF ಆಗಿ ಉಳಿಸಬಹುದು.`,
       body: head([[R + 'index.html', 'ಮುಖಪುಟ'], [R + 'notes.html', 'ಟಿಪ್ಪಣಿಗಳು'], [R + `n/${s.id}.html`, s.name], ['', sec.name]], `${s.name} – ${sec.name}`, '<p class="noprint"><button onclick="window.print()">🖨️ PDF ಆಗಿ ಉಳಿಸಿ / ಪ್ರಿಂಟ್</button> — ತೆರೆಯುವ ವಿಂಡೋದಲ್ಲಿ "Save as PDF" ಆರಿಸಿ.</p>') +
-        `<div class="wrap band">${rd.map(c => `<section class="chapter"><h2>${esc(c.name)}</h2>${chBody(c)}${c.pyq.length ? `<h3>ಹಿಂದಿನ ವರ್ಷದ ಪ್ರಶ್ನೆಗಳು</h3>${c.pyq.map(pyqHtml).join('')}` : ''}</section>`).join('')}</div>` }));
+        `<div class="wrap band pcols">${rd.map(c => `<section class="chapter"><h2>${esc(c.name)}</h2>${chBody(c)}${c.pyq.length ? `<h3>ಹಿಂದಿನ ವರ್ಷದ ಪ್ರಶ್ನೆಗಳು</h3>${c.pyq.map(pyqHtml).join('')}` : ''}</section>`).join('')}</div><script>addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true))</script>` }));
   });
 });
 

@@ -256,8 +256,21 @@ footer a{color:var(--yel)}footer b{color:#fff}
 @media print{
  body{background:#fff;color:#000;font-size:12pt}.dateline,.navrow,footer,.noprint,.crumb,.mast .tag{display:none!important}
  .mast{background:none;padding:0;border:0;text-align:left}.logo{font-size:18pt;text-shadow:none}.printonly{display:block}
- .chapter{break-before:page}.chapter:first-of-type{break-before:auto}.pagehead{background:none;border-bottom:2px solid #000}
- .wrap{max-width:none;padding:0}
+ .pagehead{background:none;border-bottom:2px solid #000;padding:0 0 4pt;margin:0 0 6pt}.pagehead h1{font-size:18pt;margin:0}.pagehead p{margin:0}
+ .wrap{max-width:none;padding:0}.band{padding-top:0;padding-bottom:0}
+ @page{size:A4;margin:12mm}
+ /* ಪ್ರಿಂಟ್: ಎರಡು ಕಾಲಂ, ಪುಟ ಖಾಲಿ ಬಿಡದೆ ಅಧ್ಯಾಯಗಳು ಒಂದರ ಹಿಂದೆ ಒಂದು */
+ .pcols{column-count:2;column-gap:9mm;column-rule:1px solid #bbb;font-size:10.5pt;line-height:1.45}
+ .pcols .prose{max-width:none}.pcols p,.pcols li{orphans:2;widows:2}
+ .pcols .chapter{margin:0 0 6mm}
+ .pcols .chapter>h2{column-span:all;margin:4mm 0 2.5mm;padding:2mm 3mm;font-size:15pt;background:#b3121a!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-after:avoid}
+ .pcols .pts{column-span:all;background:#fff6d6!important;border:1.5px solid #b3121a;border-radius:0;padding:2.5mm 4mm;margin:3mm 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .pcols .pts h2{font-size:12.5pt;margin:0 0 1.5mm;color:#b3121a}
+ .pcols .pts ul{column-count:2;column-gap:8mm;margin:0;padding-left:1.1em}.pcols .pts li{break-inside:avoid;margin:0 0 1.2mm}
+ .pcols h2,.pcols h3{break-after:avoid;font-size:12.5pt;margin:3mm 0 1.5mm}.pcols .chapter>h2{font-size:15pt}
+ .pcols .qa{break-inside:avoid;padding:2mm 0}.pcols .qa p{margin:0 0 1mm}.pcols .qa ol{margin:0 0 1mm;padding-left:1.4em}
+ .pcols .src{font-size:9pt}
+ details{display:block}details>summary{list-style:none}
 }
 
 /* ಇಡೀ ಸೈಟ್‌ಗೆ ಕನ್ನಡ ಫಾಂಟ್: ಎಲ್ಲ ಅಂಶಗಳು, ಫಾರ್ಮ್ ಕಂಟ್ರೋಲ್‌ಗಳು, ಟೇಬಲ್, ಪ್ರಿಂಟ್ */
